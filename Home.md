@@ -1,1 +1,1 @@
-Welcome to the AndWellnessServer wiki!
+Welcome to the ohmageServer wiki!
