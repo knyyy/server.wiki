@@ -3,8 +3,10 @@
     config/read
 
 ## Input Parameters
+None.
 
 ## Example POST
+
 
 ## Output Format
 
