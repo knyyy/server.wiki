@@ -10,6 +10,8 @@ Data posted to an ohmage server must be encoded using UTF-8.
 
 In the parameter lists below, **(r)** specifies a required parameter and **(o)** specifies an optional parameter.
 
+This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
+
 # Server Configuration Read
 ## URL
     config/read
