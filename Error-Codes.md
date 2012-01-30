@@ -2,6 +2,8 @@
 
 ## JSON response structure
 
+Notice that the errors element is an array. This will be deprecated in a future release because in practice the ohmage APIs never return more than one error.
+
     {
         "errors":[
             {
