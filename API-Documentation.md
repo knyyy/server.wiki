@@ -5,8 +5,8 @@
 ## Input Parameters
 None.
 
-## Example POST
-
+## Example GET
+    http://localhost/app/config/read
 
 ## Output Format
 
