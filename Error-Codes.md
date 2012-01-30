@@ -2,15 +2,15 @@
 
 ## JSON response structure
 
-   {
-       "errors":[
-           {
-               "code":0000,
-               "text":"explanatory text"
-           },
-           ...
-       ]
-   }
+    {
+        "errors":[
+            {
+                "code":0000,
+                "text":"explanatory text"
+            },
+            ...
+        ]
+    }
 
 Error codes are composed of a four digit code where the first two digits indicate the error domain and the last two digits indicate the specific error within that domain.
 
