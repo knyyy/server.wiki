@@ -1,6 +1,6 @@
-=Error Handling =
+*Error Handling
 
-JSON response structure
+**JSON response structure
 
    {
        "errors":[
@@ -14,7 +14,7 @@ JSON response structure
 
 Error codes are composed of a four digit code where the first two digits indicate the error domain and the last two digits indicate the specific error within that domain.
 
-== Unknown System Errors ==
+** Unknown System Errors
 
 * No response. This can occur in the case of a networking issue (timeout, DNS error).
 * HTTP 500 Server Error. This can occur in the case of a server logical error. In cases where known exceptions occur, the server will attempt to respond with error code 103. However, there are certain cases where it may not be possible.  An HTTP 500 error indicates a serious problem.
