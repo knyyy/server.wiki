@@ -17,7 +17,8 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 
 # Server Configuration Read
 
-## What can I do with this API?
+## What does it do?
+Returns information about a particular ohmage install.
 
 ## URL
     config/read
