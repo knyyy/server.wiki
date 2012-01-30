@@ -8,6 +8,8 @@ All API calls comply with the HTTP Header `Content-Encoding: gzip`, and similarl
 
 Data posted to an ohmage server must be encoded using UTF-8.
 
+The out-of-the-box ohmage server install roots the application at /app.
+
 In the parameter lists below, **(r)** specifies a required parameter and **(o)** specifies an optional parameter.
 
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
