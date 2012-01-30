@@ -1,6 +1,6 @@
 # Server Configuration Read
-
 ## URL
+    config/read
 
 ## Input Parameters
 
