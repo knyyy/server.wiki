@@ -2,22 +2,17 @@
 
 JSON response structure
 
-  {
-    "errors":[
-      {
-        "code":0000,
-        "text":"explanatory text"
-        "at_record_number":0
-        "at_prompt_id":0
-      },
-      ...
-    ]
-  }
+   {
+       "errors":[
+           {
+               "code":0000,
+               "text":"explanatory text"
+           },
+           ...
+       ]
+   }
 
 Error codes are composed of a four digit code where the first two digits indicate the error domain and the last two digits indicate the specific error within that domain.
-
-* at_record_number represents the record number of the data packet where the error occurred.  (important for mobility messages where up to 500 may be submitted at a time)
-* at_prompt_id is optional and represents the prompt id where the error occurred. (will only be present for prompt response uploads)
 
 == Unknown System Errors ==
 
