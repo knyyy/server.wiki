@@ -1,6 +1,6 @@
-*Error Handling
+# Error Handling
 
-**JSON response structure
+## JSON response structure
 
    {
        "errors":[
@@ -14,12 +14,12 @@
 
 Error codes are composed of a four digit code where the first two digits indicate the error domain and the last two digits indicate the specific error within that domain.
 
-** Unknown System Errors
+## Unknown System Errors
 
 * No response. This can occur in the case of a networking issue (timeout, DNS error).
 * HTTP 500 Server Error. This can occur in the case of a server logical error. In cases where known exceptions occur, the server will attempt to respond with error code 103. However, there are certain cases where it may not be possible.  An HTTP 500 error indicates a serious problem.
 
-== Known System Errors ==
+## Known System Errors
 
 * <s>0100 - unknown subdomain</s>
 * 0101 - JSON syntax error (unparseable message)
@@ -27,7 +27,7 @@ Error codes are composed of a four digit code where the first two digits indicat
 * 0103 - server error (a serious problem: logical, IO, SQL, or other severe error)
 * <s>0104 - session expired (used in AJAX communication to handle redirects) - the URL to redirect to is supplied by the server</s>
 
-== Authentication ==
+## Authentication
 
 These error codes can be returned for any feature that is blocked by authentication.
 
@@ -40,14 +40,14 @@ These error codes can be returned for any feature that is blocked by authenticat
 * 0206 - User does not have permissions to modify a class.
 * 0207 - Invalid new password.
 
-== URL POST Parameter Errors ==
+## URL POST Parameter Errors
 * <s>0300 - missing JSON data</s>
 * <s>0301 - unknown request type</s>
 * 0302 - missing client
 * <s>0303 - unknown protocol version</s>
 * <s>0304 - invalid campaign id</s>
 
-== General JSON Packet Errors ==
+## General JSON Packet Errors
 * 0400 - missing or invalid date
 * 0401- missing or invalid time
 * 0402 - missing or invalid timezone
@@ -60,14 +60,14 @@ These error codes can be returned for any feature that is blocked by authenticat
 * 0409 - location existence problem (it either exists and it shouldn't or it should exist and it doesn't)
 * 0410 - invalid location timestamp
 
-== Mobility Upload Errors ==
+## Mobility Upload Errors
 * 0500 - missing or invalid subtype
 * 0501 - missing or invalid mode
 * <s>0502 - missing sensor data ("data" element)</s>
 * 0503 - missing accel_data
 * 0504 - missing or invalid speed
 
-== Survey Upload Errors ==
+## Survey Upload Errors
 * <s>0600 - missing or invalid version_id></s>
 * <s>0601 - missing or invalid group_id</s>
 * 0602 - missing responses
@@ -80,7 +80,7 @@ These error codes can be returned for any feature that is blocked by authenticat
 * 0609 - campaign is out of date (this is the rare case where the phone has a campaign that has been replaced on the server with a new campaign with the same URN)
 * 0610 - campaign_creation_timestamp is malformed (only used in 2.6+)
 
-== Survey Response (read and update) ==
+## Survey Response (read and update)
 * 0700 - missing or invalid date
 * 0701 - invalid user in query [user in query does not exist or does not belong to any campaign that the logged in user belongs to]
 * <s>0702 - invalid campaign in query [the logged in user is attempting a query against a campaign they don't belong to or a campaign that doesn't exist]</s>
@@ -106,7 +106,7 @@ These error codes can be returned for any feature that is blocked by authenticat
 * 0722 - invalid prompt id in query
 * 0723 - invalid survey response privacy state
 
-== Campaign ==
+## Campaign
 * 0800 - no campaigns found
 * 0801 - General campaign creation failure.
 * <s>0802 - Invalid initial running state for new campaign.</s>
@@ -133,20 +133,20 @@ These error codes can be returned for any feature that is blocked by authenticat
 * <s>0823 - Missing required class ID list.</s>
 * <s>0824 - The campaign already exists.</s>
 
-== Image Query ==
+## Image Query
 * 0900 - no image found
 * 0901 - not an image for the campaign name and version found in the query
 * 0902 - invalid size parameter
 * 0903 - invalid image UUID
 
-== Mobility Query ==
+## Mobility Query
 * <s>1000 - logged-in user and query user do not share a common campaign</s>
 * <s>1001 - invalid query name ("i" parameter is invalid)</s>
 
-== Survey Response Function Query ==
+## Survey Response Function Query
 * 1100 - unknown function name
 
-== Class ==
+## Class
 * 1200 - General class manipulation error.
 * 1201 - Invalid class URN.
 * 1202 - Invalid class name.
@@ -164,7 +164,7 @@ These error codes can be returned for any feature that is blocked by authenticat
 * <s>1214 - User doesn't belong to class.</s>
 * <s>1215 - Invalid user class-role list.</s>
 
-== User ==
+## User
 * 1300 - Invalid username in request.
 * 1301 - User in list does not exist.
 * 1302 - Duplicate user in list.
@@ -195,10 +195,10 @@ These error codes can be returned for any feature that is blocked by authenticat
 * <s>1327 - Invalid password.</s>
 * <s>1328 - Invalid token.</s>
 
-== Role ==
+## Role
 * 1400 - Invalid role in request.
 
-== Document ==
+## Document
 * 1500 - General document manipulation error.
 * <s>1501 - Invalid document URN.</s>
 * 1502 - Invalid document name. There really are no limitations at the moment, so I was thinking that this could be a way to check for inappropriate language or file extensions.
@@ -221,18 +221,18 @@ These error codes can be returned for any feature that is blocked by authenticat
 * <s>1519 - Missing document ID.</s>
 * <s>1520 - Invalid user-role list.</s>
 
-== Data Structure Error ==
+## Data Structure Error
 * 1600 - Malformed UUID.
 * 1601 - Malformed URN-Role list.
 * <s>1602 - Invalid boolean value.</s>
 * <s>1603 - Invalid integer value.</s>
 
-== Visualization Error ==
+## Visualization Error
 * 1700 - General Visualization Error
 * 1701 - Width dimension is invalid.
 * 1702 - Height dimension is invalid.
 * 1703 - Missing a prompt ID.
 * <s>1704 - Missing the username.</s>
 
-== Duplicates ==
+## Duplicates
 Duplicate submissions are not treated as errors and are simply logged.
