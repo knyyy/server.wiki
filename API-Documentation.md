@@ -40,3 +40,12 @@ None.
     }
 
 ### Failure
+  {
+      "result" : "failure",
+      "errors":[
+          {
+            "code":0000,
+            "text":,","<explanatory text>"
+          }
+      ]
+  }
