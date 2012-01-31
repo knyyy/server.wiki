@@ -91,3 +91,41 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <br />
+
+***
+# <a name="statefulAuthentication">Stateful Authentication</a>
+***
+
+## What does it do?
+Generates an authentication token that can be used across multiple client requests. The duration of the authentication token is determined by server configuration. All API requests to the ohmage server must be authenticated. The authentication token serves as a stateful proxy in lieu of having to store sensitive user information in a browser cookie.
+
+## URL
+    user/auth_token
+
+## Input Parameters
+* (r) user -- The username of the user attempting to login.
+* (r) password -- The password of the user attempting to login.
+* (r) client -- The client name of the device performing the action (e.g., ohmage-android)
+
+## Example POST
+    POST /app/user/auth_token HTTP/1.1
+     Host: www.andwellness.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: 17
+     Content-Type: application/x-www-form-urlencoded
+
+     user=user&password=password&client=ohmage-gwt
+
+## Output Format
+
+### Success
+    {
+       "result" : "success",
+       "token": "1234567890"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
