@@ -15,8 +15,9 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
-* <a href="#statefulAuthentication">Stateful Authentication</a>
-* <a href="#createUser">Create User</a>
+* <a href="#statefulAuthentication">Stateful Authenication</a>
+* <a href="#userCreate">Create User</a>
+* <a href="#userRead">Read User</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -72,9 +73,9 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 
 ## Example POST
     POST /app/user/auth HTTP/1.1
-     Host: www.andwellness.org
+     Host: dev.ohmage.org
      User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
-     Content-Length: 17
+     Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
 
      user=user&password=password&client=ohmage-android
@@ -110,9 +111,9 @@ Generates an authentication token that can be used across multiple client reques
 
 ## Example POST
     POST /app/user/auth_token HTTP/1.1
-     Host: www.andwellness.org
+     Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
-     Content-Length: 17
+     Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
 
      user=user&password=password&client=ohmage-gwt
@@ -152,10 +153,10 @@ Creates a new user in the system. The user will have the capabilities as describ
 * (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
 
 ## Example POST
-    POST /app/user/auth_token HTTP/1.1
-     Host: www.andwellness.org
+    POST /app/user/create HTTP/1.1
+     Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
-     Content-Length: 1234
+     Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
      Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
    
@@ -177,3 +178,57 @@ Creates a new user in the system. The user will have the capabilities as describ
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <br />
+
+***
+# <a name="readUser">Read User</a>
+***
+
+## What does it do?
+Returns a list of users belonging to the query criteria described by the input parameters.
+
+## URL
+    user/read
+
+## Input Parameters
+* (r) auth_token = Authentication token.
+* (r) client = A string representing the client.
+* (o) campaign_urn_list = List of campaigns whose users you would like information.
+* (o) class_urn_list = List of classes whose users you would like information about.
+
+## Example POST
+    POST /app/user/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+   
+     auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+     &campaign_urn_list=urn:sys:andwellness
+     &client=ohmage-gwt
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+        "data" : {
+            "<First user name>" : {
+            "first_name" : "<User's first name>",
+            "last_name" : "<User's last name>",
+            "organization" : "<The organization to which the user belongs>",
+            "personal_id" : "<The personal ID number for the user>",
+            "email_address" : "<The email address of the user or an empty string if one doesn't exist>"
+            "json_data" : "<Extra JSONObject of data pertaining to this user or an empty JSONObject if no such data exists>"
+        },
+        "<Second user name>" : {
+            ...
+        },
+        ...
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
