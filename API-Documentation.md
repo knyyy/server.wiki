@@ -18,7 +18,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#statefulAuthentication">Stateful Authenication</a>
 * <a href="#userCreate">Create User</a>
 * <a href="#userRead">Read User</a>
-* <a href="#userInfoRead">Read User</a>
+* <a href="#userInfoRead">Read User Info</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
