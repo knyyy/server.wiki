@@ -14,6 +14,8 @@ In the parameter lists below, **(r)** specifies a required parameter and **(o)**
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
 
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
+* <a href="#statelessAuthentication">Stateless Authentication</a>
+* <a href="#statefulAuthentication">Stateful Authentication</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -44,6 +46,44 @@ None.
          "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
          "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is.>
        }
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
+***
+# <a name="statelessAuthentication">Stateless Authentication</a>
+***
+
+## What does it do?
+Allows one-time authenticated access for initial mobile application logins. Returns the user's hashed password if authentication is successful.
+
+## URL
+    user/auth
+
+## Input Parameters
+* (r) user -- The username of the user attempting to login.
+* (r) password -- The password of the user attempting to login.
+* (r) client -- The client name of the device performing the action (e.g., ohmage-android)
+
+## Example POST
+       POST /app/user/auth HTTP/1.1
+	Host: www.andwellness.org
+	User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
+	Content-Length: 17
+	Content-Type: application/x-www-form-urlencoded
+
+	user=user&password=password&client=android
+
+## Output Format
+
+### Success
+    {
+       "result" : "success",
+       "hashed_password": "$2a$13$..."
     }
 
 ### Failure
