@@ -14,8 +14,8 @@ In the parameter lists below, **(r)** specifies a required parameter and **(o)**
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
 
 ***
-
 # Server Configuration Read
+***
 
 ## What does it do?
 Returns information about a particular ohmage install.
