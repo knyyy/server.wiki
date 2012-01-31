@@ -16,7 +16,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 
 ***
-# <a name="serverConfigurationRead">Server Configuration Read</a>
+# <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
 ***
 
 ## What does it do?
