@@ -18,6 +18,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#statefulAuthentication">Stateful Authenication</a>
 * <a href="#userCreate">Create User</a>
 * <a href="#userRead">Read User</a>
+* <a href="#userInfoRead">Read User</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -133,7 +134,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="createUser">Create User</a>
+# <a name="userCreate">Create User</a>
 ***
 
 ## What does it do?
@@ -180,7 +181,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="readUser">Read User</a>
+# <a name="userRead">Read User</a>
 ***
 
 ## What does it do?
@@ -232,3 +233,65 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <br />
 
+***
+# <a name="userInfoRead">Read User Info</a>
+***
+
+## What does it do?
+Returns detailed user information regarding the logged-in user's permissions in the system and their association with classes and campaigns.
+
+## URL
+    user_info/read
+
+## Input Parameters
+* (r) auth_token = Authentication token.
+* (r) client = A string representing the client.
+
+## Example POST
+    POST /app/user_info/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+   
+     auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+     &client=ohmage-gwt
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+        "data" : {
+            "<requesting user's username>" : {
+            "permissions": {
+            "can_create_campaigns" : true
+            "is_admin" : true
+        },
+        "campaigns" : { 
+            "<First campaign URN>" : "<First campaign name>", 
+            "<Second campaign URN>" : "<Second campaign name>", 
+            ... 
+        },
+        "campaign_roles" : [ 
+            "<First unique campaign role>", 
+            "<Second unique campaign role>", 
+            ... 
+        ],
+        "classes" : { 
+            "<First class URN>" : "<First class name>", 
+            "<Second class URN>" : "<Second class name>",
+            ...
+         },
+         "class_roles" : [ 
+             "<First unique class role>", 
+             "<Second unique class role>",
+             ...
+         ]
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
