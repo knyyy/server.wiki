@@ -19,6 +19,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userCreate">Create User</a>
 * <a href="#userRead">Read User</a>
 * <a href="#userInfoRead">Read User Info</a>
+* <a href="#userStatsRead">Read User Stats</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -288,6 +289,59 @@ Returns detailed user information regarding the logged-in user's permissions in 
              "<Second unique class role>",
              ...
          ]
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
+***
+# <a name="userStatsRead">Read User Stats</a>
+***
+
+## What does it do?
+Returns the following statistics about a user: hours since last survey upload, hours since last mobility upload, past day percent successful survey location updates, past day percent successful mobility location updates. The 'user' must be part of the 'campaign'. Also, the 'user' must be either the user that generated the auth_token' and the campaign must be running, or they must be a supervisor in the 'campaign'.
+
+## URL
+    user_stats/read
+
+## Input Parameters
+Authentication
+(r) auth_token = A valid authentication token from user/auth_token
+OR
+(r) user = A username of the user attempting to login
+(r) password = A password for the above user. 
+
+Additional Parameters
+(r) client = A string describing the client performing the action.
+(r) campaign_urn = A campaign URN specifying the campaign to return stats against.
+(r) username = This is the username of the user's data that the stats are being calculated against.
+
+## Example POST
+    POST /app/user_info/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+   
+     campaign_urn=urn:ohmage:nih:moms
+     &client=ohmage-gwt
+     &auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+     &username=username
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+        "stats" : {
+            "Hours Since Last Survey Upload" : 3.5,
+            "Hours Since Last Mobility Upload" : 6.78,
+            "Past Day Percent Successful Survey Location Updates" : 0.45,
+            "Past Day Percent Successful Mobility Location Updates" : 1.0
+        }
     }
 
 ### Failure
