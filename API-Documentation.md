@@ -308,9 +308,10 @@ Returns the following statistics about a user: hours since last survey upload, h
     user_stats/read
 
 ## Input Parameters
-### Authentication
+### Supports Token-Based Authentication ...
 * (r) auth_token = A valid authentication token from user/auth_token
-### OR
+
+### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
 * (r) password = A password for the above user. 
 
