@@ -70,13 +70,13 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 * (r) client -- The client name of the device performing the action (e.g., ohmage-android)
 
 ## Example POST
-       POST /app/user/auth HTTP/1.1
-	Host: www.andwellness.org
-	User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
-	Content-Length: 17
-	Content-Type: application/x-www-form-urlencoded
+    POST /app/user/auth HTTP/1.1
+     Host: www.andwellness.org
+     User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
+     Content-Length: 17
+     Content-Type: application/x-www-form-urlencoded
 
-	user=user&password=password&client=android
+     user=user&password=password&client=ohmage-android
 
 ## Output Format
 
