@@ -308,16 +308,16 @@ Returns the following statistics about a user: hours since last survey upload, h
     user_stats/read
 
 ## Input Parameters
-Authentication
-(r) auth_token = A valid authentication token from user/auth_token
+* Authentication
+** (r) auth_token = A valid authentication token from user/auth_token
 OR
-(r) user = A username of the user attempting to login
-(r) password = A password for the above user. 
+** (r) user = A username of the user attempting to login
+** (r) password = A password for the above user. 
 
 Additional Parameters
-(r) client = A string describing the client performing the action.
-(r) campaign_urn = A campaign URN specifying the campaign to return stats against.
-(r) username = This is the username of the user's data that the stats are being calculated against.
+** (r) client = A string describing the client performing the action.
+** (r) campaign_urn = A campaign URN specifying the campaign to return stats against.
+** (r) username = This is the username of the user's data that the stats are being calculated against.
 
 ## Example POST
     POST /app/user_info/read HTTP/1.1
