@@ -69,9 +69,9 @@ Allows one-time authenticated access for initial mobile application logins. Retu
     user/auth
 
 ## Input Parameters
-* (r) user -- The username of the user attempting to login.
-* (r) password -- The password of the user attempting to login.
-* (r) client -- The client name of the device performing the action (e.g., ohmage-android)
+* (r) user = The username of the user attempting to login.
+* (r) password = The password of the user attempting to login.
+* (r) client = The client name of the device performing the action (e.g., ohmage-android)
 
 ## Example POST
     POST /app/user/auth HTTP/1.1
@@ -107,9 +107,9 @@ Generates an authentication token that can be used across multiple client reques
     user/auth_token
 
 ## Input Parameters
-* (r) user -- The username of the user attempting to login.
-* (r) password -- The password of the user attempting to login.
-* (r) client -- The client name of the device performing the action (e.g., ohmage-android)
+* (r) user = The username of the user attempting to login.
+* (r) password = The password of the user attempting to login.
+* (r) client = The client name of the device performing the action (e.g., ohmage-android)
 
 ## Example POST
     POST /app/user/auth_token HTTP/1.1
