@@ -16,6 +16,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
 * <a href="#statefulAuthentication">Stateful Authentication</a>
+* <a href="#createUser">Create User</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -83,7 +84,7 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 ### Success
     {
        "result" : "success",
-       "hashed_password": "$2a$13$..."
+       "hashed_password": "42..."
     }
 
 ### Failure
@@ -122,6 +123,53 @@ Generates an authentication token that can be used across multiple client reques
     {
        "result" : "success",
        "token": "1234567890"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
+***
+# <a name="createUser">Create User</a>
+***
+
+## What does it do?
+Creates a new user in the system. The user will have the capabilities as described by the input parameters. Only admin users may create new users.
+
+## URL
+    user/create
+
+## Input Parameters
+* (r) auth_token = Authentication token.
+* (r) client = A string representing the client.
+* (r) username = The new user's username.
+* (r) password = The new user's password.
+* (r) admin = [true | false] Whether this user should be an admin.
+* (r) enabled = [true | false] Whether or not this account should be enabled.
+* (o) new_account = [true | false] Whether or not the user must change their password before being able to use any of the APIs. The default is 'true'.
+* (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
+
+## Example POST
+    POST /app/user/auth_token HTTP/1.1
+     Host: www.andwellness.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: 1234
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+   
+     username=new.user
+     &password=new.pass
+     &admin=false
+     &enabled=true
+     &client=ohmage-gwt
+
+## Output Format
+
+### Success
+    {
+       "result" : "success",
     }
 
 ### Failure
