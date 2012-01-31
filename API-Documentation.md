@@ -13,8 +13,10 @@ In the parameter lists below, **(r)** specifies a required parameter and **(o)**
 
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
 
+* <a href="#serverConfigurationRead">Server Configuration Read</a>
+
 ***
-# Server Configuration Read
+# <a name="serverConfigurationRead">Server Configuration Read</a>
 ***
 
 ## What does it do?
