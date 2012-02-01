@@ -918,7 +918,7 @@ TODO
 
 ### Success
     {
-        "result" : "success",
+        "result" : "success"
     }
 
 ### Failure
@@ -958,7 +958,7 @@ TODO
 
 ### Success
     {
-        "result" : "success",
+        "result" : "success"
     }
 
 ### Failure
