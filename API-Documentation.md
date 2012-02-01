@@ -1402,7 +1402,7 @@ Each campaign running in an ohmage application represents a grouping of surveys.
 All fields are required.
 
 <table border="1" cellpadding="10" cellspacing="0">
-<tr><td>key</td><td>usage/description</td></tr>
+<tr bgcolor="blue"><td>key</td><td>usage/description</td></tr>
 <tr><td>survey_key</td><td>A UUID unique to this survey response.</td></tr>
 <tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td>
 <tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td>
