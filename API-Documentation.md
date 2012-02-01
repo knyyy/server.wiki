@@ -1469,6 +1469,42 @@ All fields are required.
 </tr>
 </table>
 
+## An Example Survey Response
+    [
+        {
+            "time":1257272467077,
+            "timezone":"PT",
+            "location_status":"valid"
+            "location": {
+                "latitude":38.8977,
+                "longitude":-77.0366,
+                "accuracy":30,
+                "time":1257272467077,
+                "timezone":"PT"
+            },
+            "survey_launch_context": {
+                "launch_time":1257272467077,
+                "launch_timezone":"PT",
+                "active_triggers":[]
+            }
+            "survey_id":"specificStressfulEvent",
+            "responses: [
+                {
+                    "prompt_id":"specificStressfulEventHoursAgo",
+                    "value":1
+                },
+                {
+                    "prompt_id":"specificStressfulEventWhatHappened",
+                    "value":"I sat on the 405 for an hour in practically stopped traffic."
+                },
+                {
+                    "prompt_id":"specificStressfulEventPhoto",
+                    "value":"e5bc0c9a-5773-4088-80ad-af7d0e3c14fb"
+                }
+            ] 
+        }
+    ]
+
 ## Prompt Response When a User Skips a Prompt
 
 When the user intentionally skips a question (i.e., by pressing "Skip"), the response must be set to the special string `SKIPPED`. Whether a prompt is skippable or not depends on its configuration.
