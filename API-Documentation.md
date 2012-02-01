@@ -1,5 +1,5 @@
 # API Documentation
-<a name="top"><p style="font-color:white">Top</p></a>
+<a name="top">Top</a>
 
 The client-server protocol uses [JSON](http://json.org) over HTTP. For domains that have SSL certificates, SSL/TLS 1.0 is supported.
 
@@ -24,6 +24,8 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userStatsRead">User Stats Read</a>
 * <a href="#userSearch">User Search</a>
 * <a href="#userUpdate">User Update</a>
+* <a href="#userChangePassword">User Change Password</a>
+* <a href="#userDelete">User Delete</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -34,6 +36,9 @@ Returns information about a particular ohmage install.
 
 ## URL
     config/read
+
+## Accessibility
+Anyone may access this API call.
 
 ## Input Parameters
 None.
@@ -71,6 +76,9 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 
 ## URL
     user/auth
+
+## Accessibility
+Anyone may access this API. It helps if they are already a user in the system.
 
 ## Input Parameters
 * (r) user = The username of the user attempting to login.
@@ -110,6 +118,9 @@ Generates an authentication token that can be used across multiple client reques
 ## URL
     user/auth_token
 
+## Accessibility
+Anyone may access this API. It helps if they are already a user in the system.
+
 ## Input Parameters
 * (r) user = The username of the user attempting to login.
 * (r) password = The password of the user attempting to login.
@@ -143,10 +154,13 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Creates a new user in the system. The user will have the capabilities as described by the input parameters. Only admin users may create new users.
+Creates a new user in the system. The user will have the capabilities as described by the input parameters.
 
 ## URL
     user/create
+
+## Accessibility
+Only users with admin capabilities may access this API.
 
 ## Input Parameters
 * (r) auth_token = Authentication token.
@@ -194,6 +208,9 @@ Returns a list of users belonging to the query criteria described by the input p
 
 ## URL
     user/read
+
+## Accessibility
+TODO
 
 ## Input Parameters
 * (r) auth_token = Authentication token.
@@ -247,6 +264,9 @@ Returns detailed user information regarding the logged-in user's permissions in 
 
 ## URL
     user_info/read
+
+## Accessibility
+TODO
 
 ## Input Parameters
 * (r) auth_token = Authentication token.
@@ -311,6 +331,9 @@ Returns the following statistics about a user: hours since last survey upload, h
 ## URL
     user_stats/read
 
+## Accessibility
+TODO
+
 ## Input Parameters
 ### Supports Token-Based Authentication ...
 * (r) auth_token = A valid authentication token from user/auth_token
@@ -364,6 +387,9 @@ Designed for administrators to view all of the information in the system, this A
 
 ## URL
     user/search
+
+## Accessibility
+Only admins may access this API call.
 
 ## Input Parameters
 * (r) auth_token = A valid authentication token from user/auth_token
@@ -439,6 +465,9 @@ Allows updates to user information.
 ## URL
     user/update
 
+## Accessibility
+TODO
+
 ## Input Parameters
 * (r) auth_token = Authentication token.
 * (r) client = A string representing the client.
@@ -486,3 +515,93 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
+***
+# <a name="userChangePassword">User Change Password</a>
+***
+
+## What does it do?
+Allows users their passwords. Admins also have access to this API for any user.
+
+## URL
+    user/change_password
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) client = A short description of the client making the request.
+* (r) user = Username
+* (r) password = Plaintext password
+* (r) new_password = New password
+* (o) username = The username of the user whose password you wish to change. Only admins may use this parameter.
+
+## Example POST
+    POST /app/user/change_password HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      username=joe.bob
+      &password=my.password
+      &new_password=super.cool
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+
+***
+# <a name="userDelete">User Delete</a>
+***
+
+## What does it do?
+Deletes users. 
+
+## URL
+    user/change_password
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) client = A short description of the client making the request.
+* (r) user = Username
+* (r) password = Plaintext password
+* (r) new_password = New password
+* (o) username = The username of the user whose password you wish to change. Only admins may use this parameter.
+
+## Example POST
+    POST /app/user/change_password HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      username=joe.bob
+      &password=my.password
+      &new_password=super.cool
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
