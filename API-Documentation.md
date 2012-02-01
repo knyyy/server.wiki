@@ -1,4 +1,5 @@
-# <a name="top">API Documentation</a>
+# API Documentation
+<a name="top" \>
 The client-server protocol uses [JSON](http://json.org) over HTTP. For domains that have SSL certificates, SSL/TLS 1.0 is supported.
 
 Most server APIs may only be accessed using an HTTP POST. Exceptions are documented in the appropriate API call. Clients that attempt to use GET where it is not allowed will receive an HTTP 405.
@@ -24,7 +25,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userUpdate">User Update</a>
 
 ***
-# <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
+# <a name="serverConfigurationRead">Server Configuration Read</a>
 ***
 
 ## What does it do?
