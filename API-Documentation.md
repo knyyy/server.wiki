@@ -1,5 +1,5 @@
 # API Documentation
-<a name="top">Top</a>
+<a name="top"><p style="font-color:white">Top</p></a>
 
 The client-server protocol uses [JSON](http://json.org) over HTTP. For domains that have SSL certificates, SSL/TLS 1.0 is supported.
 
