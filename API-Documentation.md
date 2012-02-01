@@ -16,11 +16,11 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
 * <a href="#statefulAuthentication">Stateful Authenication</a>
-* <a href="#userCreate">User -- Create</a>
-* <a href="#userRead">User -- Read</a>
-* <a href="#userInfoRead">User Info -- Read</a>
-* <a href="#userStatsRead">User Stats -- Read</a>
-* <a href="#userSearch">User -- Search</a>
+* <a href="#userCreate">User Create</a>
+* <a href="#userRead">User Read</a>
+* <a href="#userInfoRead">User Info Read</a>
+* <a href="#userStatsRead">User Stats Read</a>
+* <a href="#userSearch">User Search</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
@@ -317,7 +317,7 @@ Returns the following statistics about a user: hours since last survey upload, h
 * (r) password = A password for the above user. 
 
 ### Additional Parameters
-* (r) client = A string describing the client performing the action.
+* (r) client = A string identifying the client performing the action.
 * (r) campaign_urn = A campaign URN specifying the campaign to return stats against.
 * (r) username = This is the username of the user's data that the stats are being calculated against.
 
@@ -344,6 +344,80 @@ Returns the following statistics about a user: hours since last survey upload, h
             "Past Day Percent Successful Survey Location Updates" : 0.45,
             "Past Day Percent Successful Mobility Location Updates" : 1.0
         }
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
+***
+# <a name="userSearch">User Search</a>
+***
+
+## What does it do?
+Designed for administrators to view all of the information in the system, this API provides a user with the ability to see anything about users. Providing no parameters will provide you with everything about all of the users in the system; the proverbial "with great power comes great responsibility" should be greatly considered here.
+
+## URL
+    user/search
+
+## Input Parameters
+* (r) auth_token = A valid authentication token from user/auth_token
+* (r) client = A string identifying the client performing the action.
+* (o) username = A partial username string limiting the results only those users whose username contains this string.
+* (o) admin = true/false, this limits the results to only those users whose admin status matches this parameter.
+* (o) enabled = true/false, this limits the results to only those users whose account's enabled status matches this parameter.
+* (o) new_account = true/false, this limits the results to only those users whose new account status matches this parameter.
+* (o) campaign_creation_privilege = true/false, this limits the results to only those users whose campaign creation privilege matches this parameter.
+* (o) first_name = A partial first name string limiting the results to only those users that have a personal entry and their first name contains this string.
+* (o) last_name = A partial last name string limiting the results to only those users that have a personal entry and their last name contains this string.
+* (o) organization = A partial organization string limiting the results to only those users that have a personal entry and their organization value contains this string.
+* (o) personal_id = A partial personal ID string limiting the results to only those users that have a personal entry and their personal ID contains this string.
+* (o) email_address = A partial email address string limiting the results to only those users that have a personal entry and their email address contains this string.
+* (o) json_data = A string limiting the results to only those users that have a personal entry and their JSON data contains this value.
+
+## Example POST
+    POST /app/user/search HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+   
+     auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=ohmage-gwt&username=bob.bui&new_account=false
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+        "data":{
+            "username1":{
+                "permissions":{
+                    "admin":true,
+                    "enabled":true,
+                    "new_account":false,
+                    "can_create_campaigns":true
+                },
+                "campaigns":[
+                    "urn:campaign:one",
+                    "urn:campaign:two"
+                ],
+                "classes":[
+                    "urn:class:one",
+                    "urn:class:two",
+                    "urn:class:three"
+                ]
+                "personal":{
+                   "first_name":"First",
+                   "last_name":"Last",
+                   "organization":"CENS",
+                   "personal_id":"12345",
+                   "email_address":"root@localhost.localdomain"
+                }
+            },
+            ...
+        }    
     }
 
 ### Failure
