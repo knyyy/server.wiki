@@ -455,7 +455,7 @@ Allows updates to user information.
 * (∏) json_data = A JSONObject containing additional information about the user.
 
 Ø = If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
-∏ = This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
+∏ = This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a Ø must be present.
 
 ## Example POST
     POST /app/user/update HTTP/1.1
