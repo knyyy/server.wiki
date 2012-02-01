@@ -34,6 +34,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classCreate">Class Create</a>
 * <a href="#classRead">Class Read</a>
 * <a href="#classRosterRead">Class Roster Read</a>
+* <a href="#classRosterRead">Class Search</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1112,8 +1113,79 @@ TODO
     <class id>,<first username>,<first user's class role>
     <class id>,<second username>,<second user's class role>
     <second class id>,<third username>,<third user's class role>
-    <second class id>,<first username>,<first user's second class' role>
+    <second class id>,<first username>,<first user's second class role>
     ...
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classSearch">Class Search</a>
+***
+
+## What does it do?
+This API is designed for administrators to allow them to read all of the information about any class. If none of the optional parameters that limit the results are given, then all information about all classes will be returned. Great power, great responsibility.
+
+## URL
+    class/search
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (o) class_urn = A partial class URN limiting the results to only those classes whose URN contains this value.
+* (o) class_name = A partial class name limiting the results to only those classes whose name contains this value.
+* (o) description = A partial class description limiting the results to only those classes whose description contains this value.
+
+## Example POST
+    POST /app/class/search HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &class_urn=urn:class:los_angeles
+      &client=ohmage-MWoC
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+        "data" : {
+            "urn:class:one" : {
+                "name" : "Class One",
+                "description" : "This class has a description.",
+                "usernames" : [
+                    "user1",
+                    "user2",
+                    "user3"
+                ],
+                "campaigns" : [
+                    "urn:campaign:one",
+                    "urn:campaign:two"
+                ],
+            },
+            "urn:class:two" : {
+                "name" : "Class 2",
+                "usernames" : [
+                    "user3",
+                    "user4",
+                    "user5"
+                 ],
+                 "campaigns" : [
+                     "urn:campaign:one"
+                 ]
+            }
+        }
+    }     
+      
 
 ### Failure
 
