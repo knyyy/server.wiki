@@ -27,6 +27,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userChangePassword">User Change Password</a>
 * <a href="#userDelete">User Delete</a>
 * <a href="#campaignCreate">Campaign Create</a>
+* <a href="#campaignRead">Campaign Read</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -614,7 +615,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 Creates campaigns. 
 
 ## URL
-    user/change_password
+    campaign/create
 
 ## Accessibility
 TODO
@@ -636,7 +637,7 @@ TODO
      Content-Type: application/x-www-form-urlencoded
      Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
-      &running_state=running
+      running_state=running
       &privacy_state=shared
       &description=Some%20description
       &classes=urn:class:pigs_in_space,urn:another:class
@@ -648,6 +649,127 @@ TODO
     {
         "result":"success",
     }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="campaignCreate">Campaign Read</a>
+***
+
+## What does it do?
+Reads campaigns. 
+
+## URL
+    campaign/read
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = A valid authentication token.
+* (r) client = A short description of the client making the request.
+* (r) output_format = short || long || xml
+* (o) campaign_urn_list = urn:campaign:CS101,urn:campaign:CS102
+* (o) start_date = 2011-11-01
+* (o) end_date = 2011-11-11
+* (o) privacy_state = shared || private
+* (o) running_state = running || stopped
+* (o) user_role = author (used as a filter on the logged-in user)
+* (o) class_urn_list = urn:class:class1,urn:class:class2
+
+## Example POST
+    POST /app/campaign/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      running_state=running
+      &privacy_state=shared
+      &description=Some%20description
+      &classes=urn:class:pigs_in_space,urn:another:class
+      &xml=xmlFile_withType"text/xml"
+
+## Output Format
+
+### Success -- short output_format
+    {
+        "result" : "success",
+        "metadata" : {
+            "number_of_results": 2, 
+            "items" : [
+                "urn:campaign1", 
+                "urn:campaign2"
+            ]
+        },
+        "data": 
+        {
+            "urn:campaign1": {
+                "name":"campaign1",
+                "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+                "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign.",
+                "running_state" : "running",
+                "privacy_state" : "shared",
+                "creation_timestamp":"2010-04-20 20:08:21",
+                "user_roles" : ["author", "participant", "analyst"],
+                "description" : "Awesome campaign!"
+            },
+            "urn:campaign2": {
+                "name":"campaign2",
+                "running_state" : "inactive",
+                "privacy_state" : "private",
+                "creation_timestamp":"2010-03-20 20:08:21",
+                "user_roles" : ["author"],
+                "description" : "Lame campaign o.O"
+            }
+        }
+    }
+
+### Success -- long output_format
+
+    {
+        "result":"success", 
+        "metadata": {
+            "number_of_results": 2, 
+            "items" : [
+                "urn:campaign:campaign1", 
+                "urn:campaign:campaign2"
+            ]
+        }
+        "data":[ {
+            "urn:campaign:campaign1": {
+                "name":"CHIPTS",
+                "creation_timestamp":"2010-04-20 20:08:21.634121"
+                "description":"monitoring sleep patterns",
+                "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+                "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign.",
+                "running_state":"running",
+                "privacy_state":"public",
+                "user_roles":["author", "participant", "analyst"]
+                "classes":["urn:class:CS101", "urn:class:CS202",...]
+                "user_role_campaign":{ 
+                    "author":["Bob","Jane","Bill"], 
+                    "supervisor":["Miss.Jones"],
+                    "participant":["Bob","Jane","Anna"],
+                    "analyst":["Bob","Joe","Mike"]
+                },
+               "xml": "<XML Configuration>",
+           },
+           "urn:campaign:campaign2": {
+               ...
+           }, 
+          ...
+         ]
+     }
+
+### Success -- xml output_format
+
+    <The contents of the XML.>
 
 ### Failure
 
