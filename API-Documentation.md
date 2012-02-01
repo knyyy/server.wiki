@@ -639,6 +639,7 @@ TODO
      Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
       running_state=running
+      &client=kermit
       &privacy_state=shared
       &description=Some%20description
       &classes=urn:class:pigs_in_space,urn:another:class
@@ -691,6 +692,7 @@ TODO
      Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
       running_state=running
+      &client=ohmage-js
       &privacy_state=shared
       &description=Some%20description
       &classes=urn:class:pigs_in_space,urn:another:class
@@ -813,6 +815,7 @@ Admin access only.
      Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
       running_state=running
+      &client=ohmage-gwt
       &privacy_state=shared
       &description=Some%20description
       &classes=urn:class:pigs_in_space,urn:another:class
