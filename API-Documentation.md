@@ -952,7 +952,7 @@ TODO
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
      
-      auth_token=fb4f20c4-792e-4106-ac14-1cf82884aaf1&campaign_urn=urn:campaign:quit_smoking
+      auth_token=fb4f20c4-792e-4106-ac14-1cf82884aaf1&campaign_urn=urn:campaign:quit_smoking&client=ohmage-android
 
 ## Output Format
 
