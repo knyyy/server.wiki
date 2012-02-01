@@ -29,6 +29,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#campaignCreate">Campaign Create</a>
 * <a href="#campaignRead">Campaign Read</a>
 * <a href="#campaignSearch">Campaign Search</a>
+* <a href="#campaignUpdate">Campaign Update</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -861,6 +862,63 @@ Admin access only.
      "urn:campaign2": {
          ...
   }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="campaignUpdate">Campaign Update</a>
+***
+
+## What does it do?
+Updates campaigns.
+
+## URL
+    campaign/update
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = Token
+* (r) client = A short description of the client making the request.
+* (r) campaign_urn = URN for the campaign being modified.
+* (o) running_state = New running state.
+* (o) privacy_state =  New privacy state.
+* (o) class_list_add = A comma-separated list of classes that already exist in the system and that the currently logged in user is a member of. Any classes that are in this list but the campaign is not current associated with will have a new association created and its members will also be associated with the campaign.
+* (o) class_list_remove = A comma-separated list of classes that already exist in the system and that the currently logged in user is a member of. Any classes that are in this list will have their associations removed and the user-campaign relationship removed as well
+* (o) xml = A new XML file that defines the campaign.
+* (o) description = A new description of the campaign.
+* (o) user_role_list_add = A list of users and roles to add to the campaign with the format user1;role1,user2;role1,user1;role2
+* (o) user_role_list_remove = A list of users and roles to remove from the campaign with the format user1;role1,user1;role2,user2;role3
+
+## Example POST
+    POST /app/campaign/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      running_state=running
+      &client=ohmage-gwt
+      &auth_token=de2c22ac-db47-47a4-8ec6-1522906061e0
+      &campaign_urn=urn:some:campaign
+      &running_state=running
+      &privacy_state=shared
+      &description=Some%20description
+      &classes=urn:class:artificial_intelligence,urn:another:class
+      &xml=xmlFile_withType"text/xml"
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+    }
 
 ### Failure
 
