@@ -37,6 +37,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classSearch">Class Search</a>
 * <a href="#classUpdate">Class Update</a>
 * <a href="#classRosterUpdate">Class Roster Update</a>
+* <a href="#classDelete">Class Delete</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1261,7 +1262,7 @@ TODO
 ## Input Parameters
 * (r) auth_token = The authentication token.
 * (r) client = A string representing the client.
-* (r) roster = <Contents of the roster file.>
+* (r) roster = `<Contents of the roster file.>`
 
 ## Example POST
     POST /app/class/roster/update HTTP/1.1
