@@ -21,6 +21,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userInfoRead">User Info Read</a>
 * <a href="#userStatsRead">User Stats Read</a>
 * <a href="#userSearch">User Search</a>
+* <a href="#userUpdate">User Update</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
