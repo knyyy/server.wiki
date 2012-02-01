@@ -16,10 +16,11 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
 * <a href="#statefulAuthentication">Stateful Authenication</a>
-* <a href="#userCreate">Create User</a>
-* <a href="#userRead">Read User</a>
-* <a href="#userInfoRead">Read User Info</a>
-* <a href="#userStatsRead">Read User Stats</a>
+* <a href="#userCreate">User -- Create</a>
+* <a href="#userRead">User -- Read</a>
+* <a href="#userInfoRead">User Info -- Read</a>
+* <a href="#userStatsRead">User Stats -- Read</a>
+* <a href="#userSearch">User -- Search</a>
 
 ***
 # <a name="serverConfigurationRead" style="font-color:black;">Server Configuration Read</a>
