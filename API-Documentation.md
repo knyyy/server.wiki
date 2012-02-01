@@ -657,7 +657,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
-# <a name="campaignCreate">Campaign Read</a>
+# <a name="campaignRead">Campaign Read</a>
 ***
 
 ## What does it do?
