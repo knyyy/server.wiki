@@ -1407,7 +1407,7 @@ All fields are required.
 <tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td></tr>
 <tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td></tr>
 <tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
-<tr><td>location</td><td>A JSON object for housing location data.
+<tr><td>location</td><td>A JSON object for housing location data.<br />
 <table border="1">
 <tr><td>latitude</td><td>A double representing latitude.</td></tr>
 <tr><td>longitude</td><td>A double representing longitude.</td></tr>
@@ -1418,20 +1418,21 @@ All fields are required.
 </table>
 </td></tr>
 <tr><td>survey_id</td><td>A string defining a survey in the campaign's associated configuration file at the XPath <tt>/surveys/survey/id</tt></td></tr>
-<tr><td>survey_launch_context</td><td>A JSON object with variable properties that describes the survey's launch context. 
+<tr><td>survey_launch_context</td><td>A JSON object with variable properties that describes the survey's launch context. <br />
 <table border="1">
 <tr><td>launch_time</td><td>The milliseconds since the UNIX epoch when this survey was started.</td></tr>
 <tr><td>launch_timezone</td><td>The timezone of the device when this survey was started.</td></tr>
 <tr><td>active_triggers</td><td>A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.</td></tr>
 </table>
 </td></tr>
-<tr><td>responses</td><td>A JSON array composed of JSON object prompt responses and/or JSON object repeatable set responses.
+<tr><td>responses</td><td>A JSON array composed of JSON object prompt responses and/or JSON object repeatable set responses. 
+<br />
 <table border="1">
 <tr><td colspan="2">Repeatable Set: A JSON object with the following elements.</td></tr>
 <tr><td>repeatable_set_id</td><td>A string id for a repeatable set of prompts.</td></tr>
 <tr><td>skipped</td><td>A boolean string which identifies that the extra iterations of the repeatable set were skipped (the end user refused to answer another iteration instead of just stopping normally).</td></tr>
 <tr><td>not_displayed</td><td>A boolean string. If true, identifies that the repeatable set was not displayed to the end user. If true, the responses element must be an empty array.</td></tr>
-<tr><td>responses</td><td>An array of objects representing the prompt responses in this repeatable set.</td></tr>
+<tr><td>responses</td><td>An array of objects representing the prompt responses in this repeatable set.<br /></td></tr>
 </table>
 <table border="1">
 <tr><td colspan="2">Single Prompt Response: A JSON object with the following elements.</td></tr>
