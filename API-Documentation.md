@@ -32,6 +32,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#campaignUpdate">Campaign Update</a>
 * <a href="#campaignDelete">Campaign Delete</a>
 * <a href="#classCreate">Class Create</a>
+* <a href="#classRead">Class Read</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1006,6 +1007,68 @@ TODO
     {
         "result" : "success"
     }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classRead">Class Read</a>
+***
+
+## What does it do?
+Returns class names, descriptions and users for one or many classes.
+
+## URL
+    class/read
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) class_urn_list = A comma-separated list of class URNs.
+
+## Example POST
+    POST /app/class/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &class_urn=urn:class:los_angeles
+      &client=ohmage-MWoC
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+        "data": {
+            "urn:class:user:is:privileged" : {
+            "name" : "AndWellness",
+            "description" : "Ohmage, formerly known as AndWellness and intermittently known as Mobilize and incorrectly pronounced as homage."
+             "users" : {
+                "joe.shmoe" : "privileged",
+                "other.guy" : "restricted",
+                 "some.one" : "restricted",
+                 ...
+             }
+         },
+         "urn:class:user:is:restricted" : {
+             "name" : "Other",
+             "description" : "",
+             "users" : {
+                 "this.guy" : "",
+                 "joe.shmoe" : "",
+                 ...
+             }
+         }
+     }
 
 ### Failure
 
