@@ -36,6 +36,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classRosterRead">Class Roster Read</a>
 * <a href="#classSearch">Class Search</a>
 * <a href="#classUpdate">Class Update</a>
+* <a href="#classRosterUpdate">Class Roster Update</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1236,7 +1237,50 @@ TODO
 
 ### Success
     {
+        "result" : "success"
+    }     
+      
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classRosterUpdate">Class Roster Update</a>
+***
+
+## What does it do?
+Allows the list of users that belong to a class to be updated. The class rosters are CSV files where each line must be of the form: <Existing class URN>,<Existing username>,<Valid class role>
+
+## URL
+    class/roster/update
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) roster = <Contents of the roster file.>
+
+## Example POST
+    POST /app/class/roster/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &client=ohmage-MWoC
+      &roster=<Contents of file.>
+
+## Output Format
+
+### Success
+    {
         "result" : "success",
+        "warning_messages" : [JSONArray of warning messages]
     }     
       
 ### Failure
