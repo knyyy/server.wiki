@@ -31,6 +31,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#campaignSearch">Campaign Search</a>
 * <a href="#campaignUpdate">Campaign Update</a>
 * <a href="#campaignDelete">Campaign Delete</a>
+* <a href="#classCreate">Class Create</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -953,6 +954,51 @@ TODO
      Content-Type: application/x-www-form-urlencoded
      
       auth_token=fb4f20c4-792e-4106-ac14-1cf82884aaf1&campaign_urn=urn:campaign:quit_smoking&client=ohmage-android
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classCreate">Class Create</a>
+***
+
+## What does it do?
+Creates classes.
+
+## URL
+    class/create
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) class_urn = The new class' URN.
+* (r) class_name = The new class' name.
+* (o) description = An optional description for the class.
+
+## Example POST
+    POST /app/class/create HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &class_urn=urn:class:new
+      &class_name=New class.
+      &client=ohmage-js
 
 ## Output Format
 
