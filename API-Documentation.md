@@ -1251,7 +1251,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Allows the list of users that belong to a class to be updated. The class rosters are CSV files where each line must be of the form: <Existing class URN>,<Existing username>,<Valid class role>
+Allows the list of users that belong to a class to be updated. The class rosters are CSV files where each line must be of the form: `<Existing class URN>,<Existing username>,<Valid class role>`
 
 ## URL
     class/roster/update
