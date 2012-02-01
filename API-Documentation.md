@@ -26,6 +26,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userUpdate">User Update</a>
 * <a href="#userChangePassword">User Change Password</a>
 * <a href="#userDelete">User Delete</a>
+* <a href="#campaignCreate">Campaign Create</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -560,7 +561,6 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
-
 ***
 # <a name="userDelete">User Delete</a>
 ***
@@ -592,6 +592,56 @@ TODO
       username=joe.bob
       &password=my.password
       &new_password=super.cool
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="campaignCreate">Campaign Create</a>
+***
+
+## What does it do?
+Creates campaigns. 
+
+## URL
+    user/change_password
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = Token
+* (r) client = A short description of the client making the request.
+* (r) running_state = Initial running state.
+* (r) privacy_state = Initial privacy state.
+* (r) class_urn_list = A comma-separated list of classes that already exist in the system and that the currently logged in user is a member of.
+* (r) xml = An XML file that defines the campaign.
+* (o) description = A description of the campaign.
+
+## Example POST
+    POST /app/campaign/create HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      auth_token=30a37363-8d2a-4f8e-ba28-518a0388a4aa
+      &running_state=running
+      &privacy_state=shared
+      &description=Some%20description
+      &classes=urn:class:pigs_in_space,urn:another:class
+      &xml=xmlFile_withType"text/xml"
 
 ## Output Format
 
