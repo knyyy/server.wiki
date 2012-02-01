@@ -454,8 +454,8 @@ Allows updates to user information.
 * (o$$) email_address = The user's email address.
 * (o$$) json_data = A JSONObject containing additional information about the user.
 
-$ If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
-$$ This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
+* <tt>$</tt> If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
+* <tt>$$</tt> This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
 
 ## Example POST
     POST /app/user/update HTTP/1.1
