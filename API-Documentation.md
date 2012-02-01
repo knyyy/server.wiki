@@ -1402,61 +1402,70 @@ Each campaign running in an ohmage application represents a grouping of surveys.
 All fields are required.
 
 <table border="1" cellpadding="10" cellspacing="0">
-<tr bgcolor="blue"><td>key</td><td>usage/description</td></tr>
+<tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
 <tr><td>survey_key</td><td>A UUID unique to this survey response.</td></tr>
-<tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td>
-<tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td>
-</tr>
+<tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td></tr>
+<tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td></tr>
+<tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
+<tr><td>location</td><td>A JSON object for housing location data.
+<table border="1">
+<tr><td>latitude</td><td>A double representing latitude.</td></tr>
+<tr><td>longitude</td><td>A double representing longitude.</td></tr>
+<tr><td>provider</td><td>A non-empty string representing the location provider. (e.g., GPS or network).</td></tr>
+<tr><td>accuracy</td><td>A float representing accuracy in meters from actual location.</td></tr>
+<tr><td>time</td><td>A long value representing the milliseconds since the UNIX epoch at which time this location value was collected.</td></tr>
+<tr><td>timezone</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
 </table>
-
-*  location_status : A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u>
-* location : A JSON object for housing location data
-** latitude : A double representing latitude.
-** longitude : A double representing latitude.
-** provider : A non-empty string representing the location provider. (e.g., GPS or network). 
-** accuracy : A float representing accuracy in meters from actual location.
-** time : A long value representing the milliseconds since the UNIX epoch at which time this location value was collected.
-** timezone : The timezone ID for the timezone of the device when this location value was collected.
-* survey_id : A string defining a survey in the campaign's associated configuration file at the XPath `/surveys/survey/id`
-* survey_launch_context : an object with variable properties that describes the survey's launch context. 
-** launch_time : The milliseconds since the UNIX epoch when this survey was started.
-** launch_timezone : The timezone of the device when this survey was started.
-** active_triggers : A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.
-* responses : an array composed of prompt responses and/or repeatable sets responses.
-** repeatable_set_id : The id for a repeatable set of prompts
-** skipped : true/false. Identifies that the extra iterations of the repeatable set were skipped (the end user refused to answer another iteration instead of just stopping normally).
-** not_displayed : true/false. If true, identifies that the repeatable set was not displayed to the end user. If true, the responses element must be an empty array.
-** responses : Prompt responses as defined below (prompt_id-value pairs).
-** Each repeatable set iteration is grouped together in an array.
-** - OR -
-** prompt_id : The prompt id.
-** value : The data type of this value is dependent on the prompt type.
+</td></tr>
+<tr><td>survey_id</td><td>A string defining a survey in the campaign's associated configuration file at the XPath <tt>/surveys/survey/id</tt></td></tr>
+<tr><td>survey_launch_context</td><td>A JSON object with variable properties that describes the survey's launch context. 
+<table border="1">
+<tr><td>launch_time</td><td>The milliseconds since the UNIX epoch when this survey was started.</td></tr>
+<tr><td>launch_timezone</td><td>The timezone of the device when this survey was started.</td></tr>
+<tr><td>active_triggers</td><td>A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.</td></tr>
+</table>
+</td></tr>
+<tr><td>responses</td><td>A JSON array composed of prompt responses and/or repeatable set responses.
+<table border="1">
+<tr><td>Repeatable Sets: A JSON object with the following elements.</td></tr>
+<tr><td>repeatable_set_id</td><td>A string id for a repeatable set of prompts.</td></tr>
+<tr><td>skipped</td><td>A boolean string which identifies that the extra iterations of the repeatable set were skipped (the end user refused to answer another iteration instead of just stopping normally).</td></tr>
+<tr><td>not_displayed</td><td>A boolean string. If true, identifies that the repeatable set was not displayed to the end user. If true, the responses element must be an empty array.</td></tr>
+<tr><td>responses</td><td>An array of objects representing the prompt responses in this repeatable set.</td></tr>
+</table>
+<table border="1">
+<tr><td>Single Prompt Response: A JSON object with the following elements.</td></tr>
+<tr><td>prompt_id</td><td>A string id for a prompt.</td></tr>
+<tr><td>value</td><td>The data type of this value is dependent on the prompt type.</td></tr>
+</table>
+</td></tr>
+</table>
 
 ## Data Type Examples
 <table border="1" cellpadding="10" cellspacing="0">
-<tr>
-<td>type</td><td>example</td>
+<tr bgcolor="#99CCFF">
+<th>Prompt Type</th><th>Constraints</th><th>Example</th>
 </tr>
 <tr>
-<td><tt>number</tt> or <tt>hours_before_now</tt> -- an integer within a range</td><td>`"value":1</td>
+<td><tt>number</tt> or <tt>hours_before_now</tt></td><td>An integer within a range.</td><td>`"value":1</td>
 </tr>
 <tr>
-<td><tt>text</tt> -- free-form text</td><td>`"value":"I just tweeted that I updated my Facebook status."</td>
+<td><tt>text</tt></td><td>Free-form text.</td><td>`"value":"I just tweeted that I updated my Facebook status."</td>
 </tr>
 <tr>
-<td><tt>multi_choice</tt> -- a JSON array of items where each item is an integer key from a table of key-value pairs representing the choices. </td><td>`"value":[0,1,2]</td>
+<td><tt>multi_choice</tt></td><td>A JSON array of items where each item is an integer key from a table of key-value pairs representing the choices.</td><td>`"value":[0,1,2]</td>
 </tr>
 <tr>
-<td><tt>multi_choice_custom</tt> -- a JSON array of label values chosen by the user</td><td>`"value":["apple","banana"]</td>
+<td><tt>multi_choice_custom</tt></td><td>A JSON array of label values chosen by the user.</td><td>`"value":["apple","banana"]</td>
 </tr>
 <tr>
-<td><tt>single_choice</tt> -- an item that is an integer key from a table of key-value pairs representing the choices</td><td>`"value":1</td>
+<td><tt>single_choice</tt></td><td>An item that is an integer key from a table of key-value pairs representing the choices</td><td>`"value":1</td>
 </tr>
 <tr>
-<td><tt>single_choice_custom</tt> -- the label value of the item the user chose.</td><td>`"value":"spork"</td>
+<td><tt>single_choice_custom</tt></td><td>The label value of the item the user chose.</td><td>`"value":"spork"</td>
 </tr>
 <tr>
-<td><tt>photo</tt> -- a UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
+<td><tt>photo</tt></td><td>A UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
 </tr>
 </table>
 
