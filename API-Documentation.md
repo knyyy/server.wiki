@@ -1425,16 +1425,16 @@ All fields are required.
 <tr><td>active_triggers</td><td>A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.</td></tr>
 </table>
 </td></tr>
-<tr><td>responses</td><td>A JSON array composed of prompt responses and/or repeatable set responses.
+<tr><td>responses</td><td>A JSON array composed of JSON object prompt responses and/or JSON object repeatable set responses.
 <table border="1">
-<tr><td>Repeatable Sets: A JSON object with the following elements.</td></tr>
+<tr><td colspan="2">Repeatable Set: A JSON object with the following elements.</td></tr>
 <tr><td>repeatable_set_id</td><td>A string id for a repeatable set of prompts.</td></tr>
 <tr><td>skipped</td><td>A boolean string which identifies that the extra iterations of the repeatable set were skipped (the end user refused to answer another iteration instead of just stopping normally).</td></tr>
 <tr><td>not_displayed</td><td>A boolean string. If true, identifies that the repeatable set was not displayed to the end user. If true, the responses element must be an empty array.</td></tr>
 <tr><td>responses</td><td>An array of objects representing the prompt responses in this repeatable set.</td></tr>
 </table>
 <table border="1">
-<tr><td>Single Prompt Response: A JSON object with the following elements.</td></tr>
+<tr><td colspan="2">Single Prompt Response: A JSON object with the following elements.</td></tr>
 <tr><td>prompt_id</td><td>A string id for a prompt.</td></tr>
 <tr><td>value</td><td>The data type of this value is dependent on the prompt type.</td></tr>
 </table>
