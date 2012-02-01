@@ -1395,6 +1395,88 @@ TODO
        ... contents of jpeg ...
        --AAABBB
 
+## Survey Response JSON Format
+
+Each campaign running in an ohmage application represents a grouping of surveys. Each survey upload is represented by a JSON object that must adhere to the following specification. TODO: link to campaign docs
+
+All fields are required.
+
+*  survey_key : A UUID unique to this survey response.
+*  time : An int specifying the number of milliseconds since the UNIX epoch.
+*  timezone : The timezone ID for the timezone of the device when this survey was taken.
+*  location_status : A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u>
+* location : A JSON object for housing location data
+** latitude : A double representing latitude.
+** longitude : A double representing latitude.
+** provider : A non-empty string representing the location provider. (e.g., GPS or network). 
+** accuracy : A float representing accuracy in meters from actual location.
+** time : A long value representing the milliseconds since the UNIX epoch at which time this location value was collected.
+** timezone : The timezone ID for the timezone of the device when this location value was collected.
+* survey_id : A string defining a survey in the campaign's associated configuration file at the XPath `/surveys/survey/id`
+* survey_launch_context : an object with variable properties that describes the survey's launch context. 
+** launch_time : The milliseconds since the UNIX epoch when this survey was started.
+** launch_timezone : The timezone of the device when this survey was started.
+** active_triggers : A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.
+* responses : an array composed of prompt responses and/or repeatable sets responses.
+** repeatable_set_id : The id for a repeatable set of prompts
+** skipped : true/false. Identifies that the extra iterations of the repeatable set were skipped (the end user refused to answer another iteration instead of just stopping normally).
+** not_displayed : true/false. If true, identifies that the repeatable set was not displayed to the end user. If true, the responses element must be an empty array.
+** responses : Prompt responses as defined below (prompt_id-value pairs).
+** Each repeatable set iteration is grouped together in an array.
+** - OR -
+** prompt_id : The prompt id.
+** value : The data type of this value is dependent on the prompt type.
+
+## Data Type Examples
+<table border="1" cellpadding="10" cellspacing="0">
+<tr>
+<td>type</td><td>example</td>
+</tr>
+<tr>
+<td>`number` or `hours_before_now` -- an integer within a range</td><td>`"value":1</td>
+</tr>
+<tr>
+<td>`text` -- free-form text</td><td>`"value":"I just tweeted that I updated my Facebook status.</td>
+</tr>
+<tr>
+<td>`multi_choice` -- a JSON array of items where each item is an integer key from a table of key-value pairs representing the choices. </td><td>`"value":[0,1,2]</td>
+</tr>
+<tr>
+<td>`multi_choice_custom` -- a JSON array of label values chosen by the user</td><td>`"value":["apple","banana"]</td>
+</tr>
+<tr>
+<td>`single_choice` -- an item that is an integer key from a table of key-value pairs representing the choices</td><td>`"value":1</td>
+</tr>
+<tr>
+<td>`single_choice_custom` -- the label value of the item the user chose.</td><td>`"value":"spork"</td>
+</tr>
+<tr>
+<td>`photo` -- a UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
+</tr>
+</table>
+
+## Prompt Response When a User Skips a Prompt
+
+When the user intentionally skips a question (i.e., by pressing "Skip"), the response must be set to the special string `SKIPPED`. Whether a prompt is skippable or not depends on its configuration.
+  
+    "responses":[
+        {
+            "prompt_id":0,
+            "value":"SKIPPED"
+        },...
+    ]
+
+## Prompt Response When a Prompt Is Conditionally Not Displayed 
+
+When a prompt is not displayed because of a condition evaluating to false, the string `NOT_DISPLAYED` must be sent as the response.  
+
+    "responses":[
+        {
+            "prompt_id":0,
+            "value":"NOT_DISPLAYED"
+        },...
+     ]
+
 ## Output Format
 
 ### Success
