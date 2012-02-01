@@ -136,7 +136,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="userCreate">Create User</a>
+# <a name="userCreate">User Create</a>
 ***
 
 ## What does it do?
@@ -183,7 +183,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="userRead">Read User</a>
+# <a name="userRead">User Read</a>
 ***
 
 ## What does it do?
@@ -236,7 +236,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="userInfoRead">Read User Info</a>
+# <a name="userInfoRead">User Info Read</a>
 ***
 
 ## What does it do?
@@ -299,7 +299,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <br />
 
 ***
-# <a name="userStatsRead">Read User Stats</a>
+# <a name="userStatsRead">User Stats Read</a>
 ***
 
 ## What does it do?
@@ -418,6 +418,63 @@ Designed for administrators to view all of the information in the system, this A
             },
             ...
         }    
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<br />
+
+***
+# <a name="userUpdate">User Update</a>
+***
+
+## What does it do?
+Allows updates to user information.
+
+## URL
+    user/update
+
+## Input Parameters
+* (r) auth_token = Authentication token.
+* (r) client = A string representing the client.
+* (r) username = The user to be updated's username
+* (o) admin = [true | false] Whether this user should be an admin.
+* (o) enabled = [true | false] Whether or not this account should be enabled.
+* (o) new_account = [true | false] Whether or not the user must change their password before being able to use any of the APIs. The default is 'true'.
+* (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
+* (o+) first_name = The user's first name.
+* (o+) last_name = The user's last name.
+* (o+) organization = The organization to which the user belongs.
+* (o+) personal_id = The user's personal ID.
+* (o++) email_address = The user's email address.
+* (o++) json_data = A JSONObject containing additional information about the user.
+
++ If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
+++ This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
+
+## Example POST
+    POST /app/user/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      admin=true
+      &new_account=true
+      &first_name=Bob
+      &last_name=Builder
+      &organization=Deep Thoughts
+      &personal_id=42
+
+
+## Output Format
+
+### Success
+    {
+        "result":"success",
     }
 
 ### Failure
