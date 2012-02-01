@@ -34,7 +34,8 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classCreate">Class Create</a>
 * <a href="#classRead">Class Read</a>
 * <a href="#classRosterRead">Class Roster Read</a>
-* <a href="#classRosterRead">Class Search</a>
+* <a href="#classSearch">Class Search</a>
+* <a href="#classUpdate">Class Update</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1187,6 +1188,57 @@ TODO
     }     
       
 
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classUpdate">Class Update</a>
+***
+
+## What does it do?
+Allows classes to be modified. Users may be added or removed and the class metadata (name and description) may be modified.
+
+## URL
+    class/update
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) class_urn = URN for the class being modified.
+* (o) class_name = A new name for the class.
+* (o) description = A new description of the class.
+* (o) user_list_add = A list of users and their roles to add to the class . The format is <username1>;<role1>,<username2>;<role2>,...
+** Note: They will be added to all of the campaigns associated with this class based on the campaign's default role.
+* (o) user_list_remove = A list of users to remove from the class and subsequently prunes their permissions if necessary.
+
+## Example POST
+    POST /app/class/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &client=ohmage-MWoC
+      &class_urn=urn:some:class:that:user:is:privileged:in
+      &name=New%20name
+      &description=Some%20description
+      &user_list_add=privileged.gal;privileged,restricted.guy;restricted
+      &user_list_remove=user.to.remove1,user.to.remove2
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+    }     
+      
 ### Failure
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
