@@ -714,7 +714,7 @@ TODO
         {
             "urn:campaign1": {
                 "name":"campaign1",
-                "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+                "icon_url":http://some.domain/path/to/icon.extension",
                 "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign.",
                 "running_state" : "running",
                 "privacy_state" : "shared",
@@ -749,7 +749,7 @@ TODO
                 "name":"CHIPTS",
                 "creation_timestamp":"2010-04-20 20:08:21.634121"
                 "description":"monitoring sleep patterns",
-                "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+                "icon_url":"http://some.domain/path/to/icon.extension",
                 "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign.",
                 "running_state":"running",
                 "privacy_state":"public",
@@ -855,7 +855,7 @@ Admin access only.
              "urn:class:one",
               "urn:class:two"
          ]
-         "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+         "icon_url":"http://some.domain/path/to/icon.extension",
          "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign."
      },
      "urn:campaign2": {
