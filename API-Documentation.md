@@ -17,7 +17,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 
 * <a href="#serverConfigurationRead">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
-* <a href="#statefulAuthentication">Stateful Authenication</a>
+* <a href="#statefulAuthentication">Stateful Authentication</a>
 * <a href="#userCreate">User Create</a>
 * <a href="#userRead">User Read</a>
 * <a href="#userInfoRead">User Info Read</a>
@@ -28,6 +28,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#userDelete">User Delete</a>
 * <a href="#campaignCreate">Campaign Create</a>
 * <a href="#campaignRead">Campaign Read</a>
+* <a href="#campaignSearch">Campaign Search</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -770,6 +771,93 @@ TODO
 ### Success -- xml output_format
 
     <The contents of the XML.>
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="campaignSearch">Campaign Search</a>
+***
+
+## What does it do?
+This API is intended for administrators to view any information about any of the campaigns in the system. If all of the optional parameters are missing, then all of the information about all of the campaigns in the system is returned. With great power comes great responsibility.
+
+## URL
+    campaign/search
+
+## Accessibility
+Admin access only.
+
+## Input Parameters
+* (r) auth_token = auth_token
+* (r) client = ohmage-gwt
+* (o) campaign_urn = A partial campaign URN to limit the results to only those campaigns whose URN contain this value.
+* (o) campaign_name = A partial campaign name to limit the results to only those campaigns whose name contains this value.
+* (o) description = A partial campaign description to limit the results to only those campaigns whose description contains this value.
+* (o) xml = A partial XML to limit the results to only those campaigns whose XML contains this value.
+* (o) authored_by = A partial authored by value to limit the results to only those campaigns that contain an authored by value and whose value contains this value.
+* (o) start_date = An ISO 8601-formatted date to limit the results to campaigns that were created on or after this date.
+* (o) end_date = An ISO 8601-formatted date to limit the results to campaigns that were created on or before this date.
+* (o) privacy_state = A campaign privacy state limiting the results to campaigns that have this privacy state.
+* (o) running_state = A campaign running state limiting the results to campaigns that have this running state.
+
+## Example POST
+    POST /app/campaign/search HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+    
+      running_state=running
+      &privacy_state=shared
+      &description=Some%20description
+      &classes=urn:class:pigs_in_space,urn:another:class
+      &xml=xmlFile_withType"text/xml"
+
+## Output Format
+
+### Success
+    {
+        "result" : "success",
+        "data" : {
+            "urn:campaign1": {
+            "name" : "campaign1",
+            "description" : "Awesome campaign!",
+            "xml" : "<The campaign's XML>",
+            "creation_timestamp":"2010-04-20 20:08:21",
+            "running_state" : "running",
+            "privacy_state" : "shared",
+            "user_role_camaign" : {
+            "participant" : [
+                "user1",
+                "user2"
+             ],
+             "analyst" : [
+                 "user1",
+                 "user3"
+             ],
+             "author" : [
+                 "user2"
+             ],
+             "supervisor" : [
+                 "user2",
+                 "user4
+             ]
+         },
+         "classes" : [
+             "urn:class:one",
+              "urn:class:two"
+         ]
+         "icon_url":"<nowiki>http://some.domain/path/to/icon.extension</nowiki>",
+         "authored_by":"The name of the entity, not necessarily the user, that authored or owns this campaign."
+     },
+     "urn:campaign2": {
+         ...
+  }
 
 ### Failure
 
