@@ -38,6 +38,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classUpdate">Class Update</a>
 * <a href="#classRosterUpdate">Class Roster Update</a>
 * <a href="#classDelete">Class Delete</a>
+* <a href="#surveyUpload">Survey Upload</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1317,6 +1318,82 @@ TODO
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &client=ohmage-MWoC
       &class_urn=urn:class:out_of_date
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+    }     
+      
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="surveyUpload">Survey Upload</a>
+***
+
+## What does it do?
+Allows survey responses for a particular campaign to be uploaded to the system. The content type must be multipart/form-data. Images may be attached with a content type of `image/jpeg`.
+
+## URL
+    survey/upload
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) client = A string representing the client.
+* (r) campaign_urn = A campaign URN.
+* (r) campaign_creation_timestamp = The creation timestamp of the campaign.
+* (r) username = The username of the participant taking the survey.
+* (r) password = The hashed password of the participant taking the survey.
+* (r) client = A string representing the client.
+* (r) surveys = A JSON array of data packets (See below for specification.)
+* 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
+
+## Example POST
+    POST /app/survey/upload HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Content-Type: multipart/form-data, Boundary=AAABBB
+
+       --AAABBB
+       content-disposition: form-data; name="campaign_urn"
+
+       urn:mobilize:sleep
+       --AAABBB
+       content-disposition: form-data; name="campaign_creation_timestamp"
+
+       00:00:01 01-01-01
+       --AAABBB
+       content-disposition: form-data; name="client"
+
+       android-2.2
+       --AAABBB
+       content-disposition: form-data; name="username"
+
+       beyonce
+       --AAABBB
+       content-disposition: form-data; name="password"
+
+       hashedPassword
+       --AAABBB
+       content-disposition: form-data; name="surveys"
+
+       ... JSON data ...
+       --AAABBB 
+       content-disposition: attachment; name="f1718569-2d54-4706-b3ac-2e6d63ad023b"
+       content-type: image/jpeg
+       content-transfer-encoding: binary
+        
+       ... contents of jpeg ...
+       --AAABBB
 
 ## Output Format
 
