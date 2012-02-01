@@ -33,6 +33,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#campaignDelete">Campaign Delete</a>
 * <a href="#classCreate">Class Create</a>
 * <a href="#classRead">Class Read</a>
+* <a href="#classRosterRead">Class Roster Read</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1069,6 +1070,50 @@ TODO
              }
          }
      }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="classRosterRead">Class Roster Read</a>
+***
+
+## What does it do?
+Returns a CSV text file containing newline-separated lists of users associated with the provided class URNs.
+
+## URL
+    class/roster/read
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) class_urn_list = A comma-separated list of class URNs.
+
+## Example POST
+    POST /app/class/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &class_urn=urn:class:los_angeles
+      &client=ohmage-MWoC
+
+## Output Format
+
+### Success
+    <class id>,<first username>,<first user's class role>
+    <class id>,<second username>,<second user's class role>
+    <second class id>,<third username>,<third user's class role>
+    <second class id>,<first username>,<first user's second class' role>
+    ...
 
 ### Failure
 
