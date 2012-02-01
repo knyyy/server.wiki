@@ -447,15 +447,15 @@ Allows updates to user information.
 * (o) enabled = [true | false] Whether or not this account should be enabled.
 * (o) new_account = [true | false] Whether or not the user must change their password before being able to use any of the APIs. The default is 'true'.
 * (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
-* (o$) first_name = The user's first name.
-* (o$) last_name = The user's last name.
-* (o$) organization = The organization to which the user belongs.
-* (o$) personal_id = The user's personal ID.
-* (o$$) email_address = The user's email address.
-* (o$$) json_data = A JSONObject containing additional information about the user.
+* (Ø) first_name = The user's first name.
+* (Ø) last_name = The user's last name.
+* (Ø) organization = The organization to which the user belongs.
+* (Ø) personal_id = The user's personal ID.
+* (∏) email_address = The user's email address.
+* (∏) json_data = A JSONObject containing additional information about the user.
 
-* <tt>$</tt> If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
-* <tt>$$</tt> This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
+Ø = If the user doesn't already have a personal entry, then all of the items with this symbol must be present.<br />
+∏ = This is not required to create a new personal enty, but if it is included, the user must already have a personal entry or those labeled with a (+) must be present.
 
 ## Example POST
     POST /app/user/update HTTP/1.1
