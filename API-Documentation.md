@@ -634,9 +634,8 @@ TODO
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
-     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+     Set-Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
-      auth_token=30a37363-8d2a-4f8e-ba28-518a0388a4aa
       &running_state=running
       &privacy_state=shared
       &description=Some%20description
