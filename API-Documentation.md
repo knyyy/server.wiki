@@ -1401,9 +1401,14 @@ Each campaign running in an ohmage application represents a grouping of surveys.
 
 All fields are required.
 
-*  survey_key : A UUID unique to this survey response.
-*  time : An int specifying the number of milliseconds since the UNIX epoch.
-*  timezone : The timezone ID for the timezone of the device when this survey was taken.
+<table border="1" cellpadding="10" cellspacing="0">
+<tr><td>key</td><td>usage/description</td></tr>
+<tr><td>survey_key</td><td>A UUID unique to this survey response.</td></tr>
+<tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td>
+<tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td>
+</tr>
+</table>
+
 *  location_status : A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u>
 * location : A JSON object for housing location data
 ** latitude : A double representing latitude.
@@ -1433,25 +1438,25 @@ All fields are required.
 <td>type</td><td>example</td>
 </tr>
 <tr>
-<td>`number` or `hours_before_now` -- an integer within a range</td><td>`"value":1</td>
+<td><tt>number</tt> or <tt>hours_before_now</tt> -- an integer within a range</td><td>`"value":1</td>
 </tr>
 <tr>
-<td>`text` -- free-form text</td><td>`"value":"I just tweeted that I updated my Facebook status.</td>
+<td><tt>text</tt> -- free-form text</td><td>`"value":"I just tweeted that I updated my Facebook status."</td>
 </tr>
 <tr>
-<td>`multi_choice` -- a JSON array of items where each item is an integer key from a table of key-value pairs representing the choices. </td><td>`"value":[0,1,2]</td>
+<td><tt>multi_choice</tt> -- a JSON array of items where each item is an integer key from a table of key-value pairs representing the choices. </td><td>`"value":[0,1,2]</td>
 </tr>
 <tr>
-<td>`multi_choice_custom` -- a JSON array of label values chosen by the user</td><td>`"value":["apple","banana"]</td>
+<td><tt>multi_choice_custom</tt> -- a JSON array of label values chosen by the user</td><td>`"value":["apple","banana"]</td>
 </tr>
 <tr>
-<td>`single_choice` -- an item that is an integer key from a table of key-value pairs representing the choices</td><td>`"value":1</td>
+<td><tt>single_choice</tt> -- an item that is an integer key from a table of key-value pairs representing the choices</td><td>`"value":1</td>
 </tr>
 <tr>
-<td>`single_choice_custom` -- the label value of the item the user chose.</td><td>`"value":"spork"</td>
+<td><tt>single_choice_custom</tt> -- the label value of the item the user chose.</td><td>`"value":"spork"</td>
 </tr>
 <tr>
-<td>`photo` -- a UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
+<td><tt>photo</tt> -- a UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
 </tr>
 </table>
 
@@ -1461,7 +1466,7 @@ When the user intentionally skips a question (i.e., by pressing "Skip"), the res
   
     "responses":[
         {
-            "prompt_id":0,
+            "prompt_id":"advertisingType",
             "value":"SKIPPED"
         },...
     ]
@@ -1472,7 +1477,7 @@ When a prompt is not displayed because of a condition evaluating to false, the s
 
     "responses":[
         {
-            "prompt_id":0,
+            "prompt_id":"snackChoice",
             "value":"NOT_DISPLAYED"
         },...
      ]
