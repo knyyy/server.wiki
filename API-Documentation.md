@@ -1,5 +1,6 @@
 # API Documentation
-<a name="top" \>
+<a name="top">Top</a>
+
 The client-server protocol uses [JSON](http://json.org) over HTTP. For domains that have SSL certificates, SSL/TLS 1.0 is supported.
 
 Most server APIs may only be accessed using an HTTP POST. Exceptions are documented in the appropriate API call. Clients that attempt to use GET where it is not allowed will receive an HTTP 405.
@@ -59,8 +60,7 @@ None.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="statelessAuthentication">Stateless Authentication</a>
@@ -98,8 +98,7 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="statefulAuthentication">Stateful Authentication</a>
@@ -137,8 +136,7 @@ Generates an authentication token that can be used across multiple client reques
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userCreate">User Create</a>
@@ -185,8 +183,7 @@ Creates a new user in the system. The user will have the capabilities as describ
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userRead">User Read</a>
@@ -239,8 +236,7 @@ Returns a list of users belonging to the query criteria described by the input p
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userInfoRead">User Info Read</a>
@@ -303,8 +299,7 @@ Returns detailed user information regarding the logged-in user's permissions in 
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userStatsRead">User Stats Read</a>
@@ -358,8 +353,7 @@ Returns the following statistics about a user: hours since last survey upload, h
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userSearch">User Search</a>
@@ -433,8 +427,7 @@ Designed for administrators to view all of the information in the system, this A
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="userUpdate">User Update</a>
@@ -491,5 +484,5 @@ Allows updates to user information.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top"Back to Top</a>
-<br />
+<a href="#top">Back to Top</a>
+
