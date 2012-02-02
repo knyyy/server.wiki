@@ -871,7 +871,7 @@ Admin access only.
      },
      "urn:campaign2": {
          ...
-  }
+    }
 
 ### Failure
 
