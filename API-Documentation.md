@@ -1928,8 +1928,8 @@ The column output is defined by two sections.
          "number_of_prompts": 7,
          "number_of_surveys": 1
      },
-     "result": "success"
- }
+         "result": "success"
+     }
 
 ### Failure
 
