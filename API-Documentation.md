@@ -39,6 +39,7 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classRosterUpdate">Class Roster Update</a>
 * <a href="#classDelete">Class Delete</a>
 * <a href="#surveyUpload">Survey Upload</a>
+* <a href="#surveyResponseRead">Survey Response Read</a>
 
 ***
 # <a name="serverConfigurationRead">Server Configuration Read</a>
@@ -1535,6 +1536,116 @@ When a prompt is not displayed because of a condition evaluating to false, the s
         "result" : "success"
     }     
       
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="surveyResponseRead">Survey Response Read</a>
+***
+
+## What does it do?
+Allows reading of survey responses with a variety of output formats and many different ways of controlling the items present in the response. 
+
+## URL
+    survey_response/read
+
+## Accessibility
+TODO
+
+## Input Parameters
+### Supports Token-Based Authentication ...
+* (r) auth_token = A valid authentication token from user/auth_token
+
+### ... or User-Password Authentication
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+* (r) campaign_urn = A valid campaign URN for the currently logged in user.
+* (r) client = The name of the software client accessing the API.
+* (r) column_list = One or more of the URNs in the table belown in a comma-separated list or urn:ohmage:special:all.
+* (o) end_date = Must be present if start_date is present; allows querying against a date range
+* (r) output_format = One of json-rows, json-columns, or csv.
+* (o) pretty_print = A boolean that if true will indent JSON output.
+* (o) prompt_id_list = Optional, but must be present if survey_id_list is not present. A comma separated list of prompt ids which must exist in the campaign being queried. urn:ohamge:special:all is also allowed.
+* (o) privacy_state = If present, must be one of "private" or "shared". The output is dependent on the access-control rules governing the role of the logged-in user.
+* (o) sort_order = Controls the SQL ORDER BY clause: a comma separated list containing user, timestamp, survey in any order. 
+* (o) start_date = Optional, but must be present if end_date is present: allows querying against a date range.
+* (o) suppress_metadata = A boolean [true|false] to control whether the metadata section of the output will be returned.
+* (o) survey_id_list = Optional, but must be present if prompt_id_list is not present. A comma separated list of survey ids which must exist in the campaign being queried. urn:ohamge:special:all is also allowed.
+* (r) user_list = A comma separated list of usernames that must be valid for the campaign being queried. urn:ohmage:special:all is also allowed.
+* (o) return_id = A boolean indicating whether to return the primary key of the survey for client update/delete purposes. This parameter is only available for json-rows output.
+* (o) collapse = A boolean indicating whether to collapse duplicate results: this is most useful when asking the API to provide specific columns e.g., when you only want the a list of unique users to be returned.
+* (o) num_survey_responses_to_skip = The number of survey responses to skip in chronological order in which they were taken.
+* (o) num_survey_responses_to_process = The number of survey responses to process after the skipping those to be skipped via 'num_survey_responses_to_skip'.
+
+## Notes on Input Parameters
+* csv output is returned as an attached file
+* column_list must a comma-separated list with a maximum length of 10 column URNs or <tt>urn:ohmage:special:all</tt> may be used to retrieve all columns. For row-based output, this parameter contains the attributes that appear with each "record" in the output.
+* both start_date and end_date must be ISO 8601 formatted date values. Both start_date and end_date are optional, but if one is present, the other must also be present. The server will return data for all dates if neither is present.
+* For output_format=csv, pretty_print is ignored.
+* Both prompt_id_list and survey_id_list are optional, but at least one of them must be present. The maximum number of prompts or surveys is ten. If you want all of the prompts or surveys in a particular campaign, use <tt>urn:ohmage:special:all</tt>.
+* suppress_metadata will cause the metadata section of the output not to be returned. This parameter is ignored for JSON output.
+
+## URNs for column_list Parameter
+
+<table border="1">
+<tr><th>URN/th><th>Description/Notes/th></tr>
+<tr><td><tt>urn:ohmage:user:id</td><td>The user's username in the system.</td></tr>
+<tr><td><tt>urn:ohmage:context:client</td><td>The "client" parameter set on the request for a survey upload. Client here refers to software client as opposed to user.</td></tr>
+<tr><td><tt>urn:ohmage:context:location:timezone</td><td>The timezone of the device when the location object was generated.</td></tr>
+<tr><td><tt>urn:ohmage:context:timezone</td><td>The timezone sent with a survey upload.</td></tr>
+<tr><td><tt> urn:ohmage:context:utc_timestamp </td><td>The epoch millis sent with the survey uploaded converted to a human-readable datetime</td></tr>
+<tr><td><tt> urn:ohmage:context:launch_context_short </td><td>The survey_launch_context sent with a survey upload. The short version contains the launch time and launch timezone.</td></tr>
+<tr><td><tt> urn:ohmage:context:launch_context_long </td><td>The survey_launch_context sent with a survey upload. The long version contains all reminder information that was uploaded with the survey is returned.</td></tr>
+<tr><td><tt>urn:ohmage:context:location:status </td><td>One of unavailable, valid, stale, inaccurate.</td></tr>
+<tr><td><tt> urn:ohmage:context:location:latitude</td><td>If the location_status, is unavailable, this value will be null or the empty string for csv output, otherwise it will be a double representing the latitude.</td></tr>
+<tr><td><tt> urn:ohmage:context:location:longitude </td><td>If the location_status, is unavailable, this value will be null or the empty string for csv output, otherwise it will be a double representing the longitude.</td></tr>
+<tr><td><tt> urn:ohmage:context:location:timestamp </td><td>The epoch milliseconds representing when the location was generated. If the location_status, is unavailable, this value will be null or the empty string for csv output.</td></tr>
+<tr><td><tt> urn:ohmage:context:location:accuracy </td><td>The location accuracy in meters. If the location_status is unavailable, this value will be null or the empty string for csv output.</td></tr>
+<tr><td><tt>urn:ohmage:context:location:provider</td><td>The location provider (e.g., GPS or network). If the location_status is unavailable, this value will be null or the empty string for csv output.</td></tr>
+<tr><td><tt> urn:ohmage:repeatable_set:id</td><td>The repeatable set id, if one exists.</td></tr>
+<tr><td><tt> urn:ohmage:repeatable_set:iteration </td><td>The repeatable set iteration, if one exists.</td></tr>
+<tr><td><tt> urn:ohmage:survey:id </td><td>The survey id of the uploaded survey. Also the same value as the survey id from the associated campaign configuration.</td></tr>
+<tr><td><tt> urn:ohmage:survey:id </td><td>The survey id of the uploaded survey. Also the same value as the survey id from the associated campaign configuration.</td></tr>
+<tr><td><tt> urn:ohmage:survey:title </td><td>The survey title retrieved from the associated campaign configuration.</td></tr>
+<tr><td><tt> urn:ohmage:survey:description </td><td>The survey description retrieved from the associated campaign configuration.</td></tr>
+<tr><td><tt> urn:ohmage:survey:privacy_state </td><td>The survey's privacy state: private or shared.</td></tr>
+<tr><td><tt> urn:ohmage:prompt:response </td><td>The user's prompt response. This value may be a number, a string, a JSON Array, or a JSON Object, depending on its prompt type When this URN is present in the column list passed to the API, the server will generate a unique column for each prompt in the query output. The label on the prompt column will be urn:ohmage:prompt:promptId where promptId is the actual id of the prompt in its associated configuration file.</td></tr>
+<tr><td><tt> urn:ohmage:context:epoch_millis </td><td>The milliseconds since the UNIX epoch at which time this survey was completed.</td></tr>
+<tr><td><tt> urn:ohmage:special:all </td><td>A special value that tells this API to return all items for a specific parameter e.g., all users would be user_list=urn:special:ohmage:all. This value is supported for user_list, prompt_id_list, survey_id_list, and column_list.</td></tr>
+
+
+
+
+
+
+
+</table>
+
+
+
+## Example POST
+    
+
+## Output Format
+
+### Success
+    {
+       "result" : "success",
+       "data" : {
+         "application_name" : "<Name of the application>",
+         "application_version" : "<Version of the application>",
+         "application_build" : "<Git version number>",
+         "default_survey_response_sharing_state" : "<Default response sharing state>",
+         "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
+         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is.>
+       }
+    }
+
 ### Failure
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
