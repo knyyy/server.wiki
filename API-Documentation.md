@@ -1593,7 +1593,7 @@ TODO
 ## URNs for column_list Parameter
 
 <table border="1">
-<tr><th>URN/th><th>Description/Notes/th></tr>
+<tr><th>URN</th><th>Description/Notes</th></tr>
 <tr><td><tt>urn:ohmage:user:id</td><td>The user's username in the system.</td></tr>
 <tr><td><tt>urn:ohmage:context:client</td><td>The "client" parameter set on the request for a survey upload. Client here refers to software client as opposed to user.</td></tr>
 <tr><td><tt>urn:ohmage:context:location:timezone</td><td>The timezone of the device when the location object was generated.</td></tr>
@@ -1617,34 +1617,112 @@ TODO
 <tr><td><tt> urn:ohmage:prompt:response </td><td>The user's prompt response. This value may be a number, a string, a JSON Array, or a JSON Object, depending on its prompt type When this URN is present in the column list passed to the API, the server will generate a unique column for each prompt in the query output. The label on the prompt column will be urn:ohmage:prompt:promptId where promptId is the actual id of the prompt in its associated configuration file.</td></tr>
 <tr><td><tt> urn:ohmage:context:epoch_millis </td><td>The milliseconds since the UNIX epoch at which time this survey was completed.</td></tr>
 <tr><td><tt> urn:ohmage:special:all </td><td>A special value that tells this API to return all items for a specific parameter e.g., all users would be user_list=urn:special:ohmage:all. This value is supported for user_list, prompt_id_list, survey_id_list, and column_list.</td></tr>
-
-
-
-
-
-
-
 </table>
-
-
 
 ## Example POST
     
+    POST /app/survey_response/read HTTP/1.1
+     Host: www.andwellness.org
+     User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
+     Content-Length: byte-length of content
+     Content-Type: application/x-www-form-urlencoded
+       
+      campaign_urn=urn:campaign:mobilize:sleep
+      &client=r_web
+      &user_list=user1,user2
+      &start_date=2010-09-13
+      &end_date=2010-09-14
+      &auth_token=auth_token
+      &prompt_id_list=urn:ohmage:special:all
+      &output_format=json-columns
 
-## Output Format
+## Output Format -- JSON Columns
+The column output is defined by two sections.
 
-### Success
+### Metadata
+* campaign_name = An echo of the campaign provided to the API
+* campaign_version = An echo of the campaign version provided to the API (to be discontinued)
+* number_of_prompts = The number of prompt responses in the output
+* number_of_surveys = The number of survey responses in the output
+* items = An array of the included column names
+### Data
+* An array of objects where each object is labelled by column name (from the items array in the metadata section) and contains an array of values specific to that column. For prompt responses, the values array is accompanied by a context object with the relevant prompt metadata.
+
+### Example
     {
-       "result" : "success",
-       "data" : {
-         "application_name" : "<Name of the application>",
-         "application_version" : "<Version of the application>",
-         "application_build" : "<Git version number>",
-         "default_survey_response_sharing_state" : "<Default response sharing state>",
-         "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
-         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is.>
-       }
-    }
+        "result": "success",
+        "metadata": {
+            "campaign_urn":"urn:campaign:nih",
+            "number_of_prompts": 3, 
+            "number_of_surveys":1,
+            "items:[           
+                "urn:ohmage:prompt:id:whatDidYouEat",
+                "urn:ohmage:prompt:id:foodGroup",
+                "urn:ohmage:prompt:id:howDoesItMakeYouFeel",
+                "urn:ohmage:context:user",
+                "urn:ohmage:context:timestamp",
+                "urn:ohmage:context:timezone", 
+                "urn:ohmage:context:location:longitude",
+                "urn:ohmage:context:location:latitude"
+            ]
+        }, 
+        "data": {
+            "urn:ohmage:context:user":{
+                "values":["user1","user1","user1"]
+            }
+           "urn:ohmage:prompt:id:whatDidYouEat":{
+               "context": {
+                   "unit":"food unit",
+                   "prompt_type":"single_choice",
+                   "display_type:"category",
+                  "choice_glossary":{
+                      "0":"broccoli",
+                      "1":"salad",
+                      "2":"cookies"
+                  }
+              }
+              "values":[0,1,2]
+          }, 
+          "urn:ohmage:prompt:id:foodGroup":{
+              "context": {
+                  "unit":"food unit",
+                  "prompt_type":"single_choice",
+                  "display_type:"category"
+                  "choice_glossary":{
+                      "0":"vegetable",
+                      "1":"fruit",
+                      "2":"snack"
+                  }
+              },
+              values:[0,0,2]
+          },
+          "urn:ohmage:prompt:id:howDoesItMakeYouFeel":{
+              "context": {
+                  "prompt_type":"single_choice",
+                  "display_type:"category"
+                  "choice_glossary":{
+                      "0":"full",
+                      "1":"empty",
+                      "2":"fun"
+                  }
+              },
+              values:[0,1,2],
+          },
+          "urn:ohmage:context:epoch_millis":{
+              "values": [
+                  7238973829,2783972895,23894023834
+              ]
+          },
+          "urn:ohmage:context:timezone":{
+              "values": [ "MST", "CST", "EST" ]
+          },
+          "urn:ohmage:context:location:longitude":{
+              "values":[ 43.106, 5.674, -9.7096 ]
+          },
+          "urn:ohmage:context:location:latitude":{
+              "values": [ -84.603, -84.765, 51.579 ]
+          }
+     }
 
 ### Failure
 
