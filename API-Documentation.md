@@ -1935,44 +1935,21 @@ The column output is defined by two sections.
 
 This example query
 
-`curl -v -d "auth_token=928368c8-b78f-49eb-a214-d98165df01a1&campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep&client=curl&user_list=josh.test&start_date=2011-04-16&end_date=2011-04-26&prompt_id_list=urn:ohmage:special:all&output_format=csv&column_list=urn:ohmage:survey:id,urn:ohmage:survey:title,urn:ohmage:prompt:response" http://localhost:8080/app/survey_response/read`
+   curl -v -d "auth_token=928368c8-b78f-49eb-a214-d98165df01a1
+              &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep
+              &client=curl
+              &user_list=josh.test
+              &start_date=2011-04-16
+              &end_date=2011-04-26
+              &prompt_id_list=urn:ohmage:special:all
+              &output_format=csv
+              &column_list=urn:ohmage:survey:id,urn:ohmage:survey:title,urn:ohmage:prompt:response"
+              http://localhost:8080/app/survey_response/read
 
 leads to the following output.
 
-`## begin metadata
-    #{"result":"success";"campaign_urn":"urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep";"number_of_prompts":80;"number_of_surveys":16}
-   ## end metadata
-   ## begin prompt contexts
-    #{"HowTired":{"unit":null;"display_label":"Tiredness Level";"prompt_type":"single_choice";"choice_glossary":[{"2":{"value":"1";"label":"Less tired"}};{"1":{"value":"0";"label":"Normal"}};{"0":{"value":"-1";"label":"More tired"}}]}}
-    #{"PhoneInterruption":{"unit":null;"display_label":"Phone/SMS Sleep Interruption";"prompt_type":"single_choice";"choice_glossary":[{"1":{"value":"1";"label":"Yes"}};{"0":{"value":"0";"label":"No"}}]}}
-    #{"timeToFallAsleep":{"unit":null;"display_label":"Time to Sleep";"prompt_type":"single_choice";"choice_glossary":[{"2":{"label":"Longer"}};{"1":{"label":"Normal"}};{"0":{"label":"Shorter"}}]}}
-    #{"WakeupTime":{"unit":null;"display_label":"Wakeup time";"prompt_type":"single_choice";"choice_glossary":[{"15":{"label":"After 12:00 pm"}};{"13":{"label":"11:00-11:30 am"}};{"14":{"label":"11:30 am-12:00 pm"}};{"11":{"label":"10:00-10:30 am"}};{"12":{"label":"10:30-11:00 am"}};{"3":{"label":"6:00-6:30 am"}};{"2":{"label":"5:30-6:00 am"}};{"1":{"label":"5:00-5:30 am"}};{"10":{"label":"9:30-10:00 am"}};{"0":{"label":"Before 5:00 am"}};{"7":{"label":"8:00-8:30 am"}};{"6":{"label":"7:30-8:00 am"}};{"5":{"label":"7:00-7:30 am"}};{"4":{"label":"6:30-7:00 am"}};{"9":{"label":"9:00-9:30 am"}};{"8":{"label":"8:00-9:00 am"}}]}}
-    #{"SleepTime":{"unit":null;"display_label":"Sleep time";"prompt_type":"single_choice";"choice_glossary":[{"3":{"label":"10:00-10:30 pm"}};{"2":{"label":"9:30-10:00 pm"}};{"10":{"label":"1:30-2:00 am"}};{"1":{"label":"9:00-9:30 pm"}};{"0":{"label":"Before 9 pm"}};{"7":{"label":"12:00-12:30 am"}};{"6":{"label":"11:30 pm-12:00 am"}};{"5":{"label":"11:00-11:30 pm"}};{"4":{"label":"10:30-11:00 pm"}};{"9":{"label":"1:00-1:30 am"}};{"8":{"label":"12:30-1:00 am"}};{"11":{"label":"After 2:00 am"}}]}}
-    #{"SleepQuality":{"unit":null;"display_label":"Sleep quality";"prompt_type":"single_choice";"choice_glossary":[{"3":{"value":"1";"label":"Good"}};{"2":{"value":"0";"label":"Ok"}};{"1":{"value":"-1";"label":"Bad"}};{"0":{"value":"-2";"label":"Very bad"}};{"4":{"value":"2";"label":"Very good"}}]}}
-    #{"TimesWakeup":{"unit":null;"display_label":"Times wakeup";"prompt_type":"single_choice";"choice_glossary":[{"3":{"value":"3";"label":"3 or more"}};{"2":{"value":"2";"label":"2"}};{"1":{"value":"1";"label":"1"}};{"0":{"value":"0";"label":"0"}}]}}
-    #{"Concentration":{"unit":null;"display_label":"Concentration Level";"prompt_type":"single_choice";"choice_glossary":[{"2":{"value":"1";"label":"More clear"}};{"1":{"value":"0";"label":"Normal"}};{"0":{"value":"-1";"label":"Less clear"}}]}}
-    #{"HoursOfSleep":{"unit":null;"display_label":"Number hours of sleep";"prompt_type":"number";"choice_glossary":null}}
-    #{"ActivityBeforeSleep":{"unit":null;"display_label":"Activity before Sleep";"prompt_type":"single_choice";"choice_glossary":[{"3":{"label":"TV"}};{"2":{"label":"Games"}};{"1":{"label":"Internet"}};{"0":{"label":"Homework"}};{"7":{"label":"Reading"}};{"6":{"label":"Chores"}};{"5":{"label":"Social-networking"}};{"4":{"label":"Socializing"}};{"8":{"label":"Other"}}]}}
-   ## end prompt contexts
-   ## begin data
-    #HowTired,PhoneInterruption,WakeupTime,TimesWakeup,Concentration,timeToFallAsleep,survey:id,HoursOfSleep,SleepTime,SleepQuality,survey:title,ActivityBeforeSleep
-     1,null,null,null,-1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,8,2,null,0,SleepPattern,19,7,-2,Sleep Pattern,1
-     -1,null,null,null,0,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,3,0,null,2,SleepPattern,12,6,0,Sleep Pattern,8
-     -1,null,null,null,-1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,1,3,null,1,SleepPattern,3,5,1,Sleep Pattern,0
-     1,null,null,null,1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,15,1,null,0,SleepPattern,12,0,2,Sleep Pattern,5
-     -1,null,null,null,-1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,15,1,null,0,SleepPattern,1,7,-2,Sleep Pattern,7
-     1,null,null,null,1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,0,1,3,null,1,SleepPattern,10,7,1,Sleep Pattern,1
-     -1,null,null,null,0,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,0,3,3,null,0,SleepPattern,24,6,2,Sleep Pattern,4
-     1,null,null,null,1,null,SleepImpact,null,null,null,Sleep Impact,null
-     null,1,5,2,null,2,SleepPattern,3,11,-2,Sleep Pattern,8
-   ## end data`
+    ##begin metadata
+
 
 ### Failure
 
