@@ -534,7 +534,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Allows users their passwords. Admins also have access to this API for any user.
+Allows users to change their passwords. Admins also have access to this API for any user.
 
 ## URL
     user/change_password
