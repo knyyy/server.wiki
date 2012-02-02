@@ -1619,6 +1619,14 @@ TODO
 <tr><td><tt> urn:ohmage:special:all </td><td>A special value that tells this API to return all items for a specific parameter e.g., all users would be user_list=urn:special:ohmage:all. This value is supported for user_list, prompt_id_list, survey_id_list, and column_list.</td></tr>
 </table>
 
+## Paging
+
+To do paging, you will need to use the num_survey_responses_to_skip, which will skip responses immediately after aggregating the data beginning with the first record, and num_survey_responses_to_process parameters, which will process this number of records starting after the records to be skipped have been. The responses are aggregated in descending chronological order, so the first survey response to be skipped will be the most recently generated survey response.
+
+For example, if there are 100 records that would be returned, the number of records per page are 10, and the user wants to view the third page, you should pass 20 for num_survey_responses_to_skip and 10 for num_survey_responses_to_process. This will return survey responses 21 through 30.
+
+The numbers do not need to coincide in any way. You may skip 13 and process 43. Also, you may skip and/or process more records than would be returned. If there are only 50 records, you may skip and/or process 100. If you skip more records than would be returned, you will be returned no survey responses. If you attempt to process more than would be returned, it will begin after the number skipped, if any remain, and process until the end of the list and stop.
+
 ## Example POST
     
     POST /app/survey_response/read HTTP/1.1
@@ -1722,7 +1730,206 @@ The column output is defined by two sections.
           "urn:ohmage:context:location:latitude":{
               "values": [ -84.603, -84.765, 51.579 ]
           }
-     }
+      }
+    }
+
+## Output Format -- JSON Rows
+    {
+        "data": [
+        {
+            "client": "android",
+            "latitude": null,
+            "launch_context_long": {
+                "active_triggers": [],
+                "launch_time": 2390983229,
+                "launch_timezone":"America/LosAngeles"
+             },
+             "launch_context_short": {"launch_time":2390983229, "launch_timezone":"America/LosAngeles"},
+             "location_accuracy": null,
+             "location_provider": null,
+             "location_status": "unavailable",
+             "location_timestamp": null,
+             "longitude": null,
+             "privacy_state": "private",
+             "repeatable_set_id": null,
+             "repeatable_set_iteration": null,
+             "responses": {
+                 "ActivityBeforeSleep": {
+                     "prompt_choice_glossary": {
+                         "0": {"label": "Homework"},
+                         "1": {"label": "Internet"},
+                         "2": {"label": "Games"},
+                         "3": {"label": "TV"},
+                         "4": {"label": "Socializing"},
+                         "5": {"label": "Social-networking"},
+                         "6": {"label": "Chores"},
+                         "7": {"label": "Reading"},
+                         "8": {"label": "Other"}
+                     },
+                     "prompt_display_type": "category",
+                     "prompt_response": 3,
+                     "prompt_text": "What were you doing during the hour before going to bed?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Activity",
+                     "prompt_index":0
+                 },
+                 "HoursOfSleep": {
+                     "prompt_display_type": "measurement",
+                     "prompt_response": 8,
+                     "prompt_text": "How many hours of sleep did you get?",
+                     "prompt_type": "number",
+                     "prompt_unit": "Hours",
+                     "prompt_index":1
+                 },
+                 "PhoneInterruption": {
+                     "prompt_choice_glossary": {
+                         "0": {
+                             "label": "No",
+                             "value": "0"
+                         },
+                         "1": {
+                             "label": "Yes",
+                             "value": "1"
+                         }
+                     },
+                     "prompt_display_type": "category",
+                     "prompt_response": 0,
+                     "prompt_text": "If you woke up during the night, was it because of phone calls/text messages?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Unit",
+                     "prompt_index":2
+                 },
+                 "SleepQuality": {
+                     "prompt_choice_glossary": {
+                         "0": {
+                             "label": "Very bad",
+                             "value": "-2"
+                         },
+                         "1": {
+                             "label": "Bad",
+                             "value": "-1"
+                         },
+                         "2": {
+                             "label": "Ok",
+                             "value": "0"
+                         },
+                         "3": {
+                             "label": "Good",
+                             "value": "1"
+                         },
+                         "4": {
+                             "label": "Very good",
+                             "value": "2"
+                         }
+                     },
+                     "prompt_display_type": "category",
+                     "prompt_response": 3,
+                     "prompt_text": "How would you rate your sleep quality?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Level",
+                     "prompt_index":3
+                 },
+                 "SleepTime": {
+                     "prompt_choice_glossary": {
+                         "0": {"label": "Before 9 pm"},
+                         "1": {"label": "9:00-9:30 pm"},
+                         "10": {"label": "1:30-2:00 am"},
+                         "11": {"label": "After 2:00 am"},
+                         "2": {"label": "9:30-10:00 pm"},
+                         "3": {"label": "10:00-10:30 pm"},
+                         "4": {"label": "10:30-11:00 pm"},
+                         "5": {"label": "11:00-11:30 pm"},
+                         "6": {"label": "11:30 pm-12:00 am"},
+                         "7": {"label": "12:00-12:30 am"},
+                         "8": {"label": "12:30-1:00 am"},
+                         "9": {"label": "1:00-1:30 am"}
+                     },
+                     "prompt_display_type": "event",
+                     "prompt_response": 3,
+                     "prompt_text": "What time did you go to bed last night?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Time",
+                     "prompt_index":4
+                 },
+                 "TimesWakeup": {
+                     "prompt_choice_glossary": {
+                         "0": {
+                             "label": "0",
+                             "value": "0"
+                         },
+                         "1": {
+                             "label": "1",
+                             "value": "1"
+                         },
+                         "2": {
+                             "label": "2",
+                             "value": "2"
+                         },
+                         "3": {
+                             "label": "3 or more",
+                             "value": "3"
+                         }
+                     },
+                     "prompt_display_type": "category",
+                     "prompt_response": 1,
+                     "prompt_text": "How many times did you wake up during the night?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Times",
+                     "prompt_index":5
+                 },
+                 "WakeupTime": {
+                     "prompt_choice_glossary": {
+                         "0": {"label": "Before 5:00 am"},
+                         "1": {"label": "5:00-5:30 am"},
+                         "10": {"label": "9:30-10:00 am"},
+                         "11": {"label": "10:00-10:30 am"},
+                         "12": {"label": "10:30-11:00 am"},
+                         "13": {"label": "11:00-11:30 am"},
+                         "14": {"label": "11:30 am-12:00 pm"},
+                         "15": {"label": "After 12:00 pm"},
+                         "2": {"label": "5:30-6:00 am"},
+                         "3": {"label": "6:00-6:30 am"},
+                         "4": {"label": "6:30-7:00 am"},
+                         "5": {"label": "7:00-7:30 am"},
+                         "6": {"label": "7:30-8:00 am"},
+                         "7": {"label": "8:00-8:30 am"},
+                         "8": {"label": "8:00-9:00 am"},
+                         "9": {"label": "9:00-9:30 am"}
+                     },
+                     "prompt_display_type": "event",
+                     "prompt_response": 2,
+                     "prompt_text": "What time did you wake up this morning?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Time",
+                     "prompt_index":6
+                 },
+                 "timeToFallAsleep": {
+                     "prompt_choice_glossary": {
+                         "0": {"label": "Shorter"},
+                         "1": {"label": "Normal"},
+                         "2": {"label": "Longer"}
+                     },
+                     "prompt_display_type": "category",
+                     "prompt_response": 0,
+                     "prompt_text": "Compared to normal, how long did it take you to fall asleep?",
+                     "prompt_type": "single_choice",
+                     "prompt_unit": "Time",
+                     "prompt_index":7
+                 }
+             },
+             "survey_description": "Observe and collect sleep pattern",
+             "survey_id": "SleepPattern",
+             "survey_title": "Sleep Pattern",
+             "time": 239892893289
+             "timezone": "America/Los_Angeles",
+             "user": "hollywood.bbf",
+             "utc_timestamp": "2011-06-01 15:57:32"
+         }
+         "number_of_prompts": 7,
+         "number_of_surveys": 1
+     },
+     "result": "success"
+ }
 
 ### Failure
 
