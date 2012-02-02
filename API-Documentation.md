@@ -1935,7 +1935,7 @@ The column output is defined by two sections.
 
 This example query
 
-   curl -v -d "auth_token=928368c8-b78f-49eb-a214-d98165df01a1
+    curl -v -d "auth_token=928368c8-b78f-49eb-a214-d98165df01a1
               &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep
               &client=curl
               &user_list=josh.test
@@ -1949,7 +1949,7 @@ This example query
 leads to the following output.
 
     ##begin metadata
-
+    #     {"result":"success";"campaign_urn":"urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep";"number_of_prompts":80;"number_of_surveys":16}
 
 ### Failure
 
