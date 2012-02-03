@@ -387,6 +387,7 @@ Allows users to change their passwords. Admins also have access to this API for 
 TODO
 
 ## Input Parameters
+* (r) auth_token = The logged-in user's authentication token.
 * (r) client = A short description of the client making the request.
 * (r) user = Username
 * (r) password = Plaintext password
@@ -404,7 +405,8 @@ TODO
       username=joe.bob
       &password=my.password
       &new_password=super.cool
-
+      &client=test
+      
 ## Output Format
 
 ### Success
@@ -434,9 +436,7 @@ TODO
 ## Input Parameters
 * (r) client = A short description of the client making the request.
 * (r) user = Username
-* (r) password = Plaintext password
-* (r) new_password = New password
-* (o) username = The username of the user whose password you wish to change. Only admins may use this parameter.
+* (r) user_list = A list of comma-separated user names to delete.
 
 ## Example POST
     POST /app/user/change_password HTTP/1.1
@@ -444,11 +444,9 @@ TODO
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
-     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
-      username=joe.bob
-      &password=my.password
-      &new_password=super.cool
+      auth_token=84w8fsf9-wjj4-w84f84-h4h84hsf9j4
+      &user_list=joe.bob,other.guy
 
 ## Output Format
 
