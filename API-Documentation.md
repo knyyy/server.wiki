@@ -1,7 +1,5 @@
 <a name="top" />
 
-# API Documentation
-
 ## About the Client-Server procol
 
 The client-server protocol uses [JSON](http://json.org) over HTTP. For domains that have SSL certificates, SSL/TLS 1.0 is supported.
@@ -12,12 +10,13 @@ All API calls comply with the HTTP Header `Content-Encoding: gzip`, and similarl
 
 Data posted to an ohmage server must be encoded using UTF-8.
 
-The out-of-the-box ohmage server install roots the application at /app.
+The out-of-the-box ohmage server install roots the application at /app. All API calls follow a URL syntax of noun/verb where  'noun' refers to a system entity being acted on by 'verb'.
 
-In the parameter lists for all API documentation, **(r)** specifies a required parameter and **(o)** specifies an optional parameter.
+In the parameter lists for all API documentation, '(r)' specifies a required parameter and '(o)' specifies an optional parameter.
 
 This API documentation is relevant for versions 2.9 of ohmageServer, which can be checked out using the `ohmage-2.9` branch.
 
+## APIs by Entity
 * <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/User-Authentication">User Authentication</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/User-Manipulation">User Manipulation</a>
