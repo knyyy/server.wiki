@@ -1,7 +1,3 @@
-***
-# Server Configuration Read
-***
-
 ## What does it do?
 Returns information about a particular ohmage install.
 
