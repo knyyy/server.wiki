@@ -15,7 +15,7 @@ In the parameter lists below, **(r)** specifies a required parameter and **(o)**
 
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
 
-* <a href="#serverConfigurationRead">Server Configuration Read</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
 * <a href="#statelessAuthentication">Stateless Authentication</a>
 * <a href="#statefulAuthentication">Stateful Authentication</a>
 * <a href="#userCreate">User Create</a>
