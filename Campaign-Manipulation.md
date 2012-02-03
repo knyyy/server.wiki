@@ -1,4 +1,4 @@
-<a name="top">Top</a>
+<a name="top" />
 
 * <a href="#campaignCreate">Campaign Create</a>
 * <a href="#campaignRead">Campaign Read</a>
