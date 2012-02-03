@@ -42,46 +42,6 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#surveyResponseRead">Survey Response Read</a>
 
 ***
-# <a name="serverConfigurationRead">Server Configuration Read</a>
-***
-
-## What does it do?
-Returns information about a particular ohmage install.
-
-## URL
-    config/read
-
-## Accessibility
-Anyone may access this API call.
-
-## Input Parameters
-None.
-
-## Example GET
-    http://localhost/app/config/read
-
-## Output Format
-
-### Success
-    {
-       "result" : "success",
-       "data" : {
-         "application_name" : "<Name of the application>",
-         "application_version" : "<Version of the application>",
-         "application_build" : "<Git version number>",
-         "default_survey_response_sharing_state" : "<Default response sharing state>",
-         "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
-         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is.>
-       }
-    }
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
-
-***
 # <a name="statelessAuthentication">Stateless Authentication</a>
 ***
 
