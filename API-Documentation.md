@@ -16,8 +16,10 @@ In the parameter lists below, **(r)** specifies a required parameter and **(o)**
 This API documentation is for versions 2.9 and above specified by the `ohmage-2.9` branch.
 
 * <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
-* <a href="#statelessAuthentication">Stateless Authentication</a>
-* <a href="#statefulAuthentication">Stateful Authentication</a>
+* <a href="#statelessAuthentication">User Authentication</a>
+
+
+
 * <a href="#userCreate">User Create</a>
 * <a href="#userRead">User Read</a>
 * <a href="#userInfoRead">User Info Read</a>
@@ -40,88 +42,6 @@ This API documentation is for versions 2.9 and above specified by the `ohmage-2.
 * <a href="#classDelete">Class Delete</a>
 * <a href="#surveyUpload">Survey Upload</a>
 * <a href="#surveyResponseRead">Survey Response Read</a>
-
-***
-# <a name="statelessAuthentication">Stateless Authentication</a>
-***
-
-## What does it do?
-Allows one-time authenticated access for initial mobile application logins. Returns the user's hashed password if authentication is successful.
-
-## URL
-    user/auth
-
-## Accessibility
-Anyone may access this API. It helps if they are already a user in the system.
-
-## Input Parameters
-* (r) user = The username of the user attempting to login.
-* (r) password = The password of the user attempting to login.
-* (r) client = The client name of the device performing the action (e.g., ohmage-android)
-
-## Example POST
-    POST /app/user/auth HTTP/1.1
-     Host: dev.ohmage.org
-     User-Agent: Mozilla/5.0 (Linux; U; Android 1.0; en-us; ...) ...
-     Content-Length: byte-length-of-content
-     Content-Type: application/x-www-form-urlencoded
-
-     user=user&password=password&client=ohmage-android
-
-## Output Format
-
-### Success
-    {
-       "result" : "success",
-       "hashed_password": "42..."
-    }
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
-
-***
-# <a name="statefulAuthentication">Stateful Authentication</a>
-***
-
-## What does it do?
-Generates an authentication token that can be used across multiple client requests. The duration of the authentication token is determined by server configuration. All API requests to the ohmage server must be authenticated. The authentication token serves as a stateful proxy in lieu of having to store sensitive user information in a browser cookie.
-
-## URL
-    user/auth_token
-
-## Accessibility
-Anyone may access this API. It helps if they are already a user in the system.
-
-## Input Parameters
-* (r) user = The username of the user attempting to login.
-* (r) password = The password of the user attempting to login.
-* (r) client = The client name of the device performing the action (e.g., ohmage-android)
-
-## Example POST
-    POST /app/user/auth_token HTTP/1.1
-     Host: dev.ohmage.org
-     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
-     Content-Length: byte-length-of-content
-     Content-Type: application/x-www-form-urlencoded
-
-     user=user&password=password&client=ohmage-gwt
-
-## Output Format
-
-### Success
-    {
-       "result" : "success",
-       "token": "1234567890"
-    }
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
 
 ***
 # <a name="userCreate">User Create</a>
