@@ -417,7 +417,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 Deletes users. 
 
 ## URL
-    user/change_password
+    user/delete
 
 ## Accessibility
 TODO
