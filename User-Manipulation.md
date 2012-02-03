@@ -3,9 +3,9 @@
 * <a href="#userCreate">User Create</a>
 * <a href="#userRead">User Read</a>
 * <a href="#userInfoRead">User Search</a>
-* <a href="#userStatsRead">User Update</a>
+* <a href="#userStatsRead">User Stats Read</a>
 * <a href="#userSearch">User Delete</a>
-* <a href="#userUpdate">User Create</a>
+* <a href="#userUpdate">User Update</a>
 * <a href="#userChangePassword">User Change Password</a>
 * <a href="#userDelete">User Delete</a>
 
