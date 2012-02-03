@@ -1,3 +1,12 @@
+* <a href="#userCreate">User Create</a>
+* <a href="#userRead">User Read</a>
+* <a href="#userInfoRead">User Search</a>
+* <a href="#userStatsRead">User Update</a>
+* <a href="#userSearch">User Delete</a>
+* <a href="#userUpdate">User Create</a>
+* <a href="#userChangePassword">User Change Password</a>
+* <a href="#userDelete">User Delete</a>
+
 ***
 # <a name="userCreate">User Create</a>
 ***
@@ -197,7 +206,7 @@ TODO
 * (r) username = This is the username of the user's data that the stats are being calculated against.
 
 ## Example POST
-    POST /app/user_info/read HTTP/1.1
+    POST /app/user_stats/read HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
