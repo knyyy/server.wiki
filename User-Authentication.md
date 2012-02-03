@@ -1,5 +1,5 @@
 ***
-# <a name="statelessAuthentication">Stateless Authentication</a>
+# Stateless Authentication
 ***
 
 ## What does it do?
@@ -40,7 +40,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
-# <a name="statefulAuthentication">Stateful Authentication</a>
+# Stateful Authentication
 ***
 
 ## What does it do?
