@@ -95,9 +95,9 @@ This API will allow end users to annotate different entities in the system: surv
      &time=1328312397
      &timezone=GMT
 
-### Annotate a Date
+## Annotate a Date
 
-## Input Parameters
+### Input Parameters
 * (r) auth_token = authentication token.
 * (r) client = the ubiquitous client parameter
 * (r) item = date
@@ -107,7 +107,7 @@ This API will allow end users to annotate different entities in the system: surv
 * (r) timezone = the timezone the client application is running in
 * (r) annotation = a JSON object with arbitrary key-value pairs
 
-## Example POST
+### Example POST
     POST /app/annotation/create HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
@@ -119,7 +119,7 @@ This API will allow end users to annotate different entities in the system: surv
      &username=madonna
      &item=date
      &id=aa4805a2-4ec0-11e1-900f-e4ce8f075a7e
-     &annotation={"text":"it would be so nice"}
+     &annotation={"text":"4 minutes to save the world."}
      &time=1328312397
      &timezone=GMT
 
