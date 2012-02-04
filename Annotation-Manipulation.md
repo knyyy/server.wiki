@@ -7,7 +7,7 @@
 ***
 
 ## What does it do?
-Allows users to annotate different entities in the system: survey responses, prompt_responses, annotations, and dates. On successful annotation creation, an id (a UUID) is returned.
+Allows users to annotate different entities in the system: survey responses, prompt_responses, annotations, and dates. On successful annotation creation, an id (a UUID) is returned. Admins may see any annotation.
 
 ## URL
     annotation/create
