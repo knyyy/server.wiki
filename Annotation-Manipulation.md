@@ -7,13 +7,13 @@
 ***
 
 ## What does it do?
-Allows users to annotate different entities in the system: survey responses, prompt_responses, annotations, and dates. On successful annotation creation, an id (a UUID) is returned. Admins may see any annotation.
+Allows users to annotate different entities in the system: survey responses, prompt_responses, annotations, and dates. On successful annotation creation, an id (a UUID) is returned.
 
 ## URL
     annotation/create
 
 ## Accessibility
-Campaign supervisors may see annotations for all participants in their campaigns. Campaign participants may only see their own annotations. Only campaign supervisors may create annotations.
+Campaign supervisors may see annotations for all participants in their campaigns. Campaign participants may only see their own annotations. Only campaign supervisors may create annotations. Admins may see any annotation.
 
 ## Input Parameters
 * (r) auth_token = authentication token.
