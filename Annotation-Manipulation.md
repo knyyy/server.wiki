@@ -91,7 +91,7 @@ Campaign supervisors may see annotations for all participants in their campaigns
      &campaign_urn=urn:campaign:pop_singers
      &item=date
      &id=aa4805a2-4ec0-11e1-900f-e4ce8f075a7e
-     &annotation={"text":"4 minutes to save the world."}
+     &annotation={"text":"We've only got 4 minutes to save the world."}
      &time=1328312397
      &timezone=GMT
 
