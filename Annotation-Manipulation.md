@@ -18,7 +18,7 @@ Campaign supervisors may see annotations for all participants in their campaigns
 ## Input Parameters
 * (r) auth_token = authentication token.
 * (r) client = the ubiquitous client parameter
-* (r) item = survey_response | prompt_response | annotation | date
+* (r) item = `survey_response | prompt_response | annotation | date`
 * (r) username = the username of the user who owns the item being annotated
 * (r) id = the UUID of the survey_response being annotated | the UUID of the prompt_response being annotated
 * (r) time = epoch milliseconds since the UNIX epoch
