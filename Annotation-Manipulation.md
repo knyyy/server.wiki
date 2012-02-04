@@ -5,7 +5,15 @@
 ***
 # <a name="annotationCreate">Annotation Create</a>
 ***
-This API will allow end users to annotate different entities in the system: survey_response, prompt_response, annotation, and date. On successful annotation creation, an id (a UUID) is returned.
+
+## What does it do?
+Allows users to annotate different entities in the system: survey responses, prompt_responses, annotations, and dates. On successful annotation creation, an id (a UUID) is returned.
+
+## URL
+    annotation/create
+
+## Accessibility
+Campaign supervisors may see annotations for all participants in their campaigns. Campaign participants may only see their own annotations. Only campaign supervisors may create annotations.
 
 ## Input Parameters
 * (r) auth_token = authentication token.
