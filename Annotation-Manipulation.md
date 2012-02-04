@@ -25,7 +25,7 @@ Campaign supervisors may see annotations for all participants in their campaigns
 * (r) timezone = the timezone the client application is running in
 * (r) annotation = a JSON object with arbitrary key-value pairs
 * (o) campaign_urn = required for date annotation, disallowed for all other item types
-* (0) prompt_id = required for prompt_response annotation where the value must be the prompt id of the prompt response; disallowed for all other item types
+* (o) prompt_id = required for prompt_response annotation where the value must be the prompt id of the prompt response; disallowed for all other item types
 * (o) repeatable_set_id = used for the prompt_response annotation: the repeatable set id of the prompt_response, if one exists
 * (o) repeatable_set_iteration = used for the prompt_response annotation: the repeatable set iteration of the prompt_response, if one exists
 
