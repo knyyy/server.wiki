@@ -3,6 +3,7 @@
 * <a href="#surveyUpload">Survey Upload</a>
 * <a href="#surveyResponseRead">Survey Response Read</a>
 * <a href="#surveyResponseUpdatePrivacyState">Survey Response Update Privacy State</a>
+* <a href="#surveyResponseDelete">Survey Response Delete</a>
 
 ***
 # <a name="surveyUpload">Survey Upload</a>
@@ -11,7 +12,7 @@
 ## What does it do?
 Allows survey responses for a particular campaign to be uploaded to the system. The content type must be multipart/form-data. Images may be attached with a content type of `image/jpeg`.
 
-## URL
+## URI
     survey/upload
 
 ## Accessibility
@@ -218,7 +219,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows reading of survey responses with a variety of output formats and many different ways of controlling the items present in the response. 
 
-## URL
+## URI
     survey_response/read
 
 ## Accessibility
@@ -666,7 +667,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows users to change the privacy state of survey responses.
 
-## URL
+## URI
     survey_response/update
 
 ## Accessibility
@@ -688,7 +689,7 @@ TODO
 
       auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e
       &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Advertisement
-      &survey_key=1234
+      &survey_key=b62f9808-5118-11e1-81c3-e4ce8f075a7e
       &privacy_state=private
       &client=curl
 
@@ -705,4 +706,47 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
+***
+# <a name="surveyResponseDelete">Survey Response Delete</a>
+***
+
+## What does it do?
+Allows users with the appropriate permissions to delete survey responses.
+
+## URI
+    survey_response/delete
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) campaign_urn = The campaign URN to which the survey response belongs.
+* (r) survey_key = An id returned from survey_response/read when the return id parameter is set to true.
+
+## Example POST
+    POST /app/survey_response/delete HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+      auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e
+      &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Advertisement
+      &survey_key=b62f9808-5118-11e1-81c3-e4ce8f075a7e
+      &client=curl
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+    }     
+      
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
 
