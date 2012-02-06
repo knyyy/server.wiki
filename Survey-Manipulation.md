@@ -808,6 +808,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 Returns the count of the privacy states of every survey response in a campaign. 
 
 When this function is called, a second parameter is allowed, privacy_state_item_list.
+
 * This will subdivide the results based on each item in the list.
 * It is optional and, if omitted or empty, will return only the counts for each privacy state.
 * The value should be a comma-separated string whose values may be any combination of the following:
@@ -828,6 +829,7 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 </table>
 
 The result is a JSONObject.
+
 * The keys are the privacy states. 
 * The value for each key is a JSONArray of JSONObjects, where each JSONObject describes the aggregation for this privacy state. The JSONObjects' keys may be:
 
