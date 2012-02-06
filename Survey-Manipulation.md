@@ -811,21 +811,41 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 * This will subdivide the results based on each item in the list.
 * It is optional and, if omitted or empty, will return only the counts for each privacy state.
 * The value should be a comma-separated string whose values may be any combination of the following:
-** date
-*** Subdivides the counts by the date on which they occurred.
-*** Adds a new key in the output, "date", which is a long value and indicates the milliseconds since the epoch up to midnight of the day on which these survey responses were aggregated.
-** survey
-*** Subdivides the counts by the ID of the survey for which they pertain.
-*** Adds a new key in the output, "survey_id", whose value is the ID of the survey from which these survey responses were aggregated.
+
+<table border="1">
+<tr><td>date <br />
+<table border="1">
+<tr><td>Subdivides the counts by the date on which they occurred.</td></tr>
+<tr><td>Adds a new key in the output, "date", which is a long value and indicates the milliseconds since the epoch up to midnight of the day on which these survey responses were aggregated.</td></tr>
+</table>
+</td></tr>
+<tr><td>survey <br />
+<table border="1">
+<tr><td>Subdivides the counts by the ID of the survey for which they pertain.</td></tr>
+<tr><td>Adds a new key in the output, "survey_id", whose value is the ID of the survey from which these survey responses were aggregated.</td></tr>
+</table>
+</td>/<tr>
+</table>
 
 The result is a JSONObject.
-
 * The keys are the privacy states. 
 * The value for each key is a JSONArray of JSONObjects, where each JSONObject describes the aggregation for this privacy state. The JSONObjects' keys may be:
-** (r) count - The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.
-** (o) date - The milliseconds since the epoch for midnight of the day on which these records pertain. 
-** (o) survey_id - The unique identifier for the survey from which these survey responses were generated.
 
+<table border="1">
+<tr>
+<td>(r) count</td>
+<td>The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.</td>
+</tr>
+<tr>
+<td>(o) date</td>
+<td>The milliseconds since the epoch for midnight of the day on which these records pertain.</td>
+</tr>
+<tr>
+<td>(o) survey_id</td>
+<td>The unique identifier for the survey from which these survey responses were generated.</td>
+</tr>
+</table>
+  
 For example, if no privacy_state_item_list was given or was empty, an example result would be:
 
     {
