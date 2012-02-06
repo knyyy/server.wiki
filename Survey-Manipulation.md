@@ -665,7 +665,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Allows users to change the privacy state of survey responses.
+Allows users with the appropriate permissions to change the privacy state of survey responses.
 
 ## URI
     survey_response/update
