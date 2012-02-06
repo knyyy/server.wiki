@@ -827,6 +827,7 @@ The result is a JSONObject.
 ** (o) survey_id - The unique identifier for the survey from which these survey responses were generated.
 
 For example, if no privacy_state_item_list was given or was empty, an example result would be:
+
     {
         "private":[
             {
@@ -839,9 +840,11 @@ For example, if no privacy_state_item_list was given or was empty, an example re
             }
         ]
     }
+
 This means that there were a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared.
 
 As another example, if "survey_id" was given for the privacy_state_item_list, an example result would be:
+
     {
         "private":[
             {
@@ -860,9 +863,11 @@ As another example, if "survey_id" was given for the privacy_state_item_list, an
             }
         ]
     }
+
 This means that there were, again, a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared. Also, 2 of them are from survey "survey1" and 5 of them are from survey "survey2".
 
 As a final example, if both "survey_id" and "date" were given for the privacy_state_item_list, an example result would be:
+
     {
         "private":[
             {
