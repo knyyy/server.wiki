@@ -4,6 +4,7 @@
 * <a href="#surveyResponseRead">Survey Response Read</a>
 * <a href="#surveyResponseUpdatePrivacyState">Survey Response Update Privacy State</a>
 * <a href="#surveyResponseDelete">Survey Response Delete</a>
+* <a href="#surveyResponseFunctionRead">Survey Response Function Read</a>
 
 ***
 # <a name="surveyUpload">Survey Upload</a>
@@ -674,7 +675,7 @@ Allows users with the appropriate permissions to change the privacy state of sur
 TODO
 
 ## Input Parameters
-* (r) auth_token = The authentication token.
+* (r) auth_token = A valid authentication token from user/auth_token.
 * (r) client = A string representing the client.
 * (r) campaign_urn = The campaign URN to which the survey response belongs.
 * (r) survey_key = An id returned from survey_response/read when the return id parameter is set to true.
@@ -720,7 +721,7 @@ Allows users with the appropriate permissions to delete survey responses.
 TODO
 
 ## Input Parameters
-* (r) auth_token = The authentication token.
+* (r) auth_token = A valid authentication token from user/auth_token.
 * (r) client = A string representing the client.
 * (r) campaign_urn = The campaign URN to which the survey response belongs.
 * (r) survey_key = An id returned from survey_response/read when the return id parameter is set to true.
@@ -750,3 +751,149 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
+***
+# <a name="surveyResponseFunctionRead">Survey Response Function Read</a>
+***
+
+## What does it do?
+Allows users with the appropriate permissions to read aggregate data about survey responses. The API takes an id parameter that tells the system which function to perform on the data.
+
+## URI
+    survey_response/function/read
+
+## Accessibility
+TODO
+
+## Input Parameters
+
+### Supports Token-Based Authentication ...
+* (r) auth_token = A valid authentication token from user/auth_token
+
+### ... or User-Password Authentication
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+* (r) client = A string representing the client.
+* (r) campaign_urn = The campaign URN against which the survey response aggregation should be performed.
+* (r) id = Function id. The currently supported id is <tt>privacy_state</tt>.
+* (o) privacy_state_item_list = A comma-separated list containing <tt>date</tt> or <tt>survey</tt> in any order.
+
+## Example POST
+    POST /app/survey_response/function/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+      auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e
+      &campaign_urn=urn:campaign:ca:ucla:cens:josh_prompt_types_test
+      &client=curl
+      &id=privacy_state
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+        "data" : `<The data based on the function id.>`
+    }     
+      
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+### privacy_state Function Example
+
+Returns the count of the privacy states of every survey response in a campaign. 
+
+When this function is called, a second parameter is allowed, privacy_state_item_list.
+* This will subdivide the results based on each item in the list.
+* It is optional and, if omitted or empty, will return only the counts for each privacy state.
+* The value should be a comma-separated string whose values may be any combination of the following:
+** date
+*** Subdivides the counts by the date on which they occurred.
+*** Adds a new key in the output, "date", which is a long value and indicates the milliseconds since the epoch up to midnight of the day on which these survey responses were aggregated.
+** survey
+*** Subdivides the counts by the ID of the survey for which they pertain.
+*** Adds a new key in the output, "survey_id", whose value is the ID of the survey from which these survey responses were aggregated.
+
+The result is a JSONObject.
+
+* The keys are the privacy states. 
+* The value for each key is a JSONArray of JSONObjects, where each JSONObject describes the aggregation for this privacy state. The JSONObjects' keys may be:
+** (r) count - The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.
+** (o) date - The milliseconds since the epoch for midnight of the day on which these records pertain. 
+** (o) survey_id - The unique identifier for the survey from which these survey responses were generated.
+
+For example, if no privacy_state_item_list was given or was empty, an example result would be:
+    {
+        "private":[
+            {
+                "count":3
+            }
+        ],
+        "shared":[
+            {
+                "count":4
+            }
+        ]
+    }
+This means that there were a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared.
+
+As another example, if "survey_id" was given for the privacy_state_item_list, an example result would be:
+    {
+        "private":[
+            {
+                 "count":2
+                 "survey_id":"survey1"
+            },
+            {
+                "count":1
+                "survey_id":"survey2"
+            },
+        ],
+        "shared":[
+            {
+                 "count":4
+                 "survey_id":"survey2"
+            }
+        ]
+    }
+This means that there were, again, a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared. Also, 2 of them are from survey "survey1" and 5 of them are from survey "survey2".
+
+As a final example, if both "survey_id" and "date" were given for the privacy_state_item_list, an example result would be:
+    {
+        "private":[
+            {
+                 "count":1
+                 "survey_id":"survey1"
+                 "date":12345600000
+            },
+            {
+                "count":1
+                "survey_id":"survey1"
+                "date":65432100000
+            },
+            {
+                "count":1
+                "survey_id":"survey2"
+                "date":65432100000
+            },
+        ],
+        "shared":[
+            {
+                "count":1
+                "survey_id":"survey2"
+                "date":65432100000
+            },
+            {
+                "count":3
+                "survey_id":"survey2"
+                "date":33333300000
+            }
+        ]
+    }
+This means that there were, again, a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared. Also, again, 2 of them are from survey "survey1" and 5 of them are from survey "survey2". We can also see that several of them were taken on the same day, but because their privacy state and/or survey ID are different they aren't put in the same bucket.
+
+<a href="#top">Back to Top</a>
