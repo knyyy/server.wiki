@@ -2,7 +2,7 @@
 
 * <a href="#surveyUpload">Survey Upload</a>
 * <a href="#surveyResponseRead">Survey Response Read</a>
-
+* <a href="#surveyResponseUpdatePrivacyState">Survey Response Update Privacy State</a>
 
 ***
 # <a name="surveyUpload">Survey Upload</a>
@@ -23,7 +23,6 @@ TODO
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
 * (r) username = The username of the participant taking the survey.
 * (r) password = The hashed password of the participant taking the survey.
-* (r) client = A string representing the client.
 * (r) surveys = A JSON array of data packets (See below for specification.)
 * 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
 
@@ -32,7 +31,6 @@ TODO
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
-     Content-Type: application/x-www-form-urlencoded
      Content-Type: multipart/form-data, Boundary=AAABBB
 
        --AAABBB
@@ -660,3 +658,51 @@ leads to the following output.
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <a href="#top">Back to Top</a>
+
+***
+# <a name="surveyResponseUpdatePrivacyState">Survey Response Update Privacy State</a>
+***
+
+## What does it do?
+Allows users to change the privacy state of survey responses.
+
+## URL
+    survey_response/update
+
+## Accessibility
+TODO
+
+## Input Parameters
+* (r) auth_token = The authentication token.
+* (r) client = A string representing the client.
+* (r) campaign_urn = The campaign URN to which the survey response belongs.
+* (r) survey_key = An id returned from survey_response/read when the return id parameter is set to true.
+* (r) privacy_state = Must be one of shared or private.
+
+## Example POST
+    POST /app/survey_response/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+      auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e
+      &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Advertisement
+      &survey_key=1234
+      &privacy_state=private
+      &client=curl
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+    }     
+      
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+
