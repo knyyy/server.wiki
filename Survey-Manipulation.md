@@ -833,17 +833,21 @@ The result is a JSONObject.
 * The value for each key is a JSON Array of JSON Objects, where each JSON Object describes the aggregation for this privacy state. The JSON Object's keys may be:
 <table border="1">
 <tr>
-<td><b>(r) count<b></td>
-<td>The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.</td>
-</tr>
+<td><b>(r) count<b>
+<table border="1">
+<tr><td>The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.
+</td></tr>
+</table></td></tr>
 <tr>
-<td><b>(o) date</b></td>
-<td>The milliseconds since the epoch for midnight of the day on which these records pertain.</td>
-</tr>
+<td><b>(o) date</b>
+<table border="1">
+<tr><td>The milliseconds since the epoch for midnight of the day on which these records pertain.</td></tr>
+</table></td></tr>
 <tr>
-<td><b>(o) survey_id</b></td>
-<td>The unique identifier for the survey from which these survey responses were generated.</td>
-</tr>
+<td><b>(o) survey_id</b>
+<table border="1">
+<tr><td>The unique identifier for the survey from which these survey responses were generated.</td></tr>
+</table></td></tr>
 </table>
   
 For example, if no privacy_state_item_list was given or was empty, an example result would be:
