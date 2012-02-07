@@ -17,7 +17,7 @@ Creates campaigns.
 ## URI
     campaign/create
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -67,7 +67,7 @@ Reads campaigns.
 ## URI
     campaign/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -189,7 +189,7 @@ This API is intended for administrators to view any information about any of the
 ## URI
     campaign/search
 
-## Accessibility
+## Access Rules
 Admin access only.
 
 ## Input Parameters
@@ -277,7 +277,7 @@ Updates campaigns.
 ## URI
     campaign/update
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -334,7 +334,7 @@ Deletes campaigns.
 ## URI
     campaign/delete
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
