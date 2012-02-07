@@ -833,7 +833,7 @@ The result is a JSONObject.
 * The value for each key is a JSON Array of JSON Objects, where each JSON Object describes the aggregation for this privacy state. The JSON Object's keys may be:
 <table border="1">
 <tr>
-<td><b>(r) count<b>
+<td><b>(r) count</b>
 <table border="1">
 <tr><td>The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.
 </td></tr>
