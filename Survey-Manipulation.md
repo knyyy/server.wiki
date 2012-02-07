@@ -824,7 +824,7 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 <tr><td>Subdivides the counts by the ID of the survey for which they pertain.</td></tr>
 <tr><td>Adds a new key in the output, "survey_id", whose value is the ID of the survey from which these survey responses were aggregated.</td></tr>
 </table>
-</td>/<tr>
+</td></tr>
 </table>
 
 The result is a JSONObject.
