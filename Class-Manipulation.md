@@ -16,7 +16,7 @@
 ## What does it do?
 Creates classes.
 
-## URL
+## URI
     class/create
 
 ## Accessibility
@@ -61,7 +61,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns class names, descriptions and users for one or many classes.
 
-## URL
+## URI
     class/read
 
 ## Accessibility
@@ -123,7 +123,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a CSV text file containing newline-separated lists of users associated with the provided class URNs.
 
-## URL
+## URI
     class/roster/read
 
 ## Accessibility
@@ -167,7 +167,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 This API is designed for administrators to allow them to read all of the information about any class. If none of the optional parameters that limit the results are given, then all information about all classes will be returned. Great power, great responsibility.
 
-## URL
+## URI
     class/search
 
 ## Accessibility
@@ -238,7 +238,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows classes to be modified. Users may be added or removed and the class metadata (name and description) may be modified.
 
-## URL
+## URI
     class/update
 
 ## Accessibility
@@ -288,7 +288,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows the list of users that belong to a class to be updated. The class rosters are CSV files where each line must be of the form: `<Existing class URN>,<Existing username>,<Valid class role>`
 
-## URL
+## URI
     class/roster/update
 
 ## Accessibility
@@ -331,7 +331,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Removes a class from the system.
 
-## URL
+## URI
     class/delete
 
 ## Accessibility
