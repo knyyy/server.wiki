@@ -221,10 +221,10 @@ TODO
 ## Output Format
    
 ### Success
-   
-   {
-       "result": "success"
-   }
+
+    {
+        "result": "success"
+    }
 
 ### Failure
 
