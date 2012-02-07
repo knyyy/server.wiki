@@ -16,7 +16,7 @@ Allows survey responses for a particular campaign to be uploaded to the system. 
 ## URI
     survey/upload
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -223,7 +223,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 ## URI
     survey_response/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -671,7 +671,7 @@ Allows users with the appropriate permissions to change the privacy state of sur
 ## URI
     survey_response/update
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -717,7 +717,7 @@ Allows users with the appropriate permissions to delete survey responses.
 ## URI
     survey_response/delete
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -761,7 +761,7 @@ Allows users with the appropriate permissions to read aggregate data about surve
 ## URI
     survey_response/function/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
