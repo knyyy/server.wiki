@@ -811,7 +811,7 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 
 * This will subdivide the results based on each item in the list.
 * It is optional and, if omitted or empty, will return only the counts for each privacy state.
-* The value should be a comma-separated string whose values may be any combination of the following:
+* The value should be a comma-separated string whose values may be any combination of the following
 
 <table border="1">
 <tr><td><b>date</b> <br />
