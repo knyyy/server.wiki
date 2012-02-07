@@ -19,7 +19,7 @@ Creates a new user in the system. The user will have the capabilities as describ
 ## URI
     user/create
 
-## Accessibility
+## Access Rules
 Only users with admin capabilities may access this API.
 
 ## Input Parameters
@@ -69,7 +69,7 @@ Returns a list of users belonging to the query criteria described by the input p
 ## URI
     user/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -125,7 +125,7 @@ Returns detailed user information regarding the logged-in user's permissions in 
 ## URI
     user_info/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -191,7 +191,7 @@ Returns the following statistics about a user: hours since last survey upload, h
 ## URI
     user_stats/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -248,7 +248,7 @@ Designed for administrators to view all of the information in the system, this A
 ## URI
     user/search
 
-## Accessibility
+## Access Rules
 Only admins may access this API call.
 
 ## Input Parameters
@@ -325,7 +325,7 @@ Allows updates to user information.
 ## URI
     user/update
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -385,7 +385,7 @@ Allows users to change their passwords. Admins also have access to this API for 
 ## URI
     user/change_password
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -432,7 +432,7 @@ Deletes users.
 ## URI
     user/delete
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
