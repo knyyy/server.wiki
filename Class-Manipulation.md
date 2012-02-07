@@ -19,7 +19,7 @@ Creates classes.
 ## URI
     class/create
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -64,7 +64,7 @@ Returns class names, descriptions and users for one or many classes.
 ## URI
     class/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -126,7 +126,7 @@ Returns a CSV text file containing newline-separated lists of users associated w
 ## URI
     class/roster/read
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -170,7 +170,7 @@ This API is designed for administrators to allow them to read all of the informa
 ## URI
     class/search
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -241,7 +241,7 @@ Allows classes to be modified. Users may be added or removed and the class metad
 ## URI
     class/update
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -291,7 +291,7 @@ Allows the list of users that belong to a class to be updated. The class rosters
 ## URI
     class/roster/update
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
@@ -334,7 +334,7 @@ Removes a class from the system.
 ## URI
     class/delete
 
-## Accessibility
+## Access Rules
 TODO
 
 ## Input Parameters
