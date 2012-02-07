@@ -16,7 +16,7 @@
 ## What does it do?
 Creates a new user in the system. The user will have the capabilities as described by the input parameters.
 
-## URL
+## URI
     user/create
 
 ## Accessibility
@@ -66,7 +66,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a list of users belonging to the query criteria described by the input parameters.
 
-## URL
+## URI
     user/read
 
 ## Accessibility
@@ -122,7 +122,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns detailed user information regarding the logged-in user's permissions in the system and their association with classes and campaigns.
 
-## URL
+## URI
     user_info/read
 
 ## Accessibility
@@ -188,7 +188,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns the following statistics about a user: hours since last survey upload, hours since last mobility upload, past day percent successful survey location updates, past day percent successful mobility location updates. The 'user' must be part of the 'campaign'. Also, the 'user' must be either the user that generated the 'auth_token' and the campaign must be running, or they must be a supervisor in the 'campaign'.
 
-## URL
+## URI
     user_stats/read
 
 ## Accessibility
@@ -245,7 +245,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Designed for administrators to view all of the information in the system, this API provides a user with the ability to see anything about users. Providing no parameters will provide you with everything about all of the users in the system; the proverbial "with great power comes great responsibility" should be greatly considered here.
 
-## URL
+## URI
     user/search
 
 ## Accessibility
@@ -322,7 +322,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows updates to user information.
 
-## URL
+## URI
     user/update
 
 ## Accessibility
@@ -382,7 +382,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows users to change their passwords. Admins also have access to this API for any user.
 
-## URL
+## URI
     user/change_password
 
 ## Accessibility
@@ -429,7 +429,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Deletes users. 
 
-## URL
+## URI
     user/delete
 
 ## Accessibility
