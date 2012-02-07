@@ -9,7 +9,7 @@ Allows one-time authenticated access for initial mobile application logins. Retu
 ## URI
     user/auth
 
-## Accessibility
+## Access Rules
 Anyone may access this API. It helps if they are already a user in the system.
 
 ## Input Parameters
@@ -50,7 +50,7 @@ Generates an authentication token that can be used across multiple client reques
 ## URI
     user/auth_token
 
-## Accessibility
+## Access Rules
 Anyone may access this API. It helps if they are already a user in the system.
 
 ## Input Parameters
