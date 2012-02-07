@@ -48,6 +48,35 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
         ...
     ]
 
+### sensor_data
+
+    "data":[
+        {
+            "time" : <integer milliseconds since the UNIX epoch representing the time when this data point was created>,
+            "timezone" : <a string timezone ID>,
+            "subtype" : "mode_only",
+            "location_status": <a string that must be one of: inaccurate, valid, accurate, stale>
+            "location": {
+                "latitude" : <a double representing the latitude at which this point was created>,
+                "longitude" : <a double representing the longitude at which this point was created>,
+                "accuracy" : <a double representing the accuracy of the latitude-longtiude in meters>,
+                "provider" : <a string representing a location provider e.g., network or GPS>,
+                "time" : <integer milliseconds since the UNIX epoch representing when this location was retrieved>,
+                "timezone" : <a string timezone ID>
+            },
+            "mode":"still",
+            "speed": <a double representing device speed>,
+               "accel_data": <a JSON array of JSON objects containing triaxial points of the form: {"x":0.0,"y":0.0,"z":0.0}>,
+               "wifi_data":{
+                   "timestamp":"2009-11-03 10:18:13",
+                   "scan":[{"ssid":"ssid_name", "strength":0.0},...]
+               }
+        },
+        ...
+    ]
+
+
+
 ## Example POST
     POST /app/document/create HTTP/1.1
      Host: dev.ohmage.org
