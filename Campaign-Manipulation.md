@@ -14,7 +14,7 @@
 ## What does it do?
 Creates campaigns. 
 
-## URL
+## URI
     campaign/create
 
 ## Accessibility
@@ -64,7 +64,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Reads campaigns. 
 
-## URL
+## URI
     campaign/read
 
 ## Accessibility
@@ -186,7 +186,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 This API is intended for administrators to view any information about any of the campaigns in the system. If all of the optional parameters are missing, then all of the information about all of the campaigns in the system is returned. With great power comes great responsibility.
 
-## URL
+## URI
     campaign/search
 
 ## Accessibility
@@ -274,7 +274,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Updates campaigns.
 
-## URL
+## URI
     campaign/update
 
 ## Accessibility
@@ -331,7 +331,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Deletes campaigns.
 
-## URL
+## URI
     campaign/delete
 
 ## Accessibility
