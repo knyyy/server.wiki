@@ -796,7 +796,7 @@ TODO
 ### Success
     {
         "result" : "success"
-        "data" : `<The data based on the function id.>`
+        "data" : <The data based on the function id.>
     }     
       
 ### Failure
@@ -814,13 +814,13 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 * The value should be a comma-separated string whose values may be any combination of the following:
 
 <table border="1">
-<tr><td>date <br />
+<tr><td>**date** <br />
 <table border="1">
 <tr><td>Subdivides the counts by the date on which they occurred.</td></tr>
 <tr><td>Adds a new key in the output, "date", which is a long value and indicates the milliseconds since the epoch up to midnight of the day on which these survey responses were aggregated.</td></tr>
 </table>
 </td></tr>
-<tr><td>survey <br />
+<tr><td>**survey** <br />
 <table border="1">
 <tr><td>Subdivides the counts by the ID of the survey for which they pertain.</td></tr>
 <tr><td>Adds a new key in the output, "survey_id", whose value is the ID of the survey from which these survey responses were aggregated.</td></tr>
@@ -831,19 +831,19 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 The result is a JSONObject.
 
 * The keys are the privacy states. 
-* The value for each key is a JSONArray of JSONObjects, where each JSONObject describes the aggregation for this privacy state. The JSONObjects' keys may be:
+* The value for each key is a JSON Array of JSON Objects, where each JSON Object describes the aggregation for this privacy state. The JSON Object's keys may be:
 
 <table border="1">
 <tr>
-<td>(r) count</td>
+<td>**(r) count**</td>
 <td>The count of survey responses that match at least the privacy state as well as any other values based on which privacy_state_item_list items.</td>
 </tr>
 <tr>
-<td>(o) date</td>
+<td>**(o) date**</td>
 <td>The milliseconds since the epoch for midnight of the day on which these records pertain.</td>
 </tr>
 <tr>
-<td>(o) survey_id</td>
+<td>**(o) survey_id**</td>
 <td>The unique identifier for the survey from which these survey responses were generated.</td>
 </tr>
 </table>
