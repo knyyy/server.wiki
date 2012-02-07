@@ -25,23 +25,23 @@ TODO
 * (r) data = A JSON Array of mobility data points.
 
 ## Data Point JSON Syntax
-Mobility data points come in two flavors: mode_only and sensor_data. The former contains only a mobility mode while the latter contains the mobility mode and the sensor data belonging to that mode.
+Mobility data points come in two flavors: `mode_only` and `sensor_data`. The former contains only a mobility mode while the latter contains the mobility mode and the sensor data belonging to that mode.
 
 ### mode_only
 
     "data":[
         {
-            "time":<milliseconds since the UNIX epoch representing the time when this data point was created>,
-            "timezone":<a timezone ID>,
+            "time": <integer milliseconds since the UNIX epoch representing the time when this data point was created>,
+            "timezone": <a string timezone ID>,
             "subtype":"mode_only",
-            "location_status":<one of inaccurate, valid, accurate, stale>
+            "location_status": <a string that must be one of: inaccurate, valid, accurate, stale>
             "location": {
-                "latitude":<a double representing the latitude at which this point was created>,
-                "longitude":<a double representing the longitude at which this point was created>,
-                "accuracy":<a double representing the accuracy of the latitude-longtiude in meters>,
-                "provider":<a location provider e.g., network or GPS>,
-                "time":<milliseconds since the UNIX epoch representing when this location was retrieved>,
-                "timezone":<a timezone ID>
+                "latitude": <a double representing the latitude at which this point was created>,
+                "longitude": <a double representing the longitude at which this point was created>,
+                "accuracy" :<a double representing the accuracy of the latitude-longtiude in meters>,
+                "provider": <a string representing a location provider e.g., network or GPS>,
+                "time": <integer milliseconds since the UNIX epoch representing when this location was retrieved>,
+                "timezone": <a string timezone ID>
             },
             "mode":"still"
         },
