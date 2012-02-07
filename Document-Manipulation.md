@@ -125,3 +125,44 @@ TODO
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <a href="#top">Back to Top</a>
+
+***
+# <a name="documentContentsRead">Document Contents Read</a>
+***
+
+## What does it do?
+Allows users to retrieve the contents of documents stored in the system.
+
+## URI
+    document/contents/read
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = A valid authentication token retrieved from user/auth_token.
+* (r) client = A short description of the client making the request.
+* (r) document_id = An id of a document in the system.
+
+## Example POST
+    POST /app/document/contents/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &client=ptsdexplorer
+      &document_id=the-document's-unique-identifier
+
+## Output Format
+   
+### Success
+The requested document is returned in the HTTP stream
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
