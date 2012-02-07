@@ -811,8 +811,7 @@ When this function is called, a second parameter is allowed, privacy_state_item_
 
 * This will subdivide the results based on each item in the list.
 * It is optional and, if omitted or empty, will return only the counts for each privacy state.
-* The value should be a comma-separated string whose values may be any combination of the following
-
+* The value should be a comma-separated string whose values may be any combination of the following:
 <table border="1">
 <tr><td><b>date</b> <br />
 <table border="1">
@@ -832,7 +831,6 @@ The result is a JSONObject.
 
 * The keys are the privacy states. 
 * The value for each key is a JSON Array of JSON Objects, where each JSON Object describes the aggregation for this privacy state. The JSON Object's keys may be:
-
 <table border="1">
 <tr>
 <td><b>(r) count<b></td>
