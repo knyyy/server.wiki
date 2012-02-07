@@ -166,3 +166,68 @@ The requested document is returned in the HTTP stream
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <a href="#top">Back to Top</a>
+
+***
+# <a name="documentUpdate">Document Update</a>
+***
+
+## What does it do?
+Allows users to retrieve the contents of documents stored in the system.
+
+## URI
+    document/update
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = A valid authentication token retrieved from user/auth_token.
+* (r) client = A short description of the client making the request.
+* (r) document_id = An id of a document in the system.
+* (o) document_name = The new name of the document including the extension, e.g. Todo.rtf.
+* (o) privacy_state = The new privacy state of this document.
+* (o) document = The new contents of the document.
+* (o) description = A description for the document.
+* (o) campaign_role_list_add = A comma-separated list of campaign-role pairs. The document should be associated with each campaign and its given document role.
+* (o) campaign_list_remove = A comma-separated list of campaign IDs with which the document should no longer be associated.
+* (o) class_role_list_add = A comma-separated list of class-role pairs. The document should be associated with each class and its given document role.
+* (o) class_list_remove = A comma-separated list of class IDs with which the document should no longer be associated.
+* (o) user_role_list_add = A comma-separated list of user-role pairs. The document should be directly associated with each user and its given document role.
+* (o) user_list_remove = A comma-separated list of usernames with which the document should no longer be associated.
+
+## Notes
+
+* To update an entity from one document role to another, simply add their <identifier>-<new role> pair to the appropriate <entity>_role_list_add list. It is acceptable if they already have the given role.
+* The deletion update is done before the addition update, so if you place a user in both the <entity>_list_remove and <entity>_role_list_add lists, the user will be disassociated with the document and then re-associated with the document. Currently, there is no difference between doing this and doing the above, but the former is preferred in the event that we decide to take certain steps when an entity is disassociated with a document or if there are no longer any associations with the document which may happen between the disassociation and association.
+
+## Example POST
+    POST /app/document/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &client=ptsdexplorer
+      &document_name=Todo.rtf
+      &privacy_state=shared
+      &description=Some description
+      &document=This is the new contents of the document
+      &user_role_list_add=new.guy;reader,cool.guy;owner
+      &user_list_remove=old.guy
+      &document_id=the-document's-unique-identifier
+
+## Output Format
+   
+### Success
+   
+   {
+       "result": "success"
+   }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
