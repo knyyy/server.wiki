@@ -1,7 +1,7 @@
 ## What does it do?
 Returns information about a particular ohmage install.
 
-## URL
+## URI
     config/read
 
 ## Accessibility
