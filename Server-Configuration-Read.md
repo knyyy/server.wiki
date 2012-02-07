@@ -24,7 +24,8 @@ None.
          "application_build" : "<Git version number>",
          "default_survey_response_sharing_state" : "<Default response sharing state>",
          "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
-         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is.>
+         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is>
+         "mobility_enabled" : <A boolean representing the visibility status of mobility visualizations in the front-end>
        }
     }
 
