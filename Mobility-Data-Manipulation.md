@@ -305,7 +305,7 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
 </td></tr>
 <tr><td>d</td><td>An integer representing the chunk duration in milliseconds.</td></tr>
 <tr><td>tz</td><td>A string timezone ID for the timezone on the device when this data point was created.</td></tr>
-<tr><td>ts</td><td>An ISO8601-formatted date-time string above the above time and timezone.</td></tr>
+<tr><td>ts</td><td>An ISO8601-formatted date-time string representing the time at which the earliest point in this chunk was generated.</td></tr>
 <tr><td>ls</td><td>A string describing location status of the first point in the chunk. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, the location object below will not be present.</u></td></tr>
 <tr><td>l</td><td>A JSON object for housing location data for the first point in the chunk. If the location status is "unavailable", this will not exist.<br />
 <table border="1">
