@@ -25,3 +25,4 @@ This API documentation is relevant for versions 2.9 of ohmageServer, which can b
 * <a href="https://github.com/cens/ohmageServer/wiki/Survey-Manipulation">Survey Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Document-Manipulation">Document Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Image-Manipulation">Image Manipulation</a>
