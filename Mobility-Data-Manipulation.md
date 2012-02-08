@@ -92,7 +92,8 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 <tr><td>accel_data</td><td>
 A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</tt>.
 </td></tr>
-<tr><td>wifi_data <br />
+<tr><td>wifi_data</td>
+<td>
 <table border="1">
 <tr><td>time</td><td>An integer value representing the milliseconds since the UNIX epoch at which time this wifi data value  collected.</td></tr>
 <tr><td>scan</td><td>A JSON Array of JSON Objects of the form <tt>[{"ssid":"ssid_name", "strength":0.0},...]</tt></td></tr>
