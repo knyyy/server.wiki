@@ -107,6 +107,7 @@ TODO
                 "privacy_state" : "<document privacy state>",
                 "size" : <the document's size>,
                 "last_modified" : "<YYYY-DD-MM hh:mm:ss format for the last time the document was modified>",
+                "user_max_role" : "<The maximum role for the requesting user for this document. This is simply the maximum of all of the following roles, which can be increased to "writer" if only a "reader" but are privileged in any class to which this document is associated or a supervisor in any campaign to which this document is associated.>"
                 "user_role" : "<the direct document role for the requesting user should one exist or an empty string if not>",
                 "campaign_role" : {
                     "<campaign identiifer>" : "<the document role for this campaign>",
