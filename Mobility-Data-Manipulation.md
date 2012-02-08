@@ -9,7 +9,7 @@
 ***
 
 ## What does it do?
-Allows users to upload mobility (actigraphy) data to the system.
+Allows users to upload mobility data to the system.
 
 ## URI
     mobility/upload
@@ -122,6 +122,7 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
             "accel_data":[{"x":0.0,"y":0.0,"z":0.0},...],
             "wifi_data":{
                  "time":1328660189,
+                 "timezone":"PT",
                  "scan":[{"ssid":"ssid_name", "strength":0.0},...]
             }
         },
@@ -153,3 +154,93 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
+***
+# <a name="mobilityRead">Mobility Read</a>
+***
+
+## What does it do?
+Allows users to read mobility data.
+
+## URI
+    mobility/read
+
+## Access Rules
+TODO
+
+### Supports Token-Based Authentication ...
+
+* (r) auth_token = A valid authentication token from user/auth_token
+
+### ... or User-Password Authentication
+
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+
+* (r) client = A short description of the software client performing the upload.
+* (r) date = An ISO8601-formatted date from which to retrieve mobility data points.
+
+## Example POST
+    POST /app/mobility/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      user=username
+      &password=hashed_password
+      &client=curl
+      &date=2012-02-29
+
+## Output Format
+The output is "minified" JSON due to the possible high frequency of mobility data collection. The typical number of points is 1440 per day (once per minute).
+
+The output contains the standard "result" element along with a JSON Array of JSON Objects with the following schema.
+
+<table border="1" cellpadding="10" cellspacing="0">
+<tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
+<tr><td>m</td><td>A string defining the mobility mode for this point.</td></tr>
+<tr><td>t</td><td>An integer representing the milliseconds since the UNIX epoch when this data point was created.</td></tr>
+<tr><td>tz</td><td>A string timezone ID for the timezone on the device when this data point was created.</td></tr>
+<tr><td>ts</td><td>An ISO8601-formatted date-time string above the above time and timezone.</td></tr>
+<tr><td>ls</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, the location object below will not be present.</u></td></tr>
+<tr><td>l</td><td>A JSON object for housing location data.<br />
+<table border="1">
+<tr><td>la</td><td>A double representing latitude.</td></tr>
+<tr><td>lo</td><td>A double representing longitude.</td></tr>
+<tr><td>pr</td><td>A non-empty string representing the location provider. (e.g., GPS or network).</td></tr>
+<tr><td>ac</td><td>A float representing accuracy in meters from actual location.</td></tr>
+<tr><td>t</td><td>An integer value representing the milliseconds since the UNIX epoch at which time this location value was collected.</td></tr>
+<tr><td>tz</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
+</table>
+</td></tr>
+</table>
+
+### Success
+    {
+       "result" : "success"
+       "data" : [
+           {
+               "m":"still",
+               "ts":"2012-02-07 18:07:44",
+               "t":1328666862,
+               "tz":"PT",
+               "ls": "valid",
+               "l":{
+                   "la": 41.891,
+                   "lo": -87.628,
+                   "pr":"GPS",
+                   "t":1328666862,
+                   "tz":"PT"
+                   "ac":30
+               }
+           },..
+       ]
+   } 
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
