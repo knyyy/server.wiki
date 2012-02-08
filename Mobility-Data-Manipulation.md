@@ -202,7 +202,7 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
-<tr><td>m</td><td>A string defining the mobility mode for this point.</td></tr>
+<tr><td>m</td><td>A string defining the mobility mode for this point. Not present if the data point represents a point with sensor data.</td></tr>
 <tr><td>t</td><td>An integer representing the milliseconds since the UNIX epoch when this data point was created.</td></tr>
 <tr><td>tz</td><td>A string timezone ID for the timezone on the device when this data point was created.</td></tr>
 <tr><td>ts</td><td>An ISO8601-formatted date-time string above the above time and timezone.</td></tr>
@@ -215,6 +215,14 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 <tr><td>ac</td><td>A float representing accuracy in meters from actual location.</td></tr>
 <tr><td>t</td><td>An integer value representing the milliseconds since the UNIX epoch at which time this location value was collected.</td></tr>
 <tr><td>tz</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
+</table>
+</td></tr>
+<tr><td>data</td><td>A JSON object for housing sensor data. Will only be present if the data point contains sensor data.<br />
+<table border="1">
+<tr><td>mode</td><td>A string representing the mobility mode.</td></tr>
+<tr><td>speed</td><td>A double representing the speed or a String with one of the values: NaN, +Infinity, -Infinity. Will not be present if no value for speed exists.</td></tr>
+<tr><td>wifi_data</td><td>A JSON Object representing wi-fi scan data. See mobility/upload for a description of this object. Will not be present if no value for wifi_data exists.</td></tr>
+<tr><td>accel_data</td><td>A JSON Array containing JSON Objects representing triaxial (x, y, z) data points. See mobility/upload for a description of this object.</td></tr>
 </table>
 </td></tr>
 </table>
