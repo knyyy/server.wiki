@@ -278,6 +278,7 @@ TODO
 * (r) client = A short description of the software client performing the upload.
 * (r) start_date = An ISO8601-formatted date indicating the start of a date range.
 * (r) end_date = An ISO8601-formatted date indicating the end of a date range.
+* (o) chunk_mins = The number of minutes per chunk. The default is 10.
 
 ## Example POST
     POST /app/mobility/read/chunked HTTP/1.1
@@ -303,11 +304,10 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 TODO - need to verify the modes allowed in the object -- we used to have an INVALID mode indicating that for some portion of the chunk there was no data.
 </td></tr>
 <tr><td>d</td><td>An integer representing the chunk duration in milliseconds.</td></tr>
-<tr><td>t</td><td>An integer representing the milliseconds since the UNIX epoch for the first point in the chunk.</td></tr>
 <tr><td>tz</td><td>A string timezone ID for the timezone on the device when this data point was created.</td></tr>
 <tr><td>ts</td><td>An ISO8601-formatted date-time string above the above time and timezone.</td></tr>
 <tr><td>ls</td><td>A string describing location status of the first point in the chunk. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, the location object below will not be present.</u></td></tr>
-<tr><td>l</td><td>A JSON object for housing location data for the first point in the chunk.<br />
+<tr><td>l</td><td>A JSON object for housing location data for the first point in the chunk. If the location status is "unavailable", this will not exist.<br />
 <table border="1">
 <tr><td>la</td><td>A double representing latitude.</td></tr>
 <tr><td>lo</td><td>A double representing longitude.</td></tr>
@@ -325,8 +325,8 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
        "data" : [
            {
                "mc":{"still:1,"walk":2,"run":7},
+               "d":600000,
                "ts":"2012-02-07 18:07:44",
-               "t":1328666862,
                "tz":"PT",
                "ls": "valid",
                "l":{
