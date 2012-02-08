@@ -222,7 +222,7 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 <tr><td>mode</td><td>A string representing the mobility mode.</td></tr>
 <tr><td>speed</td><td>A double representing the speed or a String with one of the values: NaN, +Infinity, -Infinity. Will not be present if no value for speed exists.</td></tr>
 <tr><td>wifi_data</td><td>A JSON Object representing wi-fi scan data. See mobility/upload for a description of this object. Will not be present if no value for wifi_data exists.</td></tr>
-<tr><td>accel_data</td><td>A JSON Array containing JSON Objects representing triaxial (x, y, z) data points. See mobility/upload for a description of this object.</td></tr>
+<tr><td>accel_data</td><td>A JSON Array containing JSON Objects representing triaxial (x, y, z) data points. See mobility/upload for a description of this object. Will not be present if no accel_data exists for this data point.</td></tr>
 </table>
 </td></tr>
 </table>
