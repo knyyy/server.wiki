@@ -161,7 +161,7 @@ All fields are required.
                 "active_triggers":[]
             }
             "survey_id":"specificStressfulEvent",
-            "responses: [
+            "responses": [
                 {
                     "prompt_id":"specificStressfulEventHoursAgo",
                     "value":1
