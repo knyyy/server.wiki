@@ -27,7 +27,7 @@ TODO
 ## Data Point JSON Syntax
 Mobility data points come in two flavors: `mode_only` and `sensor_data`. The former contains only a mobility mode while the latter contains the mobility mode and the sensor data belonging to that mode.
 
-### mode_only
+## mode_only subtype
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
@@ -48,12 +48,12 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 <tr><td>mode</td><td>A string defining a mobility mode. Must be one of: still, walk, run, bike, drive</td></tr>
 </table>
 
-#### JSON Example
+### JSON Example
 
     "data":[
         {
             "time":1328659200,
-            "timezone":PT,
+            "timezone":"PT",
             "subtype":"mode_only",
             "location_status":"accurate"
             "location": {
@@ -69,7 +69,7 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
         ...
     ]
 
-### sensor_data
+## sensor_data subtype
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
@@ -99,12 +99,12 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
 </table></td></tr>
 </table>
 
-#### JSON Example
+### JSON Example
 
     "data":[
         {
             "time":1328659200,
-            "timezone":PT,
+            "timezone":"PT",
             "subtype":"sensor_data",
             "location_status":"accurate"
             "location": {
