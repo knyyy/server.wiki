@@ -1,0 +1,60 @@
+<a name="top" />
+
+* <a href="#surveyResponseCountViz">Survey Response Count Visualization</a>
+* <a href="#surveyResponseCountByPrivacyStateViz">Survey Response Count by Privacy State Visualization</a>
+* <a href="#surveyResponseCountByPrivacyStateTimeSeriesViz">Survey Response Count by Privacy State Time Series Visualization</a>
+* <a href="#promptDistributionViz">Prompt Distribution Visualization</a>
+* <a href="#promptTimeSeriesViz">Prompt Time Series Visualization</a>
+* <a href="#userTimeSeriesViz">User Time Series Visualization</a>
+* <a href="#scatterPlotViz">Scatter Plot Visualization</a>
+* <a href="#2dDensityViz">2D Density Visualization</a>
+* <a href="#2dDensityViz">2D Density Visualization</a>
+
+***
+# <a name="surveyResponseCountViz">Survey Response Count Visualization</a>
+***
+
+## What does it do?
+Returns a PNG image showing the number of survey responses for a particular survey.
+
+## URI
+    /app/viz/survey_response_count/read
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = The authentication token for the requester.
+* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) width = The desired width of the resulting image.
+* (r) height = The desired height of the resulting image.
+* (o) privacy_state = "shared" to plot only shared responses.
+* (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
+* (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
+
+
+## Example POST
+    POST /app/image/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=384j4fj-sj4j-w84fh984-sj9sj
+      &campaign_urn=urn:some:campaign
+      &width=800
+      &height=600
+      &privacy_state=shared
+
+## Output Format
+
+### Success 
+
+The requested plot is returned as an PNG image in the HTTP stream.
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a> 
