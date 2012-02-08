@@ -1,6 +1,6 @@
 <a name="top" />
 
-The out-of-the-box visualization APIs dispatch to opencpu in order to generate statistical plots using R. When a request is sent to a visualization API, it is proxied by ohmage to opencpu. opencpu then calls back into ohmage and uses [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead) to retrieve data to plot.
+The out-of-the-box visualization APIs dispatch to opencpu in order to generate statistical plots using R. When a request is sent to a visualization API, it is proxied by ohmage to [opencpu](http://opencpu.org/). opencpu then calls back into ohmage and uses [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead) to retrieve data to plot.
 
 * <a href="#surveyResponseCountViz">Survey Response Count Visualization</a>
 * <a href="#surveyResponseCountByPrivacyStateViz">Survey Response Count by Privacy State Visualization</a>
