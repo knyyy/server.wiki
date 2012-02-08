@@ -29,19 +29,40 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 
 ### mode_only
 
+<table border="1" cellpadding="10" cellspacing="0">
+<tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
+<tr><td>time</td><td>The integer milliseconds since the UNIX epoch representing the time when this data point was created.</td></tr>
+<tr><td>timezone</td><td>The timezone ID for the timezone on the device when this data point was created.</td></tr>
+<tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
+<tr><td>location</td><td>A JSON object for housing location data.<br />
+<table border="1">
+<tr><td>latitude</td><td>A double representing latitude.</td></tr>
+<tr><td>longitude</td><td>A double representing longitude.</td></tr>
+<tr><td>provider</td><td>A non-empty string representing the location provider. (e.g., GPS or network).</td></tr>
+<tr><td>accuracy</td><td>A float representing accuracy in meters from actual location.</td></tr>
+<tr><td>time</td><td>A long value representing the milliseconds since the UNIX epoch at which time this location value was collected.</td></tr>
+<tr><td>timezone</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
+</table>
+</td></tr>
+<tr><td>subtype</td><td>Must be mode_only.</td></tr>
+<tr><td>mode</td><td>A string defining a mobility mode. Must be one of: still, walk, run, bike, drive</td></tr>
+</table>
+
+#### JSON Example
+
     "data":[
         {
-            "time": <integer milliseconds since the UNIX epoch representing the time when this data point was created>,
-            "timezone": <a string timezone ID>,
+            "time":1328659200,
+            "timezone":PT,
             "subtype":"mode_only",
-            "location_status": <a string that must be one of: inaccurate, valid, accurate, stale>
+            "location_status":"accurate"
             "location": {
-                "latitude": <a double representing the latitude at which this point was created>,
-                "longitude": <a double representing the longitude at which this point was created>,
-                "accuracy" :<a double representing the accuracy of the latitude-longtiude in meters>,
-                "provider": <a string representing a location provider e.g., network or GPS>,
-                "time": <integer milliseconds since the UNIX epoch representing when this location was retrieved>,
-                "timezone": <a string timezone ID>
+                "latitude":41.891,
+                "longitude":-87.628,
+                "accuracy":10,
+                "provider":"GPS",
+                "time":1328659369,
+                "timezone":"PT"
             },
             "mode":"still"
         },
