@@ -17,10 +17,10 @@ The out-of-the-box visualization APIs dispatch to opencpu in order to generate s
 ***
 
 ## What does it do?
-Returns a PNG image showing the number of survey responses for a particular survey.
+Returns a PNG image showing the number of survey responses for each survey within a particular campaign.
 
 ## URI
-    /app/viz/survey_response_count/read
+    /viz/survey_response_count/read
 
 ## Access Rules
 TODO
@@ -28,6 +28,7 @@ TODO
 ## Input Parameters
 
 * (r) auth_token = The authentication token for the requester.
+* (r) client = A short description of the software client making the request.
 * (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
@@ -37,17 +38,118 @@ TODO
 
 
 ## Example POST
-    POST /app/image/read HTTP/1.1
+    POST /app/viz/survey_response_count/read HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
   
-      auth_token=384j4fj-sj4j-w84fh984-sj9sj
+      auth_token=b1457284-536d-11e1-a713-c82a142568c4
+      &client=ohmage=gwt
       &campaign_urn=urn:some:campaign
       &width=800
       &height=600
-      &privacy_state=shared
+
+## Output Format
+
+### Success 
+
+The requested plot is returned as an PNG image in the HTTP stream.
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a> 
+
+***
+# <a name="surveyResponseCountByPrivacyStateViz">Survey Response Count by Privacy State Visualization</a>
+***
+
+## What does it do?
+Returns a PNG image showing the number of survey responses for each survey by privacy state within a particular campaign.
+
+## URI
+    viz/survey_responses_privacy_state/read
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = The authentication token for the requester.
+* (r) client = A short description of the software client making the request.
+* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) width = The desired width of the resulting image.
+* (r) height = The desired height of the resulting image.
+* (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
+* (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
+
+
+## Example POST
+    POST /app/viz/survey_responses_privacy_state/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=c74f82f4-536d-11e1-b1a5-c82a142568c4
+      &client=ohmage=gwt
+      &campaign_urn=urn:some:campaign
+      &width=800
+      &height=600
+      &start_date=2012-01-01
+      &end_date=2012-02-01
+
+## Output Format
+
+### Success 
+
+The requested plot is returned as an PNG image in the HTTP stream.
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a> 
+
+***
+# <a name="surveyResponseCountByPrivacyStateTimeSeriesViz">Survey Response Count by Privacy State Time Series Visualization</a>
+***
+
+## What does it do?
+Returns a PNG image showing the number of survey responses for each survey within a particular campaign as a time series.
+
+## URI
+    viz/survey_responses_privacy_state_time/read
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = The authentication token for the requester.
+* (r) client = A short description of the software client making the request.
+* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) width = The desired width of the resulting image.
+* (r) height = The desired height of the resulting image.
+* (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
+* (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
+
+## Example POST
+    POST /app/viz/survey_responses_privacy_state_time/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=23a2fbc4-5370-11e1-baed-c82a142568c4
+      &client=ohmage=gwt
+      &campaign_urn=urn:some:campaign
+      &width=800
+      &height=600
+      &start_date=2012-01-01
+      &end_date=2012-02-01
 
 ## Output Format
 
