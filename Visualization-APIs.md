@@ -71,6 +71,8 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey by privacy state within a particular campaign.
 
+<img src="http://lecs.cs.ucla.edu/ohmage/privatesharedplot.png" />
+
 ## URI
     viz/survey_responses_privacy_state/read
 
