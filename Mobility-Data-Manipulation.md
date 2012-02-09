@@ -334,7 +334,7 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
                    "lo": -87.628,
                    "pr":"GPS",
                    "t":1328666862,
-                   "tz":"PT"
+                   "tz":"PT",
                    "ac":30
                }
            },..
