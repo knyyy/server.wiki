@@ -19,6 +19,8 @@ The out-of-the-box visualization APIs dispatch to opencpu in order to generate s
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey within a particular campaign.
 
+<img src="http://lecs.cs.ucla.edu/ohmage/sharedresponseplot.png" />
+
 ## URI
     /viz/survey_response_count/read
 
