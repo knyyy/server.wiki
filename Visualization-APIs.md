@@ -124,6 +124,8 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey within a particular campaign as a time series.
 
+<img src="http://lecs.cs.ucla.edu/ohmage/countbyprivacystateplot.png" />
+
 ## URI
     viz/survey_responses_privacy_state_time/read
 
@@ -174,7 +176,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a PNG image showing a count of prompt responses for a survey within a particular campaign.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/distributionplot.png">
+<img src="http://lecs.cs.ucla.edu/ohmage/distributionplot.png" />
 
 ## URI
     viz/prompt_distribution/read
