@@ -170,7 +170,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Returns a PNG image showing a count of prompt responses for a survey within a particular campaign.
 
-[prompt distribution plot](http://lecs.cs.ucla.edu/ohmage/distributionplot.png)
+<img src="http://lecs.cs.ucla.edu/ohmage/distributionplot.png">
 
 ## URI
     viz/prompt_distribution/read
