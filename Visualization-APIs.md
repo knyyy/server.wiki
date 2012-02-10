@@ -229,12 +229,14 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Returns a PNG image showing a count of prompt responses for a survey within a particular campaign.
+Returns a PNG image showing a time series of prompt responses for a survey within a particular campaign.
 
-<!-- <img src="http://lecs.cs.ucla.edu/ohmage/distributionplot.png" /> -->
+<img src="http://lecs.cs.ucla.edu/ohmage/snackcost.png" />
+<br />
+<img src="http://lecs.cs.ucla.edu/ohmage/whythissnack.png" /> 
 
 ## URI
-    viz/prompt_distribution/read
+    viz/prompt_timeseries/read
 
 ## Access Rules
 TODO
@@ -252,7 +254,7 @@ TODO
 * (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
 
 ## Example POST
-    POST /app/viz/prompt_distribution/read HTTP/1.1
+    POST /app/viz/prompt_timeseries/read HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
@@ -265,7 +267,7 @@ TODO
       &height=600
       &start_date=2012-01-01
       &end_date=2012-02-01
-      &prompt_id=sleepTime
+      &prompt_id=snackCost
 
 ## Output Format
 
