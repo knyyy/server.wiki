@@ -27,3 +27,4 @@ This API documentation is relevant for versions 2.9 of ohmageServer, which can b
 * <a href="https://github.com/cens/ohmageServer/wiki/Document-Manipulation">Document Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Image-Manipulation">Image Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Visualization-APIs">Visualization APIs</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Audit-APIs">Visualization APIs</a>
