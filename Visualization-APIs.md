@@ -31,7 +31,7 @@ TODO
 
 * (r) auth_token = The authentication token for the requester.
 * (r) client = A short description of the software client making the request.
-* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
 * (o) privacy_state = "shared" to plot only shared responses.
@@ -83,7 +83,7 @@ TODO
 
 * (r) auth_token = The authentication token for the requester.
 * (r) client = A short description of the software client making the request.
-* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
@@ -136,7 +136,7 @@ TODO
 
 * (r) auth_token = The authentication token for the requester.
 * (r) client = A short description of the software client making the request.
-* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
+* (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
@@ -188,8 +188,8 @@ TODO
 
 * (r) auth_token = The authentication token for the requester.
 * (r) client = A short description of the software client making the request.
-* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
+* (r) campaign_urn = The URN of the campaign containing the above prompt_id.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
 * (o) privacy_state = "shared" to plot only shared responses.
@@ -245,8 +245,8 @@ TODO
 
 * (r) auth_token = The authentication token for the requester.
 * (r) client = A short description of the software client making the request.
-* (r) campaign_urn = The URN of the campaign whose aggregated survey response count you desire.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
+* (r) campaign_urn = The URN of the campaign containing the above prompt_id.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
 * (o) privacy_state = "shared" to plot only shared responses.
@@ -321,10 +321,63 @@ TODO
       &campaign_urn=urn:some:campaign
       &width=800
       &height=600
-      &start_date=2012-01-01
-      &end_date=2012-02-01
       &prompt_id=snackCost
-      &user=ohmage.josh
+      &user=verdugo.bad
+
+## Output Format
+
+### Success 
+
+The requested plot is returned as an PNG image in the HTTP stream.
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a> 
+
+***
+# <a name="scatterPlotViz">Scatter Plot Visualization</a>
+***
+
+## What does it do?
+Returns a PNG image showing a scatter plot of two different prompts.
+
+<img src="http://lecs.cs.ucla.edu/ohmage/scatter.png" />
+
+## URI
+    viz/scatter_plot/read
+
+## Access Rules
+TODO
+
+## Input Parameters
+
+* (r) auth_token = The authentication token for the requester.
+* (r) client = A short description of the software client making the request.
+* (r) prompt_id = The prompt ID of indicating which data to plot.
+* (r) prompt2_id = The prompt ID of indicating which data to plot.
+* (r) campaign_urn = The URN of the campaign containing the prompts.
+* (r) width = The desired width of the resulting image.
+* (r) height = The desired height of the resulting image.
+* (o) privacy_state = "shared" to plot only shared responses.
+* (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
+* (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
+
+## Example POST
+    POST /app/viz/scatter_plot/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      auth_token=f6014f02-5371-11e1-b1f1-c82a142568c4
+      &client=ohmage-gwt
+      &campaign_urn=urn:some:campaign
+      &width=800
+      &height=600
+      &prompt_id=WhoYouSnackWith
+      &prompt2_id=HealthyLevel
 
 ## Output Format
 
