@@ -250,8 +250,8 @@ TODO
 * (r) user_list = A comma separated list of usernames that must be valid for the campaign being queried. urn:ohmage:special:all is also allowed.
 * (o) return_id = A boolean indicating whether to return the primary key of the survey for client update/delete purposes. This parameter is only available for json-rows output.
 * (o) collapse = A boolean indicating whether to collapse duplicate results: this is most useful when asking the API to provide specific columns e.g., when you only want the a list of unique users to be returned.
-* (o) num_survey_responses_to_skip = The number of survey responses to skip in chronological order in which they were taken.
-* (o) num_survey_responses_to_process = The number of survey responses to process after the skipping those to be skipped via 'num_survey_responses_to_skip'.
+* (o) num_to_skip = The number of survey responses to skip in reverse chronological order in which they were taken.
+* (o) num_to_process = The number of survey responses to process after the skipping those to be skipped via 'num_survey_responses_to_skip'.
 
 ## Notes on Input Parameters
 * csv output is returned as an attached file
@@ -324,6 +324,7 @@ The column output is defined by two sections.
 * number_of_prompts = The number of prompt responses in the output
 * number_of_surveys = The number of survey responses in the output
 * items = An array of the included column names
+* total_num_results = The total number of results that match the given criteria outside of paging. While the page may only contain X results, this value will indicate the total number of results, which must be greater than or equal to X.
 ### Data
 * An array of objects where each object is labelled by column name (from the items array in the metadata section) and contains an array of values specific to that column. For prompt responses, the values array is accompanied by a context object with the relevant prompt metadata.
 
@@ -332,7 +333,7 @@ The column output is defined by two sections.
         "result": "success",
         "metadata": {
             "campaign_urn":"urn:campaign:nih",
-            "number_of_prompts": 3, 
+            "number_of_prompts":3, 
             "number_of_surveys":1,
             "items:[           
                 "urn:ohmage:prompt:id:whatDidYouEat",
@@ -343,7 +344,8 @@ The column output is defined by two sections.
                 "urn:ohmage:context:timezone", 
                 "urn:ohmage:context:location:longitude",
                 "urn:ohmage:context:location:latitude"
-            ]
+            ],
+            "total_num_results":87
         }, 
         "data": {
             "urn:ohmage:context:user":{
@@ -595,10 +597,11 @@ The column output is defined by two sections.
              "timezone": "America/Los_Angeles",
              "user": "hollywood.bbf",
              "utc_timestamp": "2011-06-01 15:57:32"
-         }
-         "number_of_prompts": 7,
-         "number_of_surveys": 1
-     },
+         },
+         "metadata":{
+             "number_of_prompts": 7,
+             "number_of_surveys": 1
+         },
          "result": "success"
      }
 
@@ -620,7 +623,7 @@ This example query
 leads to the following output.
 
     ##begin metadata
-    #     {"result":"success";"campaign_urn":"urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep";"number_of_prompts":80;"number_of_surveys":16}
+    #     {"result":"success";"total_num_results":87;"campaign_urn":"urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Sleep";"number_of_prompts":80;"number_of_surveys":16}
         ## end metadata
     ## begin prompt contexts
      #{"HowTired":{"unit":null;"display_label":"Tiredness Level";"prompt_type":"single_choice";"choice_glossary":[{"2":{"value":"1";"label":"Less tired"}};{"1":{"value":"0";"label":"Normal"}};{"0":{"value":"-1";"label":"More tired"}}]}}
