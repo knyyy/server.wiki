@@ -599,8 +599,20 @@ The column output is defined by two sections.
              "utc_timestamp": "2011-06-01 15:57:32"
          },
          "metadata":{
-             "number_of_prompts": 7,
-             "number_of_surveys": 1
+             "campaign_urn":"urn:campaign:nih",
+             "number_of_prompts":3, 
+             "number_of_surveys":1,
+             "items:[           
+                 "urn:ohmage:prompt:id:whatDidYouEat",
+                 "urn:ohmage:prompt:id:foodGroup",
+                 "urn:ohmage:prompt:id:howDoesItMakeYouFeel",
+                 "urn:ohmage:context:user",
+                 "urn:ohmage:context:timestamp",
+                 "urn:ohmage:context:timezone", 
+                 "urn:ohmage:context:location:longitude",
+                 "urn:ohmage:context:location:latitude"
+             ],
+             "total_num_results":87
          },
          "result": "success"
      }
