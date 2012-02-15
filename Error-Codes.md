@@ -140,7 +140,8 @@ Error codes are composed of a four digit code where the first two digits indicat
 * 1305 - Invalid response type
 * 1306 - Invalid error code
 
-## Annotation - 14xx 
+## Annotation - 14xx
+
 * 1400 - Invalid time
 * 1401 - Invalid timezone
 * 1402 - Invalid annotation
