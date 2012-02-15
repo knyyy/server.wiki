@@ -129,7 +129,7 @@ Error codes are composed of a four digit code where the first two digits indicat
 ## Visualization - 12xx 
 * 1200 - Invalid width
 * 1201 - Invalid height
-* 1202 - General error.
+* 1202 - General error
 
 ## Audit - 13xx 
 * 1300 - Insufficient permissions
@@ -141,7 +141,6 @@ Error codes are composed of a four digit code where the first two digits indicat
 * 1306 - Invalid error code
 
 ## Annotation - 14xx
-
 * 1400 - Invalid time
 * 1401 - Invalid timezone
 * 1402 - Invalid annotation
