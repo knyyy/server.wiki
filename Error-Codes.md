@@ -29,7 +29,7 @@ Error codes are composed of a four digit code where the first two digits indicat
 * 0201 - Account disabled.
 * 0202 - New account. User must change password.
 
-## Invalid Parameter That is Used Across Multiple Requests - 03xx ==
+## Invalid Parameter That is Used Across Multiple Requests - 03xx
 * 0300 - Invalid JSON data
 * 0301 - Client too long
 * 0302 - Invalid client
