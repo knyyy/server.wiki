@@ -183,6 +183,7 @@ TODO
 * (r) client = A short description of the software client performing the upload.
 * (r) date = An ISO8601-formatted date from which to retrieve mobility data points.
 * (o) username = The username of the user whose data is desired. This is only applicable if the requesting user is an admin or if the server allows it (the "mobility_enabled" flag from config/read) and the requesting user is privileged in any class to which the desired user belongs.
+* (o) with_sensor_data = true/false Indicates whether or not to return the sensor data with the regular data. The default is false.
 
 ## Example POST
     POST /app/mobility/read HTTP/1.1
