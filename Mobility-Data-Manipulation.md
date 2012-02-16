@@ -202,6 +202,8 @@ The output is "minified" JSON due to the possible high frequency of mobility dat
 
 The output contains the standard <tt>result</tt> element along with a JSON Array of JSON Objects with the following schema.
 
+Note: The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available. This is signified by having the key be missing from the JSON.
+
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
 <tr><td>m</td><td>A string defining the mobility mode for this point. Not present if the data point represents a point with sensor data.</td></tr>
@@ -219,6 +221,27 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 <tr><td>tz</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
 </table>
 </td></tr>
+<tr><td>st</td><td>The subtype which must be one of "mode_only" or "sensor_data". This will only appear if "with_sensor_data" is true.</td></tr>
+<tr><td>data</td><td>This will only appear if "with_sensor_data" is true as a JSONObject with the following key-value pairs.<br />
+<table border="1">
+<tr><td>sp</td><td>The speed of the device when the recording was made as a double.</td></tr>
+<tr><td>wd</td><td>The WiFi data collected when the recording was made as a JSONObject.<br />
+<table border="1">
+<tr><td>t</td><td>The time of this reading as a long value representing the milliseconds since the epoch.</td></tr>
+<tr><td>tz</td><td>The timezone of the device at the time of this reading as a string.</td></tr>
+<tr><td>sc</td><td>A JSONArray of JSONObjects where each JSONObject has the following format:<br />
+<table border="1">
+<tr><td>ss</td><td>The SSID of the wireless access point as a string.</td></tr>
+<tr><td>st</td><td>The strength of the signal from the wireless access point as a double.</td></tr>
+</table></td></tr>
+</table></td></tr>
+<tr><td>ad</td><td>A JSONArray of JSONObjects representing the accelerometer data where each JSONObject has the following format:<br />
+<table border="1">
+<tr><td>x</td><td>The "x" component of the accelerometer data as a double.</td></tr>
+<tr><td>y</td><td>The "y" component of the accelerometer data as a double.</td></tr>
+<tr><td>z</td><td>The "z" component of the accelerometer data as a double.</td></tr>
+</table></td></tr>
+</table></td></tr>
 </table>
 
 ### Success
@@ -230,16 +253,40 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
                "ts":"2012-02-07 18:07:44",
                "t":1328666862,
                "tz":"PT",
-               "ls": "valid",
+               "ls":"valid",
                "l":{
-                   "la": 41.891,
-                   "lo": -87.628,
+                   "la":41.891,
+                   "lo":-87.628,
                    "pr":"GPS",
                    "t":1328666862,
                    "tz":"PT"
                    "ac":30
+               },
+               "st":"sensor_data",
+               "data":{
+                   "sp":83.4389,
+                   "wd":{
+                       "t":1328666321,
+                       "tz":"America/Los_Angeles",
+                       "sc":[
+                           {
+                               "ss":"72:3b:39:11:8a",
+                               "st":-3.389289
+                           },
+                           ...
+                       ]
+                   },
+                   "ad":[
+                       {
+                           "x":3982.3902,
+                           "y":89.8928094,
+                           "z":39.93092899
+                       },
+                       ...
+                   ],
                }
-           },..
+           },
+           ...
        ]
    } 
 
@@ -329,15 +376,15 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
                "d":600000,
                "ts":"2012-02-07 18:07:44",
                "tz":"PT",
-               "ls": "valid",
+               "ls":"valid",
                "l":{
-                   "la": 41.891,
-                   "lo": -87.628,
+                   "la":41.891,
+                   "lo":-87.628,
                    "pr":"GPS",
                    "t":1328666862,
                    "tz":"PT",
                    "ac":30
-               }
+               },
            },..
        ]
    } 
