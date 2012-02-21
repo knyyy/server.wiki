@@ -23,7 +23,7 @@ TODO
 * (r) client = A string representing the client.
 * (r) campaign_urn = A campaign URN.
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
-* (r) username = The username of the participant taking the survey.
+* (r) user = The username of the participant taking the survey.
 * (r) password = The hashed password of the participant taking the survey.
 * (r) surveys = A JSON array of data packets (See below for specification.)
 * 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
