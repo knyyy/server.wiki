@@ -129,13 +129,12 @@ An example campaign would be a sleep campaign. This overall goal of this study w
                 <td>properties</td>
                 <td>A list of key, label, and, optionally, value trios that define type-specific properties.</td>
               </tr>
-            </table>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
+            </table><br />
+            A repeatable set is defined as follows:
+            <table border="1">
+              <tr>
+                <td>A</td>
+                <td>B</td></tr></table></td></tr></table></td></tr></table>
 
 <a name="condition">Condition</a>
 <a name="promptTypes">Prompt Types</a>
