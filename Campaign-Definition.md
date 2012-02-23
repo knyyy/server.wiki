@@ -78,8 +78,7 @@ A campaign is defined as the following:
         </tr>
         <tr>
           <td>contentList</td>
-          <td>A list of <a href="#surveyItem">survey items</a>.</td>
-        </tr></table></td></tr></table>
+          <td>A list of <a href="#surveyItem">survey items</a>.</td></tr></table></td></tr></table>
 
 ## <a name="surveyItem">Survey Item</a>
 A survey item can be any of the following.
