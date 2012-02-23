@@ -2,12 +2,16 @@
 
 * <a href="#about">About</a>
 * <a href="#definition">Definition</a>
+    * <a href="#campaign">Campaign</a>
+    * <a href="#surveyItem">Survey Item</a>
+        * <a href="#message">Message</a>
+        * <a href="#prompt">Prompt</a>
+        * <a href="#repeatableSet">Repeatable Set</a>
+    * <a href="#condition">Condition</a>
 * <a href="#example">Example</a>
 * <a href="#notes">Notes</a>
 
-***
 # <a name="about">About</a>
-***
 
 A campaign is a set of surveys. It is a high-level description of the overall data being collected. An example of a campaign would be a "Sleep Campaign" where someone is collecting information about users' sleep patterns. Another example would be of an "Exercise Campaign" where someone is collecting information about how frequently and/or intensely someone exercises.
 
@@ -25,7 +29,8 @@ Any survey item may be hidden or "not displayed", if its condition is not met. C
 # <a name="definition">Definition</a>
 ***
 
-<a name="campaign">Campaign</a>
+## <a name="campaign">Campaign</a>
+A campaign is defined as the following:
 <table border="1">
   <tr>
     <td>campaignUrn</td>
@@ -73,77 +78,209 @@ Any survey item may be hidden or "not displayed", if its condition is not met. C
         </tr>
         <tr>
           <td>contentList</td>
-          <td>A series of messages, prompts, and repeatable sets.<br />
-            A message is defined as:
-            <table border="1">
-              <tr>
-                <td>id</td>
-                <td>A unique identifier for this message.</td>
-              </tr>
-              <tr>
-                <td>messageText</td>
-                <td>The text to be displayed to the user.</td>
-              </tr>
-              <tr>
-                <td>condition</td>
-                <td>The <a href="#condition">condition</a> which determines if the message is displayed or not.</td>
-              </tr>
-            </table><br />
-            A prompt is defined as follows:
-            <table>
-              <tr>
-                <td>id</td>
-                <td>A unique identifier for the prompt.</td>
-              </tr>
-              <tr>
-                <td>displayLabel</td>
-                <td>The user-friendly name of this prompt used in visualizations.</td>
-              </tr>
-              <tr>
-                <td>promptText</td>
-                <td>The text to display to the user when prompting them to respond.</td>
-              </tr>
-              <tr>
-                <td>abbreviatedText</td>
-                <td>An abbreviated version of the prompt text for use in situations where space is limited or for display purposes.</td>
-              </tr>
-              <tr>
-                <td>explanationText</td>
-                <td>A deeper explanation of the prompt text for further explanation. This would usually appear in a "Help" or "More information" dialog.</td>
-              </tr>
-              <tr>
-                <td>promptType</td>
-                <td>One of the <a href="#promptTypes">prompt types</a>.</td>
-              </tr>
-              <tr>
-                <td>default</td>
-                <td>The default value for this prompt. This is type-dependent.</td>
-              </tr>
-              <tr>
-                <td>condition</td>
-                <td>The <a href="#condition">condition</a> which determines if the prompt is displayed or not.</td>
-              </tr>
-              <tr>
-                <td>skippable</td>
-                <td>A boolean representing whether or not the prompt may be skipped.</td>
-              </tr>
-              <tr>
-                <td>skipLabel</td>
-                <td>If skippable, this is the text of the button to use to skip the label.</td>
-              </tr>
-              <tr>
-                <td>properties</td>
-                <td>A list of key, label, and, optionally, value trios that define type-specific properties.</td>
-              </tr>
-            </table><br />
-            A repeatable set is defined as follows:
-            <table border="1">
-              <tr>
-                <td>A</td>
-                <td>B</td></tr></table></td></tr></table></td></tr></table>
+          <td>A list of <a href="#surveyItem">survey items</a>.</td>
+        </tr></table></td></tr></table>
 
-<a name="condition">Condition</a>
-<a name="promptTypes">Prompt Types</a>
+## <a name="surveyItem">Survey Item</a>
+A survey item can be any of the following.
+
+### <a name="message">Message</a>
+<table border="1">
+  <tr>
+    <td>id</td>
+    <td>A unique identifier for this message.</td>
+  </tr>
+  <tr>
+    <td>messageText</td>
+    <td>The text to be displayed to the user.</td>
+  </tr>
+  <tr>
+    <td>condition</td>
+    <td>The <a href="#condition">condition</a> which determines if the message is displayed or not.</td>
+  </tr>
+</table>
+
+### <a name="prompt">Prompt</a>
+<table>
+  <tr>
+    <td>id</td>
+    <td>A unique identifier for the prompt.</td>
+  </tr>
+  <tr>
+    <td>displayLabel</td>
+    <td>The user-friendly name of this prompt used in visualizations.</td>
+  </tr>
+  <tr>
+    <td>promptText</td>
+    <td>The text to display to the user when prompting them to respond.</td>
+  </tr>
+  <tr>
+    <td>abbreviatedText</td>
+    <td>An abbreviated version of the prompt text for use in situations where space is limited or for display purposes.</td>
+  </tr>
+  <tr>
+    <td>explanationText</td>
+    <td>A deeper explanation of the prompt text for further explanation. This would usually appear in a "Help" or "More information" dialog.</td>
+  </tr>
+  <tr>
+    <td>promptType</td>
+    <td>One of the <a href="#promptTypes">prompt types</a>.</td>
+  </tr>
+  <tr>
+    <td>default</td>
+    <td>The default value for this prompt. This is type-dependent.</td>
+  </tr>
+  <tr>
+    <td>condition</td>
+    <td>The <a href="#condition">condition</a> which determines if the prompt is displayed or not.</td>
+  </tr>
+  <tr>
+    <td>skippable</td>
+    <td>A boolean representing whether or not the prompt may be skipped.</td>
+  </tr>
+  <tr>
+    <td>skipLabel</td>
+    <td>If skippable, this is the text of the button to use to skip the label.</td>
+  </tr>
+  <tr>
+    <td>properties</td>
+    <td>A list of key, label, and, optionally, value trios that define type-specific properties.</td>
+  </tr>
+</table>
+
+#### <a name="promptTypes">Prompt Types</a>
+<table border="1">
+  <tr><b>
+    <td>Type name</td>
+    <td>Description</td>
+    <td>Output Format</td>
+    <td>Properties</td>
+    <td>Default</td></b>
+  </tr>
+  <tr>
+    <td>timestamp</td>
+    <td>A moment in time by a user down to the second granularity.</td>
+    <td>An ISO-8601 timestamp.</td>
+    <td>None.</td>
+    <td>Not allowed.</td>
+  </tr>
+  <tr>
+    <td>number</td>
+    <td>A whole number.</td>
+    <td>A long value.</td>
+    <td>
+      <table>
+        <tr>
+          <td>Key</td>
+          <td>Label</td>
+        <tr>
+        <tr>
+          <td>min</td>
+          <td>The minimum value allowed for the prompt's response.</td>
+        <tr>
+        <tr>
+          <td>max</td>
+          <td>The maximum value allowed for the prompt's response.</td>
+        <tr>
+      </table></td>
+    <td>Any whole number that is greater than or equal to the min and less than or equal to the max.</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+### <a name="repeatableSet">Repeatable Set</a>
+<table border="1">
+  <tr>
+    <td>id</td>
+    <td>A unique identifier for the repeatable set.</td>
+  </tr>
+  <tr>
+    <td>terminationQuestion</td>
+    <td>The text to be displayed to the user to allow them to choose to repeat the set.</td>
+  </tr>
+  <tr>
+    <td>terminationTrueLabel</td>
+    <td>The text indicating that the user does not wish to repeat the set.</td>
+  </tr>
+  <tr>
+    <td>terminationFalseLabel</td>
+    <td>The text indicating that the user does wish to repeat the set.</td>
+  </tr>
+  <tr>
+    <td>terminationSkipEnabled</td>
+    <td>This determines whether or not the skip button will be shown on the termination prompt.</td>
+  </tr>
+  <tr>
+    <td>terminationSkipLabel</td>
+    <td>The text for the termination button if it is enabled.</td>
+  </tr>
+  <tr>
+    <td>condition</td>
+    <td>The <a href="#condition">condition</a> which determines if the repeatable set is displayed or not.</td>
+  </tr>
+  <tr>
+    <td>prompts</td>
+    <td>A collection of <a href="#surveyItem">survey items</a>, except repeatable sets because there cannot be repeatable sets of repeatable sets.</td>
+  </tr>
+</table>
+
+## <a name="condition">Condition</a>
+A condition is a defined by the following grammar:
 
 ***
 # <a name="example">Example</a>
