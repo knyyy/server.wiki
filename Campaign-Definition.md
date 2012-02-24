@@ -8,14 +8,14 @@
         * <a href="#prompt">Prompt</a>
         * <a href="#repeatableSet">Repeatable Set</a>
     * <a href="#condition">Condition</a>
-* <a href="#example">Example</a>
+* <a href="#examples">Examples</a>
 * <a href="#notes">Notes</a>
 
 # <a name="about">About</a>
 
-A campaign is a set of surveys. It is a high-level description of the overall data being collected. An example of a campaign would be a "Sleep Campaign" where someone is collecting information about users' sleep patterns. Another example would be of an "Exercise Campaign" where someone is collecting information about how frequently and/or intensely someone exercises.
+A campaign is a set of surveys. It is a high-level description of the overall data being collected. An example of a campaign would be a "Sleep Campaign" where someone is collecting information about users' sleep patterns. Another example would be of an "Fitness Campaign" where someone is collecting information about how frequently and/or intensely someone exercises.
 
-A survey is a collection of survey items, which can either be a message, prompt, or repeatable set. It is a finer-grained assessment of a user regarding a specific event. In our "Sleep Campaign", an example survey could be the "Lay Down" survey that attempts to asses information about when a user laid down the night before, how long it took them to go to sleep, and/or what they did between laying down and going to sleep. In our "Exercise Campaign", an example survey could be the "Workout" survey that should be taken immediately after a workout, and would judge how long the workout took and/or what kind of exercises were performed.
+A survey is a collection of survey items, which can either be a message, prompt, or repeatable set. It is a finer-grained assessment of a user regarding a specific event. In our "Sleep Campaign", an example survey could be the "Lay Down" survey that attempts to asses information about when a user laid down the night before, how long it took them to go to sleep, and/or what they did between laying down and going to sleep. In our "Fitness Campaign", an example survey could be the "Workout" survey that should be taken immediately after a workout, and would judge how long the workout took and/or what kind of exercises were performed.
 
 A prompt is a single, specific inquiry about a user. A prompt is the finest-grained concept in the ohmage system and is used to determine a specific piece of information, the collection of which should fulfill the requirements of a survey, which, in turn, should fulfill the requirements of a campaign. Each prompt must have a specific type which defines how it is displayed to the user, what kind of data it collects, and how it is exported to be analyzed later. Example prompts from the "Lay Down" survey would be "What time do you remember laying down?" that would allow the user to input a specific time or "Select activities that you performed between laying down and going to sleep?" that would allow a user to choose between a series of predetermined activities and/or allow them to enter their own choices. Example prompts from the "Workout" survey would be "How long did the exercise last in minutes?" that would allow the user to enter a numeric value or "How did you feel after the workout?" that would allow the user to enter free-form text about their feelings after the workout. Prompts may be configured to be skippable, meaning that the user may skip the prompt and continue the survey.
 
@@ -23,7 +23,7 @@ A message is a brief chunk of text that is displayed to the user before a prompt
 
 A repeatable set is a collection of survey items and should be used when a series of prompts, with or without messages, may be displayed repeatedly. The last prompt in the series is the "escape" prompt which will determine if the set should be repeated again or should be terminated.
 
-Any survey item may be hidden or "not displayed", if its condition is not met. Conditions are checked just before the survey item is displayed, and, if it is not satisfied, the survey item will not be displayed to the user. There are special response values for survey items that are skipped or not displayed, which is detailed below.
+Any survey item whose condition is not met may be hidden, or "not displayed" in our terminology. Conditions are checked just before the survey item is displayed, and, if it is not satisfied, the survey item will not be displayed to the user.
 
 ***
 # <a name="definition">Definition</a>
@@ -32,10 +32,10 @@ Any survey item may be hidden or "not displayed", if its condition is not met. C
 ## <a name="campaign">Campaign</a>
 A campaign is defined as the following:
 <table border="1">
-  <tr>
-    <td>Name</td>
-    <td>Description</td>
-    <td>Required</td>
+  <tr font="bold">
+    <th>Name</th>
+    <th>Description</th>
+    <th>Required</th>
   </tr>
   <tr>
     <td>campaignUrn</td>
@@ -52,9 +52,9 @@ A campaign is defined as the following:
     <td>This is a list of surveys where each survey is defined below. For XML, each survey must be surrounded by survey tags.
       <table border="1">
         <tr>
-          <td>Name</td>
-          <td>Description</td>
-          <td>Required</td>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Required</th>
         </tr>
         <tr>
           <td>id</td>
@@ -112,9 +112,9 @@ A survey item can be any of the following.
 ### <a name="message">Message</a>
 <table border="1">
   <tr>
-    <td>Name</td>
-    <td>Description</td>
-    <td>Required</td>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Required</th>
   </tr>
   <tr>
     <td>id</td>
@@ -136,9 +136,9 @@ A survey item can be any of the following.
 ### <a name="prompt">Prompt</a>
 <table>
   <tr>
-    <td>Name</td>
-    <td>Description</td>
-    <td>Required</td>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Required</th>
   </tr>
   <tr>
     <td>id</td>
@@ -153,7 +153,7 @@ A survey item can be any of the following.
   <tr>
     <td>displayType</td>
     <td>The type of the data being collected, which must be one of measurement, event, count, category, or metadata.</td>
-    <td>Yes, if 'displayLabel' is true.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>promptText</td>
@@ -193,18 +193,16 @@ A survey item can be any of the following.
   <tr>
     <td>properties</td>
     <td>A list of key, label, and, optionally, value duo/trios that define type-specific properties.</td>
-    <td>Yes.</td>
-  </tr>
-</table>
+    <td>Yes.</td></tr></table>
 
 #### <a name="promptTypes">Prompt Types</a>
 <table border="1">
-  <tr><b>
-    <td>Type name</td>
-    <td>Description</td>
-    <td>Output Format</td>
-    <td>Properties</td>
-    <td>Default</td></b>
+  <tr>
+    <th>Type name</th>
+    <th>Description</th>
+    <th>Output Format</th>
+    <th>Properties</th>
+    <th>Default</th>
   </tr>
   <tr>
     <td>multi_choice</td>
@@ -213,9 +211,9 @@ A survey item can be any of the following.
     <td>Each property should represent one choice, so there should be as many properties as their are choices.
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
-          <td>value</td>
+          <th>key</th>
+          <th>label</th>
+          <th>value</th>
         </tr>
         <tr>
           <td>A whole number value representing this choice's key.</td>
@@ -232,9 +230,9 @@ A survey item can be any of the following.
     <td>Each property should represent one choice, so there should be as many properties as their are choices.
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
-          <td>value</td>
+          <th>key</th>
+          <th>label</th>
+          <th>value</th>
         </tr>
         <tr>
           <td>A whole number value representing this choice's key.</td>
@@ -250,8 +248,8 @@ A survey item can be any of the following.
     <td>
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
+          <th>key</th>
+          <th>label</th>
         </tr>
         <tr>
           <td>min</td>
@@ -270,8 +268,8 @@ A survey item can be any of the following.
     <td>
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
+          <th>key</th>
+          <th>label</th>
         </tr>
         <tr>
           <td>res</td>
@@ -286,8 +284,8 @@ A survey item can be any of the following.
     <td>
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
+          <th>key</th>
+          <th>label</th>
         </tr>
         <tr>
           <td>package</td>
@@ -326,9 +324,9 @@ A survey item can be any of the following.
     <td>Each property should represent one choice, so there should be as many properties as their are choices.
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
-          <td>value</td>
+          <th>key</th>
+          <th>label</th>
+          <th>value</th>
         </tr>
         <tr>
           <td>A whole number value representing this choice's key.</td>
@@ -345,9 +343,9 @@ A survey item can be any of the following.
     <td>Each property should represent one choice, so there should be as many properties as their are choices.
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
-          <td>value</td>
+          <th>key</th>
+          <th>label</th>
+          <th>value</th>
         </tr>
         <tr>
           <td>A whole number value representing this choice's key.</td>
@@ -364,8 +362,8 @@ A survey item can be any of the following.
     <td>
       <table>
         <tr>
-          <td>key</td>
-          <td>label</td>
+          <th>key</th>
+          <th>label</th>
         </tr>
         <tr>
           <td>min</td>
@@ -390,9 +388,9 @@ A survey item can be any of the following.
 ### <a name="repeatableSet">Repeatable Set</a>
 <table border="1">
   <tr>
-    <td>Name</td>
-    <td>Description</td>
-    <td>Required</td>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Required</th>
   </tr>
   <tr>
     <td>id</td>
@@ -440,28 +438,28 @@ A survey item can be any of the following.
 A condition is defined as follows:
 <table border="1">
   <tr>
-    <td>Object</td>
-    <td>Definition</td>
+    <th>Object</th>
+    <th>Definition</th>
   </tr>
   <tr>
     <td>condition</td>
     <td>expression | "(" condition ")" | condition conjunction condition</td>
   </tr>
   <tr>
-    <td>expression</td>
-    <td>id operator value</td>
-  </tr>
-  <tr>
-    <td>operator</td>
-    <td>"==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</td>
-  </tr>
-  <tr>
     <td>conjunction</td>
     <td>"and" | "or"</td>
   </tr>
   <tr>
+    <td>expression</td>
+    <td>id operator value</td>
+  </tr>
+  <tr>
     <td>id</td>
     <td>The ID of a prompt that is defined before this prompt in the same survey item container.</td>
+  </tr>
+  <tr>
+    <td>operator</td>
+    <td>"==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</td>
   </tr>
   <tr>
     <td>value</td>
@@ -470,8 +468,78 @@ A condition is defined as follows:
 </table>
 
 ***
-# <a name="example">Example</a>
+# <a name="examples">Examples</a>
 ***
+
+Here is an example XML for the "Sleep Campaign":
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <campaign>
+      <campaignUrn>urn:campaign:example:Sleep:1</campaignUrn>
+      <campaignName>Example Sleep Campaign</campaignName>
+      
+      <surveys>
+        <survey>
+          <id>LayDown</id>
+          <title>Lay Down Survey</title>
+          <description>This campaign assess when a user laid down for the night to go to bed.</description>
+          <introText>Welcome to the Lay Down survey!</introText>
+          <submitText>Thank you for taking the Lay Down survey!</submitText>
+          <showSummary>true</showSummary>
+          <summaryText>Here are the results from your survey.</summaryText>
+          <editSummary>false</editSummary>
+          <anytime>true</anytime>
+          
+          <contentList>
+            <message>
+              <id>BeforePromptsMessage</id>
+              <messageText>This message should be the first thing you see in the survey.</messageText>
+            </message>
+            
+            <prompt>
+              <id>TimeUserLaidDown</id>
+              <displayLabel>Time User Laid Down</displayLabel>
+              <displayType>event</displayType>
+              <promptText>Approximately, what time did you lay down last night?</promptText>
+              <abbreviatedText>Time Laid Down</abbreviatedText>
+              <promptType>timestamp</promptType>
+              <skippable>true</skippable>
+              <skipLabel>Skip</skipLabel>
+            </prompt>
+            
+            <prompt>
+              <id>ActivitiesPerformedBeforeSleep</id>
+              <displayLabel>Activities Before Sleep</displayLabel>
+              <displayType>measurement</displayType>
+              <promptText>What activities did you perform before going to sleep?</promptText>
+              <abbreviatedText>Activities Before Sleep</abbreviatedText>
+              <promptType>multi_choice</promptType>
+              <skippable>true</skippable>
+              <skipLabel>Skip</skipLabel>
+              
+              <properties>
+                <property>
+                  <key>0</key>
+                  <label>Read a book</label>
+                </property>
+                <property>
+                  <key>1</key>
+                  <label>Watched TV</label>
+                </property>
+                <property>
+                  <key>2</key>
+                  <label>Other</label>
+                </property>
+              </properties>
+            </prompt>
+          </contentList>
+        </survey>
+      </surveys>
+    </campaign>
+
+Here is an example XML for the "Fitness Campaign":
+
+
 
 ***
 # <a name="notes">Notes</a>
