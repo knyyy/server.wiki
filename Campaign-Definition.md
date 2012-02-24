@@ -39,7 +39,7 @@ A campaign is defined as the following:
   </tr>
   <tr>
     <td>campaignUrn</td>
-    <td>Every campaign in the system must have a unique URN, and it is best practice to name this in such a way that it can easily be traced back to the creator, for example: "urn:name:last_name:first_name:reason_for_campaign:version"</td>
+    <td>Every campaign in the system must have a unique URN, and it is best practice to name this in such a way that it can easily be traced back to the creator, for example: "urn:campaign:text:describing:author:version"</td>
     <td>Yes.</td>
   </tr>
   <tr>
