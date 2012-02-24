@@ -415,6 +415,6 @@ A condition is defined as follows:
 ***
 
 There are a few special consideration which are detailed below:
-* While this specification is not bound by any language or format, we currently only support an XML schema. This means that each item in the definition must be the tag name and its value must be the value of that tag. <a href="#example">examples</a> should best illustrate this.
-* No two surveys or prompts may have the same identifier, even if the two prompts are part of separate surveys. This includes a prompt and survey with the same ID, as well.
-* Identifiers may contain only alphanumeric characters, underscores "_", and dashes "-".
+* While this specification is not bound by any language or format, we currently only support XML. This means that each item in the definition must be the tag name and its value must be the value of that tag. <a href="#example">Examples</a> should best illustrate this.
+* No two surveys or prompts may have the same identifier, even if the two prompts are part of separate surveys. This includes a prompt and survey with the same ID.
+* Identifiers may contain only alphanumeric characters and underscores "_".
