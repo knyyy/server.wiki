@@ -33,52 +33,78 @@ Any survey item may be hidden or "not displayed", if its condition is not met. C
 A campaign is defined as the following:
 <table border="1">
   <tr>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Required</td>
+  </tr>
+  <tr>
     <td>campaignUrn</td>
-    <td>Required. Every campaign in the system must have a unique URN, and it is best practice to name this in such a way that it can easily be traced back to the creator, for example: "urn:name:last_name:first_name:reason_for_campaign:version"</td>
+    <td>Every campaign in the system must have a unique URN, and it is best practice to name this in such a way that it can easily be traced back to the creator, for example: "urn:name:last_name:first_name:reason_for_campaign:version"</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>campaignName</td>
-    <td>Required. A name to be displayed to the user for this campaign.</td>
+    <td>A name to be displayed to the user for this campaign.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>surveys</td>
     <td>This is a list of surveys where each survey is defined below. For XML, each survey must be surrounded by survey tags.
       <table border="1">
         <tr>
+          <td>Name</td>
+          <td>Description</td>
+          <td>Required</td>
+        </tr>
+        <tr>
           <td>id</td>
           <td>A unique identifier for this survey.</td>
+          <td>Yes.</td>
         </tr>
         <tr>
           <td>title</td>
           <td>A name for the survey to be displayed to the user.</td>
+          <td>Yes.</td>
         </tr>
         <tr>
           <td>description</td>
           <td>A user-friendly description of the survey.</td>
+          <td>No.</td>
         </tr>
         <tr>
           <td>introText</td>
           <td>The text to be displayed when a survey is started.</td>
+          <td>No.</td>
         </tr>
         <tr>
           <td>submitText</td>
           <td>The text to be displayed on the submit screen once a survey has been completed.</td>
+          <td>Yes.</td>
         </tr>
         <tr>
           <td>showSummary</td>
           <td>A boolean value indicating whether or not to show the summary screen.</td>
+          <td>Yes.</td>
         </tr>
         <tr>
           <td>summaryText</td>
           <td>The text to be displayed at the top of the summary screen.</td>
+          <td>Yes, if 'showSummary' is true.</td>
+        </tr>
+        <tr>
+          <td>editSummary</td>
+          <td>A boolean indicating whether or not the user can edit a response while viewing the summary.</td>
+          <td>Yes, if 'showSummary' is true.</td>
         </tr>
         <tr>
           <td>anytime</td>
           <td>A boolean value indicating whether or not the survey may be taken at any time. If false, the survey may only be taken when a trigger has fired indicating that the user may now take the survey.</td>
+          <td>Yes.</td>
         </tr>
         <tr>
           <td>contentList</td>
-          <td>A list of <a href="#surveyItem">survey items</a>.</td></tr></table></td></tr></table>
+          <td>A list of <a href="#surveyItem">survey items</a>.</td>
+          <td>Yes.</td></tr></table></td><td>Yes.</td></tr></table>
 
 ## <a name="surveyItem">Survey Item</a>
 A survey item can be any of the following.
@@ -86,64 +112,88 @@ A survey item can be any of the following.
 ### <a name="message">Message</a>
 <table border="1">
   <tr>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Required</td>
+  </tr>
+  <tr>
     <td>id</td>
     <td>A unique identifier for this message.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>messageText</td>
     <td>The text to be displayed to the user.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>condition</td>
     <td>The <a href="#condition">condition</a> which determines if the message is displayed or not.</td>
+    <td>No.</td>
   </tr>
 </table>
 
 ### <a name="prompt">Prompt</a>
 <table>
   <tr>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Required</td>
+  </tr>
+  <tr>
     <td>id</td>
     <td>A unique identifier for the prompt.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>displayLabel</td>
     <td>The user-friendly name of this prompt used in visualizations.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>displayType</td>
+    <td>The type of the data being collected, which must be one of measurement, event, count, category, or metadata.</td>
+    <td>Yes, if 'displayLabel' is true.</td>
   </tr>
   <tr>
     <td>promptText</td>
     <td>The text to display to the user when prompting them to respond.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>abbreviatedText</td>
     <td>An abbreviated version of the prompt text for use in situations where space is limited or for display purposes.</td>
-  </tr>
-  <tr>
-    <td>explanationText</td>
-    <td>A deeper explanation of the prompt text for further explanation. This would usually appear in a "Help" or "More information" dialog.</td>
+    <td>Yes, if 'showSummary' on the containing survey is true.</td>
   </tr>
   <tr>
     <td>promptType</td>
     <td>One of the <a href="#promptTypes">prompt types</a>.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>default</td>
     <td>The default value for this prompt. This is type-dependent.</td>
+    <td>No.</td>
   </tr>
   <tr>
     <td>condition</td>
     <td>The <a href="#condition">condition</a> which determines if the prompt is displayed or not.</td>
+    <td>No.</td>
   </tr>
   <tr>
     <td>skippable</td>
     <td>A boolean representing whether or not the prompt may be skipped.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>skipLabel</td>
     <td>If skippable, this is the text of the button to use to skip the label.</td>
+    <td>Yes, if 'skippable' is true.</td>
   </tr>
   <tr>
     <td>properties</td>
-    <td>A list of key, label, and, optionally, value trios that define type-specific properties.</td>
+    <td>A list of key, label, and, optionally, value duo/trios that define type-specific properties.</td>
+    <td>Yes.</td>
   </tr>
 </table>
 
@@ -340,36 +390,49 @@ A survey item can be any of the following.
 ### <a name="repeatableSet">Repeatable Set</a>
 <table border="1">
   <tr>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Required</td>
+  </tr>
+  <tr>
     <td>id</td>
     <td>A unique identifier for the repeatable set.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>terminationQuestion</td>
     <td>The text to be displayed to the user to allow them to choose to repeat the set.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>terminationTrueLabel</td>
     <td>The text indicating that the user does not wish to repeat the set.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>terminationFalseLabel</td>
     <td>The text indicating that the user does wish to repeat the set.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>terminationSkipEnabled</td>
     <td>This determines whether or not the skip button will be shown on the termination prompt.</td>
+    <td>Yes.</td>
   </tr>
   <tr>
     <td>terminationSkipLabel</td>
     <td>The text for the termination button if it is enabled.</td>
+    <td>Yes, if 'terminationSkipEnabled' is true.</td>
   </tr>
   <tr>
     <td>condition</td>
     <td>The <a href="#condition">condition</a> which determines if the repeatable set is displayed or not.</td>
+    <td>No.</td>
   </tr>
   <tr>
     <td>prompts</td>
     <td>A collection of <a href="#surveyItem">survey items</a>, except repeatable sets because there cannot be repeatable sets within repeatable sets.</td>
+    <td>Yes.</td>
   </tr>
 </table>
 
