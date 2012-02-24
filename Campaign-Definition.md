@@ -374,7 +374,37 @@ A survey item can be any of the following.
 </table>
 
 ## <a name="condition">Condition</a>
-A condition is a defined by the following grammar:
+A condition is defined as follows:
+<table border="1">
+  <tr>
+    <td>Object</td>
+    <td>Definition</td>
+  </tr>
+  <tr>
+    <td>condition</td>
+    <td>expression | "(" condition ")" | condition conjunction condition</td>
+  </tr>
+  <tr>
+    <td>expression</td>
+    <td>id operator value</td>
+  </tr>
+  <tr>
+    <td>operator</td>
+    <td>"==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</td>
+  </tr>
+  <tr>
+    <td>conjunction</td>
+    <td>"and" | "or"</td>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>The ID of a prompt that is defined before this prompt in the same survey item container.</td>
+  </tr>
+  <tr>
+    <td>value</td>
+    <td>Any combination of alphanumeric characters, the underscore "_" character, and the dash "-" character.</td>
+  </tr>
+</table>
 
 ***
 # <a name="example">Example</a>
