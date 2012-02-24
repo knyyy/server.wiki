@@ -11,8 +11,9 @@
 * <a href="#examples">Examples</a>
 * <a href="#notes">Notes</a>
 
-# <a name="about">About</a>
+-
 
+# <a name="about">About</a>
 A campaign is a set of surveys. It is a high-level description of the overall data being collected. An example of a campaign would be a "Sleep Campaign" where someone is collecting information about users' sleep patterns. Another example would be of an "Fitness Campaign" where someone is collecting information about how frequently and/or intensely someone exercises.
 
 A survey is a collection of survey items, which can either be a message, prompt, or repeatable set. It is a finer-grained assessment of a user regarding a specific event. In our "Sleep Campaign", an example survey could be the "Lay Down" survey that attempts to asses information about when a user laid down the night before, how long it took them to go to sleep, and/or what they did between laying down and going to sleep. In our "Fitness Campaign", an example survey could be the "Workout" survey that should be taken immediately after a workout, and would judge how long the workout took and/or what kind of exercises were performed.
@@ -25,9 +26,10 @@ A repeatable set is a collection of survey items and should be used when a serie
 
 Any survey item whose condition is not met may be hidden, or "not displayed" in our terminology. Conditions are checked just before the survey item is displayed, and, if it is not satisfied, the survey item will not be displayed to the user.
 
-***
+-
+
 # <a name="definition">Definition</a>
-***
+A campaign is the container for the entire definition.
 
 ## <a name="campaign">Campaign</a>
 A campaign is defined as the following:
@@ -467,10 +469,8 @@ A condition is defined as follows:
   </tr>
 </table>
 
-***
+-
 # <a name="examples">Examples</a>
-***
-
 Here is an example XML for the "Sleep Campaign":
 
     <?xml version="1.0" encoding="UTF-8"?>
@@ -539,13 +539,274 @@ Here is an example XML for the "Sleep Campaign":
 
 Here is an example XML for the "Fitness Campaign":
 
+    <?xml version="1.0" encoding="UTF-8"?>
+    <campaign>
+      <campaignUrn>urn:campaign:example:Fitness:1</campaignUrn>
+      <campaignName>Example Fitness Campaign</campaignName>
+      
+      <surveys>
+        <survey>
+          <id>DailyExercise</id>
+          <title>Daily Exercise</title>
+          <description>This survey measures the amount of non-workout-specific exercise the user performed throughout the day.</description>
+          <submitText>Keep at it!</submitText>
+          <showSummary>false</showSummary>
+          <!-- We only want the user to take this survey at the end of the day. -->
+          <anytime>false</anytime>
+          
+          <contentList>
+            <prompt>
+              <id>NumHoursExercise</id>
+              <displayLabel>Number of Hours Exercising</displayLabel>
+              <displayType>count</displayType>
+              <promptText>How many hours did you spend today performing any sort of exercise (walking, running, lifting, etc.)?</promptText>
+              <abbreviatedText>Hours Exercising</abbreviatedText>
+              <promptType>number</promptType>
+              <default>2</default>
+              <skippable>false</skippable>
+              
+              <properties>
+                <property>
+                  <key>min</key>
+                  <label>0</label>
+                </property>
+                <property>
+                  <key>max</key>
+                  <label>24</label>
+                </property>
+              </properties>
+            </prompt>
+            
+            <message>
+              <id>NoExerciseMessage</id>
+              <messageText>You should try your best to perform some level of casual activity throughout the day.</messageText>
+              <condition>NumHoursExercise == 0</condition>
+            </message>
+            
+            <prompt>
+              <id>WithFriends</id>
+              <displayLabel>With Friends</displayLabel>
+              <displayType>category</displayType>
+              <promptText>Did you do any of this exercise with friends?</promptText>
+              <abbreviatedText>Exercise with Friends</abbreviatedText>
+              <promptType>single_choice</promptType>
+              <condition>NumHoursExercise &gt; 0</condition>
+              <skippable>true</skippable>
+              <skipLabel>Skip</skipLabel>
+              
+              <properties>
+                <property>
+                  <key>0</key>
+                  <label>Yes</label>
+                </property>
+                <property>
+                  <key>1</key>
+                  <label>No</label>
+                </property>
+              </properties>
+            </prompt>
+            
+            <prompt>
+              <id>WhichFriends</id>
+              <displayLabel>Which Friends</displayLabel>
+              <displayType>category</displayType>
+              <promptText>Which friends did you exercise with this time?</promptText>
+              <abbreviatedText>Exercised With</abbreviatedText>
+              <promptType>multi_choice_custom</promptType>
+              <condition>(NumHoursExercise &gt; 0) and (WithFriends == 0)</condition>
+              <skippable>true</skippable>
+              <skipLabel>Skip</skipLabel>
+              <!-- There are no properties because this is a custom-choice prompt,
+                   so the user is allowed to create their own responses which 
+                   should be retained each time this prompt is displayed. -->
+            </prompt>
+          </contentList>
+        </survey>
+        
+        <survey>
+          <id>Workout</id>
+          <title>Intended Workout</title>
+          <description>This survey measures a user's explicit workout.</description>
+          <submitText>Great job!</submitText>
+          <showSummary>false</showSummary>
+          <!-- We want the user to take this right after a workout. -->
+          <anytime>true</anytime>
+          
+          <contentList>
+            <prompt>
+              <id>TimeStarted</id>
+              <displayLabel>Time Workout Began</displayLabel>
+              <displayType>event</displayType>
+              <promptText>Approximately what time did you begin working out?</promptText>
+              <abbreviatedText>Time Workout Began</abbreviatedText>
+              <promptType>timestamp</promptType>
+              <skippable>false</skippable>
+            </prompt>
+            
+            <message>
+              <id>ExercisesPerformedMessage</id>
+              <messageText>Now, add each of the exercises you performed one at a time.</messageText>
+            </message>
+            
+            <repeatableSet>
+              <id>ExercisesPerformedRepeatableSet</id>
+              <terminationQuestion>Would you like to add another exercise?</terminationQuestion>
+              <terminationTrueLabel>No</terminationTrueLabel>
+              <terminationFalseLabel>Yes</terminationFalseLabel>
+              <terminationSkipEnabled>false</terminationSkipEnabled>
+              
+              <prompts>
+                <prompt>
+                  <id>ExercisesPerformed</id>
+                  <displayLabel>Exercise</displayLabel>
+                  <displayType>category</displayType>
+                  <promptText>Select an exercise that you performed.</promptText>
+                  <abbreviatedText>Exercise</abbreviatedText>
+                  <promptType>single_choice_custom</promptType>
+                  <skippable>false</skippable>
+                  
+                  <properties>
+                    <property>
+                      <key>0</key>
+                      <label>Pushups</label>
+                    </property>
+                    <property>
+                      <key>1</key>
+                      <label>Situps</label>
+                    </property>
+                    <property>
+                      <key>2</key>
+                      <label>Deadlifts</label>
+                    </property>
+                    <property>
+                      <key>3</key>
+                      <label>Curls</label>
+                    </property>
+                    <property>
+                      <key>4</key>
+                      <label>Squats</label>
+                    </property>
+                    <property>
+                      <key>5</key>
+                      <label>Jogging</label>
+                    </property>
+                    <property>
+                      <key>6</key>
+                      <label>Running</label>
+                    </property>
+                    <property>
+                      <key>7</key>
+                      <label>Aerobics</label>
+                    </property>
+                    <!-- Note that there is no other because this is a custom 
+                         choice prompt, so the user may enter in their own. -->
+                  </properties>
+                </prompt>
+                
+                <prompt>
+                  <id>NumReps</id>
+                  <displayLabel>Number of Repetitions</displayLabel>
+                  <displayType>count</displayType>
+                  <promptText>If applicable, how many repetitions did you perform?</promptText>
+                  <abbreviatedText>Number Repetitions</abbreviatedText>
+                  <promptType>number</promptType>
+                  <condition>
+                    (ExercisesPerformed != 5) and 
+                    (ExercisesPerformed != 6) and 
+                    (ExercisesPerformed != 7)
+                  </condition>
+                  <skippable>true</skippable>
+                  <skipLabel>N/A</skipLabel>
+                  
+                  <properties>
+                    <property>
+                      <key>min</key>
+                      <label>1</label>
+                    </property>
+                    <property>
+                      <key>max</key>
+                      <label>1000000</label>
+                    </property>
+                  </properties>
+                </prompt>
+                
+                <prompt>
+                  <id>Distance</id>
+                  <displayLabel>Distance</displayLabel>
+                  <displayType>count</displayType>
+                  <promptText>If applicable, how far did you perform this exercise?</promptText>
+                  <abbreviatedText>Distance</abbreviatedText>
+                  <promptType>number</promptType>
+                  <condition>
+                    (ExercisesPerformed != 0) and 
+                    (ExercisesPerformed != 1) and 
+                    (ExercisesPerformed != 2) and 
+                    (ExercisesPerformed != 3) and 
+                    (ExercisesPerformed != 5)
+                  </condition>
+                  <skippable>true</skippable>
+                  <skipLabel>N/A</skipLabel>
+                  
+                  <properties>
+                    <property>
+                      <key>min</key>
+                      <label>0</label>
+                    </property>
+                    <property>
+                      <key>max</key>
+                      <label>1000000</label>
+                    </property>
+                  </properties>
+                </prompt>
+                
+                <prompt>
+                  <id>DistanceUnit</id>
+                  <displayLabel>Distance Unit</displayLabel>
+                  <displayType>metadata</displayType>
+                  <promptText>What unit was that distance?</promptText>
+                  <abbreviatedText>Distance Unit</abbreviatedText>
+                  <promptType>multi_choice</promptType>
+                  <default>0</default>
+                  <condition>
+                    (Distance != NOT_DISPLAYED) and 
+                    (Distance != SKIPPED)
+                  </condition>
+                  <skippable>false</skippable>
+                  
+                  <properties>
+                    <property>
+                      <key>0</key>
+                      <label>Feet</label>
+                      <value>1</value>
+                    </property>
+                    <property>
+                      <key>1</key>
+                      <label>Meters</label>
+                      <value>3.2808399</value>
+                    </property>
+                    <property>
+                      <key>2</key>
+                      <label>Kilometers</label>
+                      <value>3280.8399</value>
+                    </property>
+                    <property>
+                      <key>3</key>
+                      <label>Miles</label>
+                      <value>5280</value>
+                    </property>
+                  </properties>
+                </prompt>
+              </prompts>
+            </repeatableSet>
+          </contentList>
+        </survey>
+      </surveys>
+    </campaign>
 
-
-***
+-
 # <a name="notes">Notes</a>
-***
-
 There are a few special consideration which are detailed below:
+
 * While this specification is not bound by any language or format, we currently only support XML. This means that each item in the definition must be the tag name and its value must be the value of that tag. <a href="#example">Examples</a> should best illustrate this.
 * No two surveys or prompts may have the same identifier, even if the two prompts are part of separate surveys. This includes a prompt and survey with the same ID.
 * Identifiers may contain only alphanumeric characters and underscores "_".
