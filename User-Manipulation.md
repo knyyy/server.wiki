@@ -77,6 +77,8 @@ TODO
 * (r) client = A string representing the client.
 * (o) campaign_urn_list = List of campaigns whose users you would like information.
 * (o) class_urn_list = List of classes whose users you would like information about.
+* (o) num_to_skip = The number of user's to skip.
+* (o) num_to_return = The number of user's information to return.
 
 ## Example POST
     POST /app/user/read HTTP/1.1
@@ -94,6 +96,9 @@ TODO
 ### Success
     {
         "result" : "success",
+        "metadata" : {
+            "total_num_results" : <Total number of users that matched the criteria as opposed to those returned from paging.>
+        }
         "data" : {
             "<First user name>" : {
             "first_name" : "<User's first name>",
