@@ -206,6 +206,7 @@ Note: The mode may be "ERROR" meaning that any of the data in the sensor data fi
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
+<tr><td>id</td><td>The unique identifier for this mobility point.</td></tr>
 <tr><td>m</td><td>A string defining the mobility mode for this point. Not present if the data point represents a point with sensor data.</td></tr>
 <tr><td>t</td><td>An integer representing the milliseconds since the UNIX epoch when this data point was created.</td></tr>
 <tr><td>tz</td><td>A string timezone ID for the timezone on the device when this data point was created.</td></tr>
