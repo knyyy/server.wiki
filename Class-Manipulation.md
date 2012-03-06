@@ -250,8 +250,8 @@ TODO
 * (r) class_urn = URN for the class being modified.
 * (o) class_name = A new name for the class.
 * (o) description = A new description of the class.
-* (o) user_list_add = A list of users and their roles to add to the class . The format is `<username1>;<role1>,<username2>;<role2>,...` The users will be added to all of the campaigns associated with this class based on the campaign's default role.
-* (o) user_list_remove = A list of users to remove from the class and subsequently prunes their permissions if necessary.
+* (o) user_role_list_add = A list of users and their roles to add to the class . The format is `<username1>;<role1>,<username2>;<role2>,...` The users will be added to all of the campaigns associated with this class based on the campaign's default role.
+* (o) user_role_list_remove = A list of users to remove from the class and subsequently prunes their permissions if necessary.
 
 ## Example POST
     POST /app/class/update HTTP/1.1
