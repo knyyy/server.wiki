@@ -252,6 +252,7 @@ TODO
 * (o) collapse = A boolean indicating whether to collapse duplicate results: this is most useful when asking the API to provide specific columns e.g., when you only want the a list of unique users to be returned.
 * (o) num_to_skip = The number of survey responses to skip in reverse chronological order in which they were taken.
 * (o) num_to_process = The number of survey responses to process after the skipping those to be skipped via 'num_survey_responses_to_skip'.
+* (o) survey_response_id_list = A comma-separated list of survey response IDs. The results will only be of survey responses whose ID is in this list.
 
 ## Notes on Input Parameters
 * csv output is returned as an attached file
