@@ -339,7 +339,8 @@ Deletes campaigns.
     campaign/delete
 
 ## Access Rules
-TODO
+* A campaign supervisor can delete a campaign at any time.
+* A campaign author can delete a campaign only if there a no survey responses for the campaign.
 
 ## Input Parameters
 * (r) auth_token = Token
