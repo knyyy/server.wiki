@@ -5,8 +5,8 @@ The proverbial **user** is the person who can authenticate with the system and p
 The actions a user can perform are defined by 
 
 1. bit attributes on the user table
-2. the user's **class** role
-3. the user's **campaign role**.
+2. the user's **class role**
+3. the user's **campaign role**
 
 # Creating Users
 
