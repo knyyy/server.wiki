@@ -278,7 +278,11 @@ Updates campaigns.
     campaign/update
 
 ## Access Rules
-TODO
+* A campaign supervisor or author can update a campaign's XML configuration only if there are no survey responses for the campaign.
+* A campaign supervisor or author can update a campaign's description, privacy state, or running state at any time.
+* A campaign supervisor or author can update the classes associated with a campaign at any time.
+* A campaign supervisor or author can update the participants, analysts or authors associated with a campaign at any time.
+* A campaign supervisor can update the supervisors associated with a campaign at any time.
 
 ## Input Parameters
 * (r) auth_token = Token
