@@ -18,7 +18,7 @@ Creates campaigns.
     campaign/create
 
 ## Access Rules
-TODO
+Only users with their campaign creation privilege set to true can create campaigns. Once a campaign is created, the user becomes an author of the campaign.
 
 ## Input Parameters
 * (r) auth_token = Token
