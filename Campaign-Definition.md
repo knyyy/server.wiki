@@ -445,15 +445,15 @@ A condition is defined as follows:
   </tr>
   <tr>
     <td>condition</td>
-    <td><tt>expression | "(" condition ")" | condition conjunction condition</tt></td>
+    <td>    expression | "(" condition ")" | condition conjunction condition</td>
   </tr>
   <tr>
     <td>conjunction</td>
-    <td><tt>"and" | "or"</tt></td>
+    <td>    "and" | "or"</td>
   </tr>
   <tr>
     <td>expression</td>
-    <td><tt>id operator value</tt></td>
+    <td>    id operator value</td>
   </tr>
   <tr>
     <td>id</td>
@@ -461,7 +461,7 @@ A condition is defined as follows:
   </tr>
   <tr>
     <td>operator</td>
-    <td><tt>"==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</tt></td>
+    <td>    "==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</td>
   </tr>
   <tr>
     <td>value</td>
