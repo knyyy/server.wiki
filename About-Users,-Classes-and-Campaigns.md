@@ -14,8 +14,8 @@ The **admin** role is the only role in ohmage that is allowed to create other us
 
 When a user is created, the following properties must be set:
 
-* username -- must be between 4 and 25 characters and must contain at least one alphanumeric character; it may also include `'.', '_', '@', '+', '-'`
-* password -- must be between 8 and 16 characters; must contain at least one lowercase character; must contain at least one uppercase character; must contain at least one digit; and must contain at least one of the following: `',', '.', '>', '>', '[', ']', '!', '@', '#', '$', '%', '^', '&', '*', '+', '-', '{', '}', '|', ':'`.
+* username -- must be between 4 and 25 characters and must contain at least one alphanumeric character; it may also include `., _, @, +, -`
+* password -- must be between 8 and 16 characters; must contain at least one lowercase character; must contain at least one uppercase character; must contain at least one digit; and must contain at least one of the following: `,, ., >, >, [, ], !, @, #, $, %, ^, &, *, +, -, {, }, |, :`
 
 When a user is created, the following properties may be set:
 
