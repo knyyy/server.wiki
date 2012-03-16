@@ -68,7 +68,7 @@ Reads campaigns.
     campaign/read
 
 ## Access Rules
-TODO
+Any user that has been associated with a campaign can read a campaign. A user becomes associated with a campaign when a class containing the user is added to the campaign.
 
 ## Input Parameters
 * (r) auth_token = A valid authentication token.
