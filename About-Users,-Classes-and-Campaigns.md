@@ -37,5 +37,4 @@ When creating a class, the following properties must be set:
 
 When creating a class, the following properties may be set:
 
-* `description` - a class description, e.g., 'The ADHD Pilot Class. Users will be periodically asked to play a 'focus game' on their mobiles and the results will be collated to quantify ADHD symptoms'.
-
+* `description` - a class description, e.g., 'The ADHD Pilot Class. Users will be asked periodically to play a 'focus game' on their mobiles and the results will be collated to quantify ADHD symptoms'.
