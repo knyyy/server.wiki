@@ -445,7 +445,9 @@ A condition is defined as follows:
   </tr>
   <tr>
     <td>condition</td>
-    <td><font face="Courier">expression | "(" condition ")" | condition conjunction condition</font></td>
+    <td>
+    expression | "(" condition ")" | condition conjunction condition
+   </td>
   </tr>
   <tr>
     <td>conjunction</td>
