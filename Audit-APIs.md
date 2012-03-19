@@ -13,7 +13,7 @@ Allows users to read audit data. Audit data is composed of metadata regarding al
     audit/read
 
 ## Access Rules
-TODO
+Only admins may read audits.
 
 ## Input Parameters
 
