@@ -72,7 +72,8 @@ After creating a class, users may be added to the class. A user can have the **c
 <td>anytime</td>
 </tr>
 
-<tr><td>Read a List of Logins For Classes that You Are Not a Member of</td>
+<tr>
+<td>Read a List of Logins For Classes that You Are Not a Member of</td>
 <td>anytime</td>
 <td>never</td>
 <td>never</td>
@@ -80,8 +81,8 @@ After creating a class, users may be added to the class. A user can have the **c
 
 <tr>
 <td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
+<td>anytime</td>
+<td>anytime</td>
 <tr><td>never</td>
 </tr>
 
@@ -93,9 +94,10 @@ After creating a class, users may be added to the class. A user can have the **c
 </tr>
 
 <tr><td>Read a List of Campaigns Associated to Classes that You Are Not a Member of</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
-<tr><td>never</td></tr>
+<td>anytime</td>
+<td>never</td>
+<td>never</td>
+</tr>
 
 <tr>
 <td>Add or Remove Users from a Class that You Are a Member of</td>
@@ -132,6 +134,3 @@ To recap, campaigns have four roles: participant, analyst, author, and superviso
 A campaign has a **running state**, which is one of **running** or **stopped**. Users may not upload survey responses to a stopped campaign.
 
 A campaign has a **privacy state**, which is one of **shared** or **private**. If a campaign is **private**, analysts may not read the campaign's survey responses.
-
-
-
