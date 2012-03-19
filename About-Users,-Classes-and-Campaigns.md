@@ -38,3 +38,12 @@ When creating a class, the following properties must be set:
 When creating a class, the following properties may be set:
 
 * `description` - a class description, e.g., 'The ADHD Pilot Class. Users will be asked periodically to play a 'focus game' on their mobiles and the results will be collated to quantify ADHD symptoms'.
+
+After creating a class, users may be added to the class. A user can have the **class role** of **privileged** or **restricted**. The class role controls user permissions when a class is added to a campaign.
+
+# Creating Campaigns
+
+A campaign (we don't like the name "campaign" either) consists of an [XML configuration](https://github.com/cens/ohmageServer/wiki/Campaign-Definition), which defines the **surveys** and ** prompts** within those surveys. 
+
+
+
