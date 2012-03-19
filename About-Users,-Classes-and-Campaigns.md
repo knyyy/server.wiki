@@ -45,10 +45,10 @@ After creating a class, users may be added to the class. A user can have the **c
 
 <table>
 <tr>
-<td>Operation</td>
-<td>Admin User</td>
-<td>Privileged User</td>
-<td>Restricted User</td>
+<th>Operation</th>
+<th>Admin User</th>
+<th>Privileged User</th>
+<th>Restricted User</th>
 </tr>
 
 <tr>
