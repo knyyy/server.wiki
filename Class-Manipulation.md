@@ -292,7 +292,7 @@ Allows the list of users that belong to a class to be updated. The class rosters
     class/roster/update
 
 ## Access Rules
-TODO
+Only admins may update class rosters.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
@@ -335,7 +335,7 @@ Removes a class from the system.
     class/delete
 
 ## Access Rules
-TODO
+Only admins may delete classes.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
