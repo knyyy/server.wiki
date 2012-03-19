@@ -108,6 +108,13 @@ After creating a class, users may be added to the class. A user can have the **c
 </tr>
 
 <tr>
+<td>Update Class Name or Description; Change User's Class Role</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>never</td>
+</tr>
+
+<tr>
 <td>Delete Class</td>
 <td>anytime</td>
 <td>never</td>
