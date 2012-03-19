@@ -156,7 +156,7 @@ A campaign has a **privacy state**, which is one of **shared** or **private**. I
 
 <tr>
 <td>Create Campaign</td>
-<td rowspan="4">only users with the campaign creation privilege; the user can only add classes to campaigns that he or she is a member of</td>
+<td colspan="4">only users with the campaign creation privilege; the user can only add classes to campaigns that he or she is a member of</td>
 </tr>
 
 <tr>
