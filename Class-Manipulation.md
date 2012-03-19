@@ -14,13 +14,13 @@
 ***
 
 ## What does it do?
-Creates classes.
+Creates classes (groups of users).
 
 ## URI
     class/create
 
 ## Access Rules
-TODO
+Only admins may create classes.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
@@ -65,7 +65,7 @@ Returns class names, descriptions and users for one or many classes.
     class/read
 
 ## Access Rules
-TODO
+Admins can read all class information in the system. Privileged users can see all class data for classes to which they belong. Restricted users can see all class data, excluding logins, for classes to which they belong. 
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
@@ -127,7 +127,7 @@ Returns a CSV text file containing newline-separated lists of users associated w
     class/roster/read
 
 ## Access Rules
-TODO
+The user must be an admin or must be privileged in each of the classes they are attempting to read.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
@@ -165,13 +165,13 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-This API is designed for administrators to allow them to read all of the information about any class. If none of the optional parameters that limit the results are given, then all information about all classes will be returned. Great power, great responsibility.
+This API is designed for administrators to allow them to read all of the information about any class. If none of the optional parameters that limit the results are given, then all information about all classes will be returned. Great power, great responsibility. **Deprecated.**
 
 ## URI
     class/search
 
 ## Access Rules
-TODO
+Only admins may use this API.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
