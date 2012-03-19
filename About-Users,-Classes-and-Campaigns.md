@@ -60,9 +60,9 @@ After creating a class, users may be added to the class. A user can have the **c
 
 <tr>
 <td>Read any Class Properties</td>
-<tr><td>anytime</td>
-<tr><td>anytime</td>
-<tr><td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
 </tr>
 
 <tr>
@@ -83,7 +83,7 @@ After creating a class, users may be added to the class. A user can have the **c
 <td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td>
 <td>anytime</td>
 <td>anytime</td>
-<tr><td>never</td>
+<td>never</td>
 </tr>
 
 <tr>
@@ -93,7 +93,8 @@ After creating a class, users may be added to the class. A user can have the **c
 <td>anytime</td>
 </tr>
 
-<tr><td>Read a List of Campaigns Associated to Classes that You Are Not a Member of</td></tr>
+<tr>
+<td>Read a List of Campaigns Associated to Classes that You Are Not a Member of</td>
 <td>anytime</td>
 <td>never</td>
 <td>never</td>
