@@ -242,7 +242,7 @@ Allows classes to be modified. Users may be added or removed and the class metad
     class/update
 
 ## Access Rules
-TODO
+Admins may perform any update operation on a class. Privileged class users may perform any update on a class to which they belong.
 
 ## Input Parameters
 * (r) auth_token = The authentication token.
