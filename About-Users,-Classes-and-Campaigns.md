@@ -44,55 +44,72 @@ After creating a class, users may be added to the class. A user can have the **c
 ## Class Permissions
 
 <table>
-<tr><td>Operation</td></tr>
-<tr><td>Admin User</td></tr>
-<tr><td>Privileged User</td></tr>
-<tr><td>Restricted User</td></tr>
+<tr>
+<td>Operation</td>
+<td>Admin User</td>
+<td>Privileged User</td>
+<td>Restricted User</td>
+</tr>
 
-<tr><td>Create Class</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
-<tr><td>never</td></tr>
+<tr>
+<td>Create Class</td>
+<td>anytime</td>
+<td>never</td>
+<td>never</td>
+</tr>
 
-<tr><td>Read any Class Properties</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
+<tr>
+<td>Read any Class Properties</td>
+<tr><td>anytime</td>
+<tr><td>anytime</td>
+<tr><td>anytime</td>
+</tr>
 
-<tr><td>Read a List of Logins For Classes that You Are a Member of</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
+<tr>
+<td>Read a List of Logins For Classes that You Are a Member of</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+</tr>
 
-<tr><td>Read a List of Logins For Classes that You Are Not a Member of</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
-<tr><td>never</td></tr>
+<tr><td>Read a List of Logins For Classes that You Are Not a Member of</td>
+<td>anytime</td>
+<td>never</td>
+<td>never</td>
+</tr>
 
-<tr><td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td></tr>
+<tr>
+<td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td>
 <tr><td>anytime</td></tr>
 <tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
+<tr><td>never</td>
+</tr>
 
-<tr><td>Read a List of Campaigns Associated to Classes that You Are a Member of</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
+<tr>
+<td>Read a List of Campaigns Associated to Classes that You Are a Member of</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+</tr>
 
 <tr><td>Read a List of Campaigns Associated to Classes that You Are Not a Member of</td></tr>
 <tr><td>anytime</td></tr>
 <tr><td>never</td></tr>
 <tr><td>never</td></tr>
 
-<tr><td>Add or Remove Users from a Class that You Are a Member of</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
+<tr>
+<td>Add or Remove Users from a Class that You Are a Member of</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>never</td>
+</tr>
 
-<tr><td>Delete Class</td></tr>
-<tr><td>anytime</td></tr>
-<tr><td>never</td></tr>
-<tr><td>never</td></tr>
+<tr>
+<td>Delete Class</td>
+<td>anytime</td>
+<td>never</td>
+<td>never</td>
+</tr>
 
 </table>
 
