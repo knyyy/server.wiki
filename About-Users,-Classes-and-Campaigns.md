@@ -46,9 +46,9 @@ After creating a class, users may be added to the class. A user can have the **c
 <table>
 <tr>
 <th>Operation</th>
-<th>Admin User</th>
-<th>Privileged User</th>
-<th>Restricted User</th>
+<th>Admin</th>
+<th>Privileged</th>
+<th>Restricted</th>
 </tr>
 
 <tr>
@@ -80,7 +80,7 @@ After creating a class, users may be added to the class. A user can have the **c
 </tr>
 
 <tr>
-<td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td>
+<td>Read a List of Logins, Roles and Personal Info for Classes that You are a Member of</td>
 <td>anytime</td>
 <td>anytime</td>
 <td>never</td>
