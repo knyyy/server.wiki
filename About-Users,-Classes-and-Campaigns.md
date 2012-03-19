@@ -142,3 +142,79 @@ To recap, campaigns have four roles: participant, analyst, author, and superviso
 A campaign has a **running state**, which is one of **running** or **stopped**. Users may not upload survey responses to a stopped campaign.
 
 A campaign has a **privacy state**, which is one of **shared** or **private**. If a campaign is **private**, analysts may not read the campaign's survey responses.
+
+## Campaign Permissions
+
+<table>
+<tr>
+<th>Operation</th>
+<th>Participant</th>
+<th>Author</th>
+<th>Analyst</th>
+<th>Supervisor</th>
+</tr>
+
+<tr>
+<td>Create Campaign</td>
+<td>only users with the campaign creation privilege; the user can only add classes to campaigns that he or she is a member of</td>
+</tr>
+
+<tr>
+<td>Read Campaign Properties (XML, name, description, states)</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Read Classes Associated with a Campaign</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Read User Roles Associated with a Campaign</td>
+<td>only show authors</td>
+<td>anytime</td>
+<td>only show authors</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Update XML (except URN and name)</td>
+<td>never</td>
+<td>only if there are no responses</td>
+<td>never</td>
+<td>only if there are no responses</td>
+</tr>
+
+<tr>
+<td>Update URN</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+</tr>
+
+<tr>
+<td>Update Name</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+</tr>
+
+<tr>
+<td>Update Running State</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+
+
+</table>
