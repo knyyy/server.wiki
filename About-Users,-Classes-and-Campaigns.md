@@ -39,7 +39,62 @@ When creating a class, the following properties may be set:
 
 * **description** - a class description, e.g., 'The ADHD Pilot Class. Users will be asked periodically to play a 'focus game' on their mobiles and the results will be collated to quantify ADHD symptoms'.
 
-After creating a class, users may be added to the class. A user can have the **class role** of **privileged** or **restricted**. The class role controls user permissions when a class is added to a campaign.
+After creating a class, users may be added to the class. A user can have the **class role** of **privileged** or **restricted**. The class role controls user permissions on classes and drives the creation of campaign roles when a class is added to a campaign.
+
+## Class Permissions
+
+<table>
+<tr><td>Operation</td></tr>
+<tr><td>Admin User</td></tr>
+<tr><td>Privileged User</td></tr>
+<tr><td>Restricted User</td></tr>
+
+<tr><td>Create Class</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+<tr><td>never</td></tr>
+
+<tr><td>Read any Class Properties</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+
+<tr><td>Read a List of Logins For Classes that You Are a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+
+<tr><td>Read a List of Logins For Classes that You Are Not a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+<tr><td>never</td></tr>
+
+<tr><td>Read a List of Logins, Roles, And Personal Info for Classes that You are a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+
+<tr><td>Read a List of Campaigns Associated to Classes that You Are a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+
+<tr><td>Read a List of Campaigns Associated to Classes that You Are Not a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+<tr><td>never</td></tr>
+
+<tr><td>Add or Remove Users from a Class that You Are a Member of</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+
+<tr><td>Delete Class</td></tr>
+<tr><td>anytime</td></tr>
+<tr><td>never</td></tr>
+<tr><td>never</td></tr>
+
+</table>
 
 # Creating Campaigns
 
@@ -60,7 +115,6 @@ To recap, campaigns have four roles: participant, analyst, author, and superviso
 A campaign has a **running state**, which is one of **running** or **stopped**. Users may not upload survey responses to a stopped campaign.
 
 A campaign has a **privacy state**, which is one of **shared** or **private**. If a campaign is **private**, analysts may not read the campaign's survey responses.
-
 
 
 
