@@ -45,7 +45,7 @@ After creating a class, users may be added to the class. A user can have the **c
 
 A **campaign** (we don't like the name "campaign" either) consists of an [XML configuration](https://github.com/cens/ohmageServer/wiki/Campaign-Definition), which defines **surveys** and **prompts** within those surveys. The XML configuration must also define a unique campaign URN and a campaign name. 
 
-Users that have the **can create campaign** privileged may create campaigns and become campaign **authors** once the campaign is successfully created.
+Users that have the **can create campaign** privilege may create campaigns and become campaign **authors** once the campaign is successfully created.
 
 When a **class** is added to a **campaign** all of the class users are assigned **campaign roles** based on their **class roles**.
 
@@ -54,6 +54,8 @@ Users with a class role of privileged become campaign **supervisors** and **part
 Users with a class role of restricted become campaign **analysts** and **participants**.
 
 The campaign roles control both data visibility and actions a user may take within the context of a campaign.
+
+To recap, campaigns have four roles: participant, analyst, author, and supervisor.
 
 A campaign has a **running state**, which is one of **running** or **stopped**. Users may not upload survey responses to a stopped campaign.
 
