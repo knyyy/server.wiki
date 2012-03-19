@@ -215,6 +215,100 @@ A campaign has a **privacy state**, which is one of **shared** or **private**. I
 <td>anytime</td>
 </tr>
 
+<tr>
+<td>Update Privacy State</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
 
+<tr>
+<td>Add Class</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Remove Class</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Add Supervisor</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Remove Supervisor</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Add Author</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Remove Author</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Add Analyst</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Remove Analyst</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Add Participant</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Remove Participant</td>
+<td>never</td>
+<td>anytime</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Delete Campaign</td>
+<td>never</td>
+<td>only if there are no responses</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
 
 </table>
