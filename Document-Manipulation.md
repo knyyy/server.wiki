@@ -138,7 +138,7 @@ Allows users to retrieve the contents of documents stored in the system.
     document/contents/read
 
 ## Access Rules
-TODO
+The requesting user must be associated with the document in some capacity, either directly linked to the user or directly linked to a class or campaign to which the user is a member.
 
 ## Input Parameters
 
