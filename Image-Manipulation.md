@@ -52,7 +52,7 @@ Allows users to read image data.
 
 ### Supports Token-Based Authentication ...
 
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 
