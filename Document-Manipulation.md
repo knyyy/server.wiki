@@ -214,8 +214,8 @@ Or
 
 ## Notes
 
-* To update an entity from one document role to another, simply add their <identifier>-<new role> pair to the appropriate <entity>_role_list_add list. It is acceptable if they already have the given role.
-* The deletion update is done before the addition update, so if you place a user in both the <entity>_list_remove and <entity>_role_list_add lists, the user will be disassociated with the document and then re-associated with the document. Currently, there is no difference between doing this and doing the above, but the former is preferred in the event that we decide to take certain steps when an entity is disassociated with a document or if there are no longer any associations with the document which may happen between the disassociation and association.
+* To update an entity from one document role to another, simply add their &lt;identifier&gt;-&lt;new role&gt; pair to the appropriate &lt;entity&gt;_role_list_add list. It is acceptable if they already have the given role.
+* The deletion update is done before the addition update, so if you place a user in both the &lt;entity&gt;_list_remove and &lt;entity&gt;_role_list_add lists, the user will be disassociated with the document and then re-associated with the document. Currently, there is no difference between doing this and doing the above, but the former is preferred in the event that we decide to take certain steps when an entity is disassociated with a document or if there are no longer any associations with the document which may happen between the disassociation and association.
 
 ## Example POST
     POST /app/document/update HTTP/1.1
