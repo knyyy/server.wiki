@@ -9,7 +9,7 @@
 ***
 
 ## What does it do?
-Allows users to upload mobility data to the system. Mobility data is not attached to a campaign.
+Allows users to upload mobility data to the system. Mobility data is not attached to a campaign or a class.
 
 ## URI
     mobility/upload
