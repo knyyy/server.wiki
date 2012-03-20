@@ -144,7 +144,7 @@ Campaign supervisors may create prompt response annotations for all participants
 * (r) timezone = the timezone ID in which this annotation was created
 * (r) annotation = the annotation text.
 
-### Example survey response annotation creation POST
+### Example prompt response annotation creation POST
     POST /app/annotation/prompt_response/create HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
