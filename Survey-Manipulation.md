@@ -67,6 +67,9 @@ Campaign participants may upload surveys if the campaign in question is running.
        ... contents of jpeg ...
        --AAABBB
 
+## cURL Example
+    curl --trace-ascii ~/curltrace.txt -H "charset=UTF-8" -F "user=josh" -F "password=p" -F "client=curl" -F "campaign_urn=urn:campaign:ucla:test" -F "campaign_creation_timestamp=2011-05-06 18:00:00" -F "surveys=<survey_json_data.txt" -F "dd39cbc6-b298-4377-8af0-3c1635ff8e14=@./kitty.jpg;type=image/jpeg" http://localhost:8080/app/survey/upload
+
 ## Survey Response JSON Format
 
 Each campaign running in an ohmage application represents a grouping of surveys. Each survey upload is represented by a JSON object that must adhere to the following specification. TODO: link to campaign docs
@@ -347,6 +350,9 @@ The numbers do not need to coincide in any way. You may skip 13 and process 43. 
       &auth_token=auth_token
       &prompt_id_list=urn:ohmage:special:all
       &output_format=json-columns
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:campaign:ca:ucla:Snack&client=r_web&user_list=urn:ohmage:special:all&prompt_id_list=urn:ohmage:special:all&output_format=json-columns&column_list=urn:ohmage:prompt:response" https://dev.mobilizingcs.org/app/survey_response/read
 
 ## Output Format -- JSON Columns
 The column output is defined by two sections.
@@ -742,6 +748,9 @@ Campaign **participants** may update the privacy state of their own survey respo
       &privacy_state=private
       &client=curl
 
+## cURL Example
+    curl -v -d "auth_token=5bc26d43-ccad-430a-8d3b-db303f1e56dc&campaign_urn=urn:campaign:ca:lausd:Sleep &survey_key=999999999&privacy_state=shared&client=curl" http://localhost:8080/app/survey_response/update
+
 ## Output Format
 
 ### Success
@@ -782,9 +791,12 @@ Campaign **participants** may delete their own survey responses. Campaign **supe
      Content-Type: application/x-www-form-urlencoded
 
       auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e
-      &campaign_urn=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Advertisement
+      &campaign_urn=urn:campaign:ca:lausd:Advertisement
       &survey_key=b62f9808-5118-11e1-81c3-e4ce8f075a7e
       &client=curl
+
+## cURL Example
+    curl -v -d "auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e&campaign_urn=urn:campaign:ca:lausd:Advertisement&survey_key=b62f9808-5118-11e1-81c3-e4ce8f075a7e&client=curl" https://dev.mobilizingcs.org/app/survey_response/delete
 
 ## Output Format
 
@@ -838,6 +850,9 @@ See the access rules for survey_response/read above.
       &campaign_urn=urn:campaign:ca:ucla:cens:josh_prompt_types_test
       &client=curl
       &id=privacy_state
+
+## cURL Example
+    curl -v -d "auth_token=3dd982c4-5118-11e1-9e19-e4ce8f075a7e&campaign_urn=urn:campaign:ca:ucla:cens:josh_prompt_types_test&client=curl&id=privacy_state" https://dev.mobilizingcs.org/app/survey_response/function/read
 
 ## Output Format
 
