@@ -49,6 +49,9 @@ Also, one or both of the following must be present. They are each a list of URN-
       &document_class_urn_list=urn:sys:andwellness;reader
       &document=This is the contents of the document
 
+## cURL Example
+    curl -v -F "auth_token=4c042624-747c-4611-8a1a-c666dffb4beb" -F "document_name=testdoc1.txt" -F "document=@/Users/shlurbee/file.txt" -F "privacy_state=private" -F "document_campaign_role_list=urn:campaign:ca:lausd:Addams_HS:CS101:Fall:2011:Advertisement;reader" -F "client=curl" http://localhost:8080/app/document/create
+
 ## Output Format
 
 ### Success
@@ -94,6 +97,10 @@ Anyone may read the information about the documents that are directly linked to 
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &personal_documents=false
       &class_urn_list=urn:class:ptsd:beta
+      &client=ohmage-gwt
+
+## cURL Example
+    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&personal_documents=true&client=curl" http://localhost:8080/app/document/read
 
 ## Output Format
 
@@ -156,6 +163,9 @@ The requesting user must be associated with the document in some capacity, eithe
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &client=ptsdexplorer
       &document_id=the-document's-unique-identifier
+
+## cURL Example
+    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&document_id=a08e5e75-7720-41e5-b418-50c21117eaeb&client=curl" http://localhost:8080/app/document/contents/read
 
 ## Output Format
    
@@ -234,6 +244,9 @@ Or
       &user_role_list_add=new.guy;reader,cool.guy;owner
       &user_list_remove=old.guy
 
+## cURL Example
+    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&document_id=a08e5e75-7720-41e5-b418-50c21117eaeb&client=curl" http://localhost:8080/app/document/update
+
 ## Output Format
    
 ### Success
@@ -277,6 +290,9 @@ The user must be an admin, an owner either directly or though a campaign or clas
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &client=ptsdexplorer
       &document_id=the-document's-unique-identifier
+
+## cURL Example
+    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&document_id=a08e5e75-7720-41e5-b418-50c21117eaeb&client=curl" http://localhost:8080/app/document/delete
 
 ## Output Format
    
