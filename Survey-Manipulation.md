@@ -224,7 +224,39 @@ Allows reading of survey responses with a variety of output formats and many dif
     survey_response/read
 
 ## Access Rules
-TODO
+<table>
+<tr>
+<th>Operation</th>
+<th>Participant</th>
+<th>Author</th>
+<th>Analyst</th>
+<th>Supervisor</th>
+</tr>
+
+<tr>
+<td>Read Their Own Private or Shared Survey Responses</td>
+<td>anytime</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+
+<tr>
+<td>Read Someone Else's Shared Survey Responses</td>
+<td>never</td>
+<td>anytime</td>
+<td>if the campaign is shared</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Read Someone Else's Private Survey Responses</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+</table>
 
 ## Input Parameters
 ### Supports Token-Based Authentication ...
@@ -688,7 +720,7 @@ Allows users with the appropriate permissions to change the privacy state of sur
     survey_response/update
 
 ## Access Rules
-TODO
+Campaign **participants** may update the privacy state of their own survey responses. Campaign **supervisors** may update the privacy state on someone else's survey responses.
 
 ## Input Parameters
 * (r) auth_token = A valid authentication token from user/auth_token.
@@ -734,7 +766,7 @@ Allows users with the appropriate permissions to delete survey responses.
     survey_response/delete
 
 ## Access Rules
-TODO
+Campaign **participants** may delete their own survey responses. Campaign **supervisors** may delete someone else's survey responses.
 
 ## Input Parameters
 * (r) auth_token = A valid authentication token from user/auth_token.
@@ -778,7 +810,7 @@ Allows users with the appropriate permissions to read aggregate data about surve
     survey_response/function/read
 
 ## Access Rules
-TODO
+See the access rules for survey_response/read above.
 
 ## Input Parameters
 
