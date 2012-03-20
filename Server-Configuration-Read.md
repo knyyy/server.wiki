@@ -13,6 +13,9 @@ None.
 ## Example GET
     http://localhost/app/config/read
 
+## cURL Example
+    curl -v -d "" https://dev.ohmage.org/app/config/read
+
 ## Output Format
 
 ### Success
