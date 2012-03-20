@@ -19,13 +19,18 @@ None.
     {
        "result" : "success",
        "data" : {
+         "application_build" : "<Git version number>",
          "application_name" : "<Name of the application>",
          "application_version" : "<Version of the application>",
-         "application_build" : "<Git version number>",
+         "auth_token_lifetime" : "<The milliseconds an authentication token is allowed to exist>,
+         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is>,
          "default_survey_response_sharing_state" : "<Default response sharing state>",
-         "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
-         "default_campaign_creation_privilege" : <A boolean representing what the default campaign creation privilege is>
+         "maximum_parameter_size": <Maximum parameter size in bytes>,
+         "maximum_request_size": <Maximum request size in bytes>,
          "mobility_enabled" : <A boolean representing the visibility status of mobility visualizations in the front-end>
+         "recaptcha_public_key": <A public key for Google's reCAPTCHA service>,
+         "self_registration_allowed": <A boolean representing whether the install supports self-registration>,
+         "survey_response_privacy_states" : <A JSONArray of all possible survey response sharing states for this deployment>
        }
     }
 
