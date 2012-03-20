@@ -9,13 +9,13 @@
 ***
 
 ## What does it do?
-Allows users to upload mobility data to the system.
+Allows users to upload mobility data to the system. Mobility data is not attached to a campaign.
 
 ## URI
     mobility/upload
 
 ## Access Rules
-TODO
+Any authenticated ohmage user may upload mobility data.
 
 ## Input Parameters
 
@@ -165,7 +165,7 @@ Allows users to read mobility data.
     mobility/read
 
 ## Access Rules
-TODO
+Mobility data is private to the user uploading the data. There is a configuration flag in ohmage that allows privileged class users to view other user's mobility data provided that the two users have a class in common and the requesting user is  privileged in the common class (or classes).
 
 ## Input Parameters
 
@@ -310,7 +310,7 @@ Allows users to read a "chunked" version of mobility data over a date range. Mob
     mobility/read/chunked
 
 ## Access Rules
-TODO
+See access rules for mobility/read above.
 
 ## Input Parameters
 
