@@ -68,7 +68,7 @@ Returns class names, descriptions and users for one or many classes.
 Admins can read all class information in the system. Privileged users can see all class data for classes to which they belong. Restricted users can see all class data, excluding logins, for classes to which they belong. 
 
 ## Input Parameters
-* (r) auth_token = The authentication token.
+* (r) auth_token = The authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 * (r) class_urn_list = A comma-separated list of class URNs.
 
@@ -130,7 +130,7 @@ Returns a CSV text file containing newline-separated lists of users associated w
 The user must be an admin or must be privileged in each of the classes they are attempting to read.
 
 ## Input Parameters
-* (r) auth_token = The authentication token.
+* (r) auth_token = The authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 * (r) class_urn_list = A comma-separated list of class URNs.
 
@@ -174,7 +174,7 @@ This API is designed for administrators to allow them to read all of the informa
 Only admins may use this API.
 
 ## Input Parameters
-* (r) auth_token = The authentication token.
+* (r) auth_token = The authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 * (o) class_urn = A partial class URN limiting the results to only those classes whose URN contains this value.
 * (o) class_name = A partial class name limiting the results to only those classes whose name contains this value.
