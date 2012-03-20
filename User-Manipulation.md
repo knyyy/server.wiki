@@ -432,7 +432,7 @@ Admins may change passwords on behalf of other users. All other users may only c
       &client=test
 
 ## cURL Example
-    curl -v -d "client=curl&username=login_name&password=current_password&new_password=new_password https://localhost:8080/app/user/change_password
+    curl -v -d "client=curl&username=login_name&password=current_password&new_password=new_password" https://localhost:8080/app/user/change_password
       
 ## Output Format
 
