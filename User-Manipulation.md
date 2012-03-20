@@ -73,7 +73,7 @@ Returns a list of users belonging to the query criteria described by the input p
 TODO
 
 ## Input Parameters
-* (r) auth_token = Authentication token.
+* (r) auth_token = Authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 * (o) campaign_urn_list = List of campaigns whose users you would like information.
 * (o) class_urn_list = List of classes whose users you would like information about.
@@ -134,7 +134,7 @@ Returns detailed user information regarding the logged-in user's permissions in 
 TODO
 
 ## Input Parameters
-* (r) auth_token = Authentication token.
+* (r) auth_token = Authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 
 ## Example POST
@@ -201,7 +201,7 @@ TODO
 
 ## Input Parameters
 ### Supports Token-Based Authentication ...
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
@@ -257,7 +257,7 @@ Designed for administrators to view all of the information in the system, this A
 Only admins may access this API call.
 
 ## Input Parameters
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 * (r) client = A string identifying the client performing the action.
 * (o) username = A partial username string limiting the results only those users whose username contains this string.
 * (o) admin = true/false, this limits the results to only those users whose admin status matches this parameter.
