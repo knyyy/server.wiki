@@ -17,7 +17,7 @@ Allows survey responses for a particular campaign to be uploaded to the system. 
     survey/upload
 
 ## Access Rules
-TODO
+Campaign participants may upload surveys if the campaign in question is running.
 
 ## Input Parameters
 * (r) client = A string representing the client.
