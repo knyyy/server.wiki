@@ -172,7 +172,7 @@ Mobility data is private to the user uploading the data. There is a configuratio
 
 ### Supports Token-Based Authentication ...
 
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 
@@ -317,7 +317,7 @@ See access rules for mobility/read above.
 
 ### Supports Token-Based Authentication ...
 
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 
@@ -416,7 +416,7 @@ A user may read information about another user if the requesting user is an admi
 
 ### Supports Token-Based Authentication ...
 
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 
