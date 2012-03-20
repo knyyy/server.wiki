@@ -142,6 +142,12 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
       &client=curl
       &data=<A JSON Array of JSON Objects matching either the mode_only or sensor_data syntax.>
 
+## cURL Examples
+### Uncompressed
+    curl --trace-ascii ~/curltrace.txt -d @/mobility_data_and_auth_params.txt http://localhost:8080/app/mobility/upload
+### Compressed
+    curl --trace-ascii ~/curltrace.txt -H "Content-Encoding: gzip" --data-binary @/mobility_data_and_auth_params.tgz http://localhost:8080/app/mobility/upload
+
 ## Output Format
 
 ### Success
@@ -197,6 +203,9 @@ Mobility data is private to the user uploading the data. There is a configuratio
       &password=hashed_password
       &client=curl
       &date=2012-02-29
+
+## cURL Example
+    curl -v -d "client=curl&start_date=2012-03-15&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/read
 
 ## Output Format
 The output is "minified" JSON due to the possible high frequency of mobility data collection. The typical number of points is 1440 per day (once per minute).
@@ -344,6 +353,9 @@ See access rules for mobility/read above.
       &start_date=2012-02-29
       &end_date=2012-03-15
 
+## cURL Example
+    curl -v -d "start_date=2012-03-15&end_date=2012-03-16&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=curl" https://dev.andwellness.org/app/mobility/read/chunked
+
 ## Output Format
 The output is "minified" JSON due to the possible high frequency of mobility data collection.
 
@@ -436,10 +448,14 @@ A user may read information about another user if the requesting user is an admi
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
+     Set-Cookie: abcfcd36-ab25-4494-8434-7798cb1d718e
   
       user=username
       &client=curl
       &start_date=2012-02-29
+
+## cURL Example
+    curl -v -d "client=curl&start_date=2012-03-15&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/dates/read
 
 ## Output Format
 The output is a JSON object with two keys. One will always be "result", and its value will always be one of "success" or "failure". For success, the second key will be "data", and its value will be a JSON array of ISO8601-formatted dates.
