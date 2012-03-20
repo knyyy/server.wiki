@@ -3,6 +3,7 @@
 * <a href="#mobilityUpload">Mobility Upload</a>
 * <a href="#mobilityRead">Mobility Read</a>
 * <a href="#mobilityReadChunked">Mobility Read - Chunked</a>
+* <a href="#mobilityDatesRead">Mobility Dates Read</a>
 
 ***
 # <a name="mobilityUpload">Mobility Upload</a>
@@ -390,6 +391,69 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
            },..
        ]
    } 
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+
+***
+# <a name="mobilityDatesRead">Mobility Dates Read</a>
+***
+
+## What does it do?
+Allows users to read the dates on which they uploaded Mobility data.
+
+## URI
+    mobility/dates/read
+
+## Access Rules
+A user may read information about another user if the requesting user is an admin or if the server is configured to allow privileged users in a class to read other users' Mobility information (this flag can be obtained from config/read) and the requesting user is an admin in at least one class to which the user whose information is desired belongs.
+
+## Input Parameters
+
+### Supports Token-Based Authentication ...
+
+* (r) auth_token = A valid authentication token from user/auth_token
+
+### ... or User-Password Authentication
+
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+
+* (r) client = A short description of the software client performing the upload.
+* (o) start_date = An ISO8601-formatted date which limits the results to only those dates on or after this one.
+* (o) end_date = An ISO8601-formatted date which limits the results to only those dates on or before this one.
+* (o) username = The username of the user whose data is desired. This is only applicable if the requesting user is an admin or if the server allows it and the requesting user is privileged in any class to which the desired user belongs.
+
+## Example POST
+    POST /app/mobility/dates/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      user=username
+      &client=curl
+      &start_date=2012-02-29
+
+## Output Format
+The output is a JSON object with two keys. One will always be "result", and its value will always be one of "success" or "failure". For success, the second key will be "data", and its value will be a JSON array of ISO8601-formatted dates.
+
+### Success
+    {
+       "result" : "success"
+       "data" : [
+           "2012-02-29",
+           "2012-03-03",
+           ...
+       ]
+   } 
+
 
 ### Failure
 
