@@ -17,7 +17,7 @@ Allows users to upload documents (files) to the system.
     document/create
 
 ## Access Rules
-TODO
+Anyone may create a document, but the document must be associated with at least one campaign or class. To associate a document with a campaign or class you must either be an admin or a member of that entity.
 
 ## Input Parameters
 
