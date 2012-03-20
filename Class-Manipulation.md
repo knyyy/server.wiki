@@ -41,6 +41,9 @@ Only admins may create classes.
       &class_name=New class.
       &client=ohmage-js
 
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn=urn:class:new&class_name=New Class&client=curl" https://localhost:8080/app/class/create
+
 ## Output Format
 
 ### Success
@@ -82,6 +85,9 @@ Admins can read all class information in the system. Privileged users can see al
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &class_urn=urn:class:los_angeles
       &client=ohmage-MWoC
+
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn=urn:class:ptsd_group_1&client=curl" https://localhost:8080/app/class/read
 
 ## Output Format
 
@@ -142,8 +148,11 @@ The user must be an admin or must be privileged in each of the classes they are 
      Content-Type: application/x-www-form-urlencoded
      
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
-      &class_urn=urn:class:los_angeles
+      &class_urn_list=urn:class:los_angeles
       &client=ohmage-MWoC
+
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn_list=urn:class:ptsd_group_1&client=curl" https://localhost:8080/app/class/roster/read
 
 ## Output Format
 
@@ -190,6 +199,9 @@ Only admins may use this API.
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &class_urn=urn:class:los_angeles
       &client=ohmage-MWoC
+
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn=los_angeles&client=curl" https://localhost:8080/app/class/search
 
 ## Output Format
 
@@ -268,6 +280,9 @@ Admins may perform any update operation on a class. Privileged class users may p
       &user_list_add=privileged.gal;privileged,restricted.guy;restricted
       &user_list_remove=user.to.remove1,user.to.remove2
 
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn=urn:some:class:that:user:is:privileged:in&name=New Name&client=curl" https://localhost:8080/app/class/update
+
 ## Output Format
 
 ### Success
@@ -309,6 +324,9 @@ Only admins may update class rosters.
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &client=ohmage-MWoC
       &roster=<Contents of file.>
+
+## cURL Example
+    curl -v -F "auth_token=6b732614-a81f-426d-aef5-cb65495635cf" -F "client=curl" -F "roster=<contents of file>" https://localhost:8080/app/class/roster/update
 
 ## Output Format
 
@@ -352,6 +370,9 @@ Only admins may delete classes.
       auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
       &client=ohmage-MWoC
       &class_urn=urn:class:out_of_date
+
+## cURL Example
+    curl -v -d "auth_token=6b732614-a81f-426d-aef5-cb65495635cf&class_urn=urn:class:out_of_date&client=curl" https://localhost:8080/app/class/delete
 
 ## Output Format
 
