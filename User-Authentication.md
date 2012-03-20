@@ -26,6 +26,9 @@ Anyone may access this API. It helps if they are already a user in the system.
 
      user=user&password=password&client=ohmage-android
 
+## cURL Example
+    curl -v -d "user=josh.test&password=password&client=curl" http://localhost:8080/app/user/auth
+
 ## Output Format
 
 ### Success
@@ -66,6 +69,9 @@ Anyone may access this API. It helps if they are already a user in the system.
      Content-Type: application/x-www-form-urlencoded
 
      user=user&password=password&client=ohmage-gwt
+
+## cURL Example
+    curl -v -d "user=temp.user&password=temp.user&client=curl" https://dev.mobilizingcs.org/app/user/auth_token
 
 ## Output Format
 
