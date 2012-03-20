@@ -70,7 +70,7 @@ Returns a list of users belonging to the query criteria described by the input p
     user/read
 
 ## Access Rules
-TODO
+The requester must be a supervisor in all campaigns present in the campaign_urn_list and privileged in the class_urn_list.
 
 ## Input Parameters
 * (r) auth_token = Authentication token. May also be set using the Set-Cookie header.
@@ -131,7 +131,7 @@ Returns detailed user information regarding the logged-in user's permissions in 
     user_info/read
 
 ## Access Rules
-TODO
+Requesters may only use this API to query about their own data and relationships in the system.
 
 ## Input Parameters
 * (r) auth_token = Authentication token. May also be set using the Set-Cookie header.
@@ -197,7 +197,7 @@ Returns the following statistics about a user: hours since last survey upload, h
     user_stats/read
 
 ## Access Rules
-TODO
+See the access rules for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 ### Supports Token-Based Authentication ...
@@ -331,7 +331,7 @@ Allows updates to user information.
     user/update
 
 ## Access Rules
-TODO
+Only admins may access this API.
 
 ## Input Parameters
 * (r) auth_token = Authentication token.
@@ -391,7 +391,7 @@ Allows users to change their passwords. Admins also have access to this API for 
     user/change_password
 
 ## Access Rules
-TODO
+Admins may change passwords on behalf of other users. All other users may only change their own password.
 
 ## Input Parameters
 * (r) auth_token = The logged-in user's authentication token.
@@ -438,7 +438,7 @@ Deletes users.
     user/delete
 
 ## Access Rules
-TODO
+Only admins may delete users.
 
 ## Input Parameters
 * (r) client = A short description of the client making the request.
