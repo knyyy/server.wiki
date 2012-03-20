@@ -74,7 +74,7 @@ Allows users to view information (metadata) about documents stored in the system
     document/read
 
 ## Access Rules
-TODO
+Anyone may read the information about the documents that are directly linked to them. In order to read the information about the documents in a class or campaign, the requesting user must be a member of that entity or an admin.
 
 ## Input Parameters
 
