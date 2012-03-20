@@ -260,7 +260,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 
 ## Input Parameters
 ### Supports Token-Based Authentication ...
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
@@ -815,7 +815,7 @@ See the access rules for survey_response/read above.
 ## Input Parameters
 
 ### Supports Token-Based Authentication ...
-* (r) auth_token = A valid authentication token from user/auth_token
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
 
 ### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
