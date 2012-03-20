@@ -28,7 +28,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
@@ -80,7 +80,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
@@ -133,7 +133,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
@@ -185,7 +185,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
 * (r) campaign_urn = The URN of the campaign containing the above prompt_id.
@@ -242,7 +242,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
 * (r) campaign_urn = The URN of the campaign containing the above prompt_id.
@@ -297,7 +297,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) user = The username of the user whose data should appear in the plot.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
@@ -352,7 +352,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
 * (r) prompt2_id = The prompt ID of indicating which data to plot.
@@ -407,7 +407,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester.
+* (r) auth_token = The authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = A short description of the software client making the request.
 * (r) prompt_id = The prompt ID of indicating which data to plot.
 * (r) prompt2_id = The prompt ID of indicating which data to plot.
