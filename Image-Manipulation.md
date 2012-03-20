@@ -13,7 +13,40 @@ Allows users to read image data.
     image/read
 
 ## Access Rules
-TODO
+<table>
+<tr>
+<th>Operation</th>
+<th>Participant</th>
+<th>Author</th>
+<th>Analyst</th>
+<th>Supervisor</th>
+</tr>
+
+<tr>
+<td>Read Their Own Private or Shared Images</td>
+<td>anytime</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+
+<tr>
+<td>Read Someone Else's Shared Images</td>
+<td>never</td>
+<td>anytime</td>
+<td>if the campaign is shared</td>
+<td>anytime</td>
+</tr>
+
+<tr>
+<td>Read Someone Else's Private Images</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>anytime</td>
+</tr>
+
+</table>
 
 ## Input Parameters
 
