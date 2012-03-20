@@ -45,6 +45,10 @@ Only admins may read audits.
       &start_date=2011-01-01
       &end_date=2012-01-01
 
+## cURL Example
+    curl -v -d "auth_token=816ad120-538c-11e1-8f3d-c82a142568c4&client=curl&uri=/app/user/read&start_date=2011-01-01&end_date=2012-01-01" https://dev.andwellness.org/app/audit/read
+
+
 ## Output Format
 
 ### Success 
