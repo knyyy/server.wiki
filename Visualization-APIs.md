@@ -24,7 +24,7 @@ Returns a PNG image showing the number of survey responses for each survey withi
     /viz/survey_response_count/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -76,7 +76,7 @@ Returns a PNG image showing the number of survey responses for each survey by pr
     viz/survey_responses_privacy_state/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -129,7 +129,7 @@ Returns a PNG image showing the number of survey responses for each survey withi
     viz/survey_responses_privacy_state_time/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -181,7 +181,7 @@ Returns a PNG image showing a count of prompt responses for an individual prompt
     viz/prompt_distribution/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -238,7 +238,7 @@ Returns a PNG image showing a time series of prompt responses for an individual 
     viz/prompt_timeseries/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -293,7 +293,7 @@ Returns a PNG image showing a time series of a single user's prompt responses fo
     viz/user_timeseries/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -348,7 +348,7 @@ Returns a PNG image showing a scatter plot of two different prompts.
     viz/scatter_plot/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
@@ -403,7 +403,7 @@ Returns a PNG image showing a 2D density plot of two different prompts. The plot
     viz/2d_density/read
 
 ## Access Rules
-TODO
+The access rules are the same as those used for [survey_response/read](https://github.com/cens/ohmageServer/wiki/Survey-Manipulation#wiki-surveyResponseRead).
 
 ## Input Parameters
 
