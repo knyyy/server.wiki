@@ -259,7 +259,7 @@ Allows users to delete documents stored in the system.
     document/delete
 
 ## Access Rules
-TODO
+The user must be an admin, an owner either directly or though a campaign or class to which the document belongs, a supervisor in any of the campaigns to which the document belongs, or privileged in any of the classes to which the document belongs.
 
 ## Input Parameters
 
