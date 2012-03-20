@@ -21,7 +21,7 @@ Creates campaigns.
 Only users with their campaign creation privilege set to true can create campaigns. Once a campaign is created, the user becomes an author of the campaign.
 
 ## Input Parameters
-* (r) auth_token = Token
+* (r) auth_token = A valid authentication token.
 * (r) client = A short description of the client making the request.
 * (r) running_state = Initial running state.
 * (r) privacy_state = Initial privacy state.
@@ -71,7 +71,7 @@ Reads campaigns.
 Any user that has been associated with a campaign can read a campaign. A user becomes associated with a campaign when a class containing the user is added to the campaign.
 
 ## Input Parameters
-* (r) auth_token = A valid authentication token.
+* (r) auth_token = A valid authentication token. May also be set using the Set-Cookie header.
 * (r) client = A short description of the client making the request.
 * (r) output_format = short || long || xml
 * (o) campaign_urn_list = urn:campaign:CS101,urn:campaign:CS102
@@ -193,7 +193,7 @@ This API is intended for administrators to view any information about any of the
 Admin access only.
 
 ## Input Parameters
-* (r) auth_token = auth_token
+* (r) auth_token = A valid authentication token. May also be set using the Set-Cookie header.
 * (r) client = ohmage-gwt
 * (o) campaign_urn = A partial campaign URN to limit the results to only those campaigns whose URN contain this value.
 * (o) campaign_name = A partial campaign name to limit the results to only those campaigns whose name contains this value.
