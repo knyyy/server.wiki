@@ -40,6 +40,9 @@ Campaign supervisors may create survey response annotations for all participants
      &time=1328312397
      &timezone=GMT
 
+## cURL Example
+    curl -v -d "auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26&client=omh.dvu.ptsd&survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0&time=1328312397&timezone=GMT&annotation=annotation text" http://localhost:8080/app/annotation/survey_response/create
+
 ### Output Format
 
 #### Success
@@ -80,6 +83,9 @@ Campaign supervisors may read their own annotations on survey responses.
      auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26
      &client=ohmage.gwt
      &survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0
+
+## cURL Example
+    curl -v -d "auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26&client=omh.dvu.ptsd&survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0" http://localhost:8080/app/annotation/survey_response/read
 
 ### Output Format
 
@@ -153,6 +159,9 @@ Campaign supervisors may create prompt response annotations for all participants
      &time=1328312397
      &timezone=GMT
 
+## cURL Example
+    curl -v -d "auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26&client=omh.dvu.ptsd&survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0&time=1328312397&prompt_id=overallMood&annotation=annotation text&time=1328312397&timezone=GMT" http://localhost:8080/app/annotation/prompt_response/create
+
 ### Output Format
 
 #### Success
@@ -197,6 +206,9 @@ Campaign supervisors may read their own annotations on prompt responses.
      &client=ohmage.gwt
      &survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0
      $prompt_id=overallMood
+
+## cURL Example
+    curl -v -d "auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26&client=omh.dvu.ptsd&survey_id=a299df12-24c6-4e79-bb09-2563b62d1df0&prompt_id=overallMood" http://localhost:8080/app/annotation/prompt_response/read
 
 ### Output Format
 
