@@ -17,14 +17,15 @@ In the parameter lists for all API documentation, '(r)' specifies a required par
 This API documentation is relevant for versions 2.10 of ohmageServer, which can be checked out using the `ohmage-2.10` branch.
 
 ## APIs by Entity
-* <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
-* <a href="https://github.com/cens/ohmageServer/wiki/User-Authentication">User Authentication</a>
-* <a href="https://github.com/cens/ohmageServer/wiki/User-Manipulation">User Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Annotation-Manipulation">Annotation Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Audit-APIs">Audit APIs</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Campaign-Manipulation">Campaign Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Class-Manipulation">Class Manipulation</a>
-* <a href="https://github.com/cens/ohmageServer/wiki/Survey-Manipulation">Survey Manipulation</a>
-* <a href="https://github.com/cens/ohmageServer/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Document-Manipulation">Document Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Image-Manipulation">Image Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Survey-Manipulation">Survey Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/User-Authentication">User Authentication</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/User-Manipulation">User Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Visualization-APIs">Visualization APIs</a>
-* <a href="https://github.com/cens/ohmageServer/wiki/Audit-APIs">Audit APIs</a>
