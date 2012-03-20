@@ -17,7 +17,7 @@ Only admins may read audits.
 
 ## Input Parameters
 
-* (r) auth_token = The authentication token for the requester. This may be a cookie as well.
+* (r) auth_token = A valid authentication token for the requester. May also be set using the Set-Cookie header.
 * (r) client = The client that is making this API call.
 * (o) request_type = Limits the results to only those with this HTTP request type. One of: post / get / options / head / put / delete / trace / unknown
 * (o) uri = Limits the results to only those to this URI. The URI doesn't have to be an ohmage URI, but those not in the ohmage domain will never be caught by ohmage and will always return nothing.
