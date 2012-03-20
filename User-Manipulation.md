@@ -46,6 +46,9 @@ Only users with admin capabilities may access this API.
      &enabled=true
      &client=ohmage-gwt
 
+## cURL Example
+    curl -v -d "username=george.costanza&password=serenity.now&admin=false&enabled=true" http://localhost:8080/app/user/create
+
 ## Output Format
 
 ### Success
@@ -90,6 +93,9 @@ The requester must be a supervisor in all campaigns present in the campaign_urn_
      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
      &campaign_urn_list=urn:sys:andwellness
      &client=ohmage-gwt
+
+## cURL Example
+    curl -v -d "auth_token=d80685d4-db0e-45d8-82b3-ce93f8f37369&campaign_urn_list=urn:campaign:ucla:sleep&client=curl" http://dev.andwellness.org/app/user/read
 
 ## Output Format
 
@@ -146,6 +152,9 @@ Requesters may only use this API to query about their own data and relationships
    
      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
      &client=ohmage-gwt
+
+## cURL Example
+    curl -v -d "auth_token=3de9c54f-3797-43c2-9185-fbb1a6b3da99&client=curl" http://localhost:8080/app/user_info/read    
 
 ## Output Format
 
@@ -224,6 +233,9 @@ See the access rules for [survey_response/read](https://github.com/cens/ohmageSe
      &auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
      &username=username
 
+## cURL Example
+    curl -v -d "auth_token=c01fc44d-d116-43a0-bd7b-9221bc53697d&user=john.c&campaign_urn=urn:campaign:giant_steps&client=curl" http://localhost:8080/app/user_stats/read
+
 ## Output Format
 
 ### Success
@@ -279,6 +291,9 @@ Only admins may access this API call.
      Content-Type: application/x-www-form-urlencoded
    
      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=ohmage-gwt&username=bob.bui&new_account=false
+
+## cURL Example
+    curl -v -d "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=ohmage-gwt&username=bob.bui&new_account=false" http://localhost/app/user/search
 
 ## Output Format
 
@@ -366,6 +381,8 @@ Only admins may access this API.
       &organization=Deep Thoughts
       &personal_id=42
 
+## cURL Example
+    curl -v -d "auth_token=c01fc44d-d116-43a0-bd7b-9221bc53697d&username=britney.s&admin=false&enabled=true&new_account=true" http://localhost:8080/app/user/update
 
 ## Output Format
 
@@ -413,6 +430,9 @@ Admins may change passwords on behalf of other users. All other users may only c
       &password=my.password
       &new_password=super.cool
       &client=test
+
+## cURL Example
+    curl -v -d "client=curl&username=login_name&password=current_password&new_password=new_password https://localhost:8080/app/user/change_password
       
 ## Output Format
 
@@ -454,6 +474,9 @@ Only admins may delete users.
     
       auth_token=84w8fsf9-wjj4-w84f84-h4h84hsf9j4
       &user_list=joe.bob,other.guy
+
+## cURL Example
+    curl -v -d "auth_token=c01fc44d-d116-43a0-bd7b-9221bc53697d&user_list=ferris.bueller" http://localhost:8080/app/user/delete
 
 ## Output Format
 
