@@ -78,7 +78,7 @@ Anyone may read the information about the documents that are directly linked to 
 
 ## Input Parameters
 
-* (r) auth_token = A valid authentication token retrieved from user/auth_token.
+* (r) auth_token = A valid authentication token retrieved from user/auth_token. May also be set using the Set-Cookie header.
 * (r) client = A short description of the client making the request.
 * (r) personal_documents = One of "true" or "false". Whether or not the documents that are explicitly associated with the logged-in user should be returned.
 * (o) campaign_urn_list = A comma-separated list of campaign identifiers to which the requesting user belongs. The documents associated with these campaigns will be returned.
@@ -142,7 +142,7 @@ The requesting user must be associated with the document in some capacity, eithe
 
 ## Input Parameters
 
-* (r) auth_token = A valid authentication token retrieved from user/auth_token.
+* (r) auth_token = A valid authentication token retrieved from user/auth_token. May also be set using the Set-Cookie header.
 * (r) client = A short description of the client making the request.
 * (r) document_id = An id of a document in the system.
 
