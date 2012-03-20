@@ -180,13 +180,16 @@ Allows users to retrieve the contents of documents stored in the system.
 
 ## Access Rules
 The user must satisfy the following schema:
+
 * Be an admin.
+
 Or
+
 * Satisfy one of the following:
-** Have the "owner" document role either directly or through a campaign or class to which they belong.
-** Have the "writer" document role either directly or through a campaign or class to which they belong.
-** Be a supervisor in any campaign to which the document is associated.
-** Be privileged in any class to which the document is associated.
+    * Have the "owner" document role either directly or through a campaign or class to which they belong.
+    * Have the "writer" document role either directly or through a campaign or class to which they belong.
+    * Be a supervisor in any campaign to which the document is associated.
+    * Be privileged in any class to which the document is associated.
 * Be a member of all of the campaigns with which they are trying to associate the document.
 * Be a member of all of the classes with which they are trying to associate the document.
 * Not giving a user, campaign, or class a higher role than they have.
