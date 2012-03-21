@@ -356,6 +356,7 @@ Only admins may access this API.
 * (o) enabled = [true | false] Whether or not this account should be enabled.
 * (o) new_account = [true | false] Whether or not the user must change their password before being able to use any of the APIs. The default is 'true'.
 * (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
+* (o) delete_personal_info = [true | false] Whether or not all personal info (first name, last name, organization, personal ID) should be deleted.
 * (Ø) first_name = The user's first name.
 * (Ø) last_name = The user's last name.
 * (Ø) organization = The organization to which the user belongs.
