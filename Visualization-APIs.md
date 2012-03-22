@@ -36,7 +36,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 * (o) privacy_state = "shared" to plot only shared responses.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
 * (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
-
+* (o) aggregate = An integer indicating how many days worth of data to aggregate into one point (or bar in a bar chart).
 
 ## Example POST
     POST /app/viz/survey_response_count/read HTTP/1.1
@@ -50,6 +50,9 @@ The access rules are the same as those used for [survey_response/read](https://g
       &campaign_urn=urn:some:campaign
       &width=800
       &height=600
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30&aggregate=5" https://dev.ohmage.org/app/viz/survey_response_count/read
 
 ## Output Format
 
@@ -87,7 +90,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 * (r) height = The desired height of the resulting image.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
 * (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
-
+* (o) aggregate = An integer indicating how many days worth of data to aggregate into one point (or bar in a bar chart).
 
 ## Example POST
     POST /app/viz/survey_responses_privacy_state/read HTTP/1.1
@@ -103,6 +106,9 @@ The access rules are the same as those used for [survey_response/read](https://g
       &height=600
       &start_date=2012-01-01
       &end_date=2012-02-01
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30&aggregate=5" https://dev.ohmage.org/app/viz/survey_responses_privacy_state/read
 
 ## Output Format
 
@@ -155,6 +161,9 @@ The access rules are the same as those used for [survey_response/read](https://g
       &height=600
       &start_date=2012-01-01
       &end_date=2012-02-01
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30" https://dev.ohmage.org/app/viz/survey_responses_privacy_state_time/read
 
 ## Output Format
 
@@ -211,6 +220,9 @@ The access rules are the same as those used for [survey_response/read](https://g
       &end_date=2012-02-01
       &prompt_id=sleepTime
 
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30&prompt_id=sleepTime" https://dev.ohmage.org/app/viz/prompt_distribution/read
+
 ## Output Format
 
 ### Success 
@@ -251,6 +263,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 * (o) privacy_state = "shared" to plot only shared responses.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
 * (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
+* (o) aggregate = An integer indicating how many days worth of data to aggregate into one point (or bar in a bar chart).
 
 ## Example POST
     POST /app/viz/prompt_timeseries/read HTTP/1.1
@@ -267,6 +280,9 @@ The access rules are the same as those used for [survey_response/read](https://g
       &start_date=2012-01-01
       &end_date=2012-02-01
       &prompt_id=snackCost
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30&prompt_id=snackCost" https://dev.ohmage.org/app/viz/prompt_timeseries/read
 
 ## Output Format
 
@@ -321,7 +337,10 @@ The access rules are the same as those used for [survey_response/read](https://g
       &width=800
       &height=600
       &prompt_id=snackCost
-      &user=verdugo.bad
+      &user=winston.churchill
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&start_date=2012-03-01&end_date=2012-03-30&prompt_id=snackCost&user=winston.churchill" https://dev.ohmage.org/app/viz/prompt_timeseries/read
 
 ## Output Format
 
@@ -375,8 +394,11 @@ The access rules are the same as those used for [survey_response/read](https://g
       &campaign_urn=urn:some:campaign
       &width=800
       &height=600
-      &prompt_id=WhoYouSnackWith
-      &prompt2_id=HealthyLevel
+      &prompt_id=whoDidYouSnackWith
+      &prompt2_id=snackHealthQuality
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&prompt_id1=whoDidYouSnackWith&prompt_id2=snackHealthQuality" https://dev.ohmage.org/app/viz/scatter_plot/read
 
 ## Output Format
 
@@ -430,8 +452,11 @@ The access rules are the same as those used for [survey_response/read](https://g
       &campaign_urn=urn:some:campaign
       &width=800
       &height=600
-      &prompt_id=WhoYouSnackWith
-      &prompt2_id=HealthyLevel
+      &prompt_id=whoDidYouSnackWith
+      &prompt2_id=snackHealthQuality
+
+## cURL Example
+    curl -v -d "auth_token=token&campaign_urn=urn:some:campaign&client=ohmage-gwt&width=800&length=600&prompt_id1=whoDidYouSnackWith&prompt_id2=snackHealthQuality" https://dev.ohmage.org/app/viz/2d_density/read
 
 ## Output Format
 
