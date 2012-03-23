@@ -26,9 +26,28 @@ Campaign participants may upload surveys if the campaign in question is running.
 * (r) user = The username of the participant taking the survey.
 * (r) password = The hashed password of the participant taking the survey.
 * (r) surveys = A JSON array of data packets (See below for specification.)
-* 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
+* (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents.
+* (deprecated in favor of the "images" parameter) 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
 
-## Example POST
+## Example BASE64-encoded images POST
+    POST /app/survey/upload HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+    user=test.user
+    &password=hashed_password
+    &client=android-4.0
+    &campaign_urn=urn:mobilize:sleep
+    &campaign_creation_timestamp=2012-01-01 08:00:00
+    &surveys=json_array
+    &images=json_object
+
+## cURL Example
+    curl --trace-ascii ~/curltrace.txt -d "user=josh" -d "password=p" -d "client=curl" -d "campaign_urn=urn:mobilize:sleep" -F "campaign_creation_timestamp=2012-01-01 08:00:00" -d @survey.json.file -d @images.json.file http://localhost:8080/app/survey/upload
+
+## Example multipart/form-post POST (deprecated)
     POST /app/survey/upload HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
@@ -42,7 +61,7 @@ Campaign participants may upload surveys if the campaign in question is running.
        --AAABBB
        content-disposition: form-data; name="campaign_creation_timestamp"
 
-       00:00:01 01-01-01
+       2012-01-01 08:00:00
        --AAABBB
        content-disposition: form-data; name="client"
 
@@ -67,7 +86,7 @@ Campaign participants may upload surveys if the campaign in question is running.
        ... contents of jpeg ...
        --AAABBB
 
-## cURL Example
+## cURL Example (deprecated)
     curl --trace-ascii ~/curltrace.txt -H "charset=UTF-8" -F "user=josh" -F "password=p" -F "client=curl" -F "campaign_urn=urn:campaign:ucla:test" -F "campaign_creation_timestamp=2011-05-06 18:00:00" -F "surveys=<survey_json_data.txt" -F "dd39cbc6-b298-4377-8af0-3c1635ff8e14=@./kitty.jpg;type=image/jpeg" http://localhost:8080/app/survey/upload
 
 ## Survey Response JSON Format
