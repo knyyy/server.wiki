@@ -467,8 +467,7 @@ A condition is defined as follows:
     <td>value</td>
     <td>Any combination of alphanumeric characters, the underscore "_" character, and the dash "-" character.</td>
   </tr>
-</table><br />
-
+</table>
 You may alter the grammar on your installation by editing the condition grammar, condition/condition-grammar.jj, and running the Ant build target "condition-grammar". This will generate the condition grammar with a small set of instructions on how to apply it to the existing code and why that is not done automatically.
 
 -
