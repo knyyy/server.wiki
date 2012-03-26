@@ -14,6 +14,7 @@
 * survey_response/upload now accepts a new parameter called "images" to allow users to upload their images BASE64-encoded so that they don't have to create a multipart/form-post request.
 * Admins may now see all information for all objects.
 * Self-registration has been added along with a corresponding flag indicating whether or not it is enabled.
+* Added CORS support for non-login calls.
 
 # <a name="2.10">2.10</a>
 * EasyPost is now part of the build at EasyPost.html.
