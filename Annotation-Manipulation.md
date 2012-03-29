@@ -261,7 +261,7 @@ Campaign supervisors may update their own annotations. Admins may update any ann
 ## Input Parameters
 * (r) auth_token = authentication token.
 * (r) client = the ubiquitous client parameter
-* (r) annotation_id = indicates which annotation to update
+* (r) annotation_id = indicates the annotation to update
 * (r) time = the UNIX epoch milliseconds at which this annotation was created
 * (r) timezone = the timezone ID in which this annotation was created
 * (r) annotation = the updated annotation text
@@ -310,7 +310,7 @@ Campaign supervisors may delete their own annotations. Admins may delete any ann
 ## Input Parameters
 * (r) auth_token = authentication token.
 * (r) client = the ubiquitous client parameter
-* (r) annotation_id = indicates which annotation to update
+* (r) annotation_id = indicates the annotation to delete
 
 ### Example prompt response annotation read POST
     POST /app/annotation/delete HTTP/1.1
