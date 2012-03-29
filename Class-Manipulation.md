@@ -74,6 +74,7 @@ Admins can read all class information in the system. Privileged users can see al
 * (r) auth_token = The authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
 * (r) class_urn_list = A comma-separated list of class URNs.
+* (o) with_user_list = A boolean indicating whether or not the list of users should be returned with the class information. The default is true.
 
 ## Example POST
     POST /app/class/read HTTP/1.1
