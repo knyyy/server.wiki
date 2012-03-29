@@ -295,14 +295,14 @@ Campaign supervisors may update their own annotations. Admins may update any ann
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 ***
-# <a name="annotationUpdate">Annotation Delete</a>
+# <a name="annotationDelete">Annotation Delete</a>
 ***
 
 ## What does it do?
 Allows users to delete a specific annotation.
 
 ## URI
-    annotation/update
+    annotation/delete
 
 ## Accessibility
 Campaign supervisors may delete their own annotations. Admins may delete any annotation.
