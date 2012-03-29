@@ -12,7 +12,7 @@
 ## What does it do?
 Allows users to create annotations on survey responses.
 
-## URL
+## URI
     annotation/survey_response/create
 
 ## Accessibility
@@ -62,7 +62,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows supervisors in campaigns to read their annotations on participant survey responses.
 
-## URL
+## URI
     annotation/survey_response/read
 
 ## Accessibility
@@ -127,7 +127,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows users to create annotations on prompt responses.
 
-## URL
+## URI
     annotation/prompt_response/create
 
 ## Accessibility
@@ -181,7 +181,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ## What does it do?
 Allows supervisors in campaigns to read their annotations on participant prompt responses.
 
-## URL
+## URI
     annotation/prompt_response/read
 
 ## Accessibility
