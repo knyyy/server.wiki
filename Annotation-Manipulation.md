@@ -246,7 +246,7 @@ Campaign supervisors may read their own annotations on prompt responses.
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 ***
-# <a name="annotationRead">Annotation Update</a>
+# <a name="annotationUpdate">Annotation Update</a>
 ***
 
 ## What does it do?
