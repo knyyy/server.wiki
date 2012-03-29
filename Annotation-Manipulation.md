@@ -293,3 +293,46 @@ Campaign supervisors may update their own annotations. Admins may update any ann
 #### Failure
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+***
+# <a name="annotationUpdate">Annotation Delete</a>
+***
+
+## What does it do?
+Allows users to delete a specific annotation.
+
+## URI
+    annotation/update
+
+## Accessibility
+Campaign supervisors may delete their own annotations. Admins may delete any annotation.
+
+## Input Parameters
+* (r) auth_token = authentication token.
+* (r) client = the ubiquitous client parameter
+* (r) annotation_id = indicates which annotation to update
+
+### Example prompt response annotation read POST
+    POST /app/annotation/delete HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+   
+     auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26
+     &client=ohmage.gwt
+     &annotation_id=a299df12-24c6-4e79-bb09-2563b62d1df0
+
+## cURL Example
+    curl -v -d "auth_token=02c59bf6-65a2-478e-bcb4-675b543ace26&client=omh.dvu.ptsd&annotation_id=a299df12-24c6-4e79-bb09-2563b62d1df0 http://localhost:8080/app/annotation/delete
+
+### Output Format
+
+#### Success
+    {
+        "result": "success",
+    }
+
+#### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
