@@ -93,7 +93,7 @@ The requester must be a supervisor in all campaigns present in the campaign_urn_
 * (o) num_to_skip = The number of user's to skip.
 * (o) num_to_return = The number of user's information to return.
 
-The search string is tokenized based on whitespace and respects double-quoted strings but does not respect single quoted strings or escaped quotes. For example, 'This is "the search" string' would search for all usernames that contained any of the following tokens, 'this' (note: case-insensitive), 'is', 'the search', and 'string'.
+The search string is tokenized based on whitespace and respects double-quoted strings but does not respect single quoted strings or escaped quotes. For example, 'This 'is' "the search" string' would be broken into the following tokens, "this" (note: case-insensitive), "'is'" (note: it doesn't respect or remove single quotes), "the search", and "string".
 
 ## Example POST
     POST /app/user/read HTTP/1.1
