@@ -78,10 +78,23 @@ The requester must be a supervisor in all campaigns present in the campaign_urn_
 ## Input Parameters
 * (r) auth_token = Authentication token. May also be set using the Set-Cookie header.
 * (r) client = A string representing the client.
+* (o) user_list = Limits the results to only these usernames if they match the rest of the criteria.
+* (o) username_search = A search string that limits the results to only those users whose username matches the search.
+* (o) email_address_search = A search string that limits the results to only those users whose email address matches the search.
+* (o) admin = Limits the results to only those users whose 'admin' value is equal to this one.
+* (o) enabled = Limits the results to only those users whose 'enabled' value is equal to this one.
+* (o) new_account = Limits the results to only those users whose 'new account' value is equal to this one.
+* (o) campaign_creation_privilege = Limits the results to only those users whose 'campaign creation privilege' value is equal to this one.
+* (o) first_name_search = A search string that limits the results to only those users that have personal information and their 'first name' value matches the search.
+* (o) last_name_search = A search string that limits the results to only those users that have personal information and their 'last name' value matches the search.
+* (o) organization_search = A search string that limits the results to only those users that have personal information and their 'organization' value matches the search.
+* (o) personal_id_search = A search string that limits the results to only those users that have personal information and their 'personal_id' matches the search.
 * (o) campaign_urn_list = List of campaigns whose users you would like information.
 * (o) class_urn_list = List of classes whose users you would like information about.
 * (o) num_to_skip = The number of user's to skip.
 * (o) num_to_return = The number of user's information to return.
+
+The search string is tokenized based on whitespace and respects double-quoted strings but does not respect single quoted strings or escaped quotes. For example, 'This is "the search" string' would search for all usernames that contained any of the following tokens, 'this' (note: case-insensitive), 'is', 'the search', and 'string'.
 
 ## Example POST
     POST /app/user/read HTTP/1.1
@@ -107,17 +120,22 @@ The requester must be a supervisor in all campaigns present in the campaign_urn_
         }
         "data" : {
             "<First user name>" : {
-            "first_name" : "<User's first name>",
-            "last_name" : "<User's last name>",
-            "organization" : "<The organization to which the user belongs>",
-            "personal_id" : "<The personal ID number for the user>",
-            "email_address" : "<The email address of the user or an empty string if one doesn't exist>"
-            "json_data" : "<Extra JSONObject of data pertaining to this user or an empty JSONObject if no such data exists>"
-        },
-        "<Second user name>" : {
+                "first_name" : "<User's first name>",
+                "last_name" : "<User's last name>",
+                "organization" : "<The organization to which the user belongs>",
+                "personal_id" : "<The personal ID number for the user>",
+                "email_address" : "<The email address of the user or an empty string if one doesn't exist>"
+                "permissions" : {
+                    "admin" : <true | false, as literals not strings>,
+                    "enabled" : <true | false, as literals not strings>,
+                    "new_account" : <true | false, as literals not strings>,
+                    "can_create_campaigns" : <true | false, as literals not strings>
+            },
+            "<Second user name>" : {
+                ...
+            },
             ...
-        },
-        ...
+        }
     }
 
 ### Failure
@@ -247,86 +265,6 @@ See the access rules for [survey_response/read](https://github.com/cens/ohmageSe
             "Past Day Percent Successful Survey Location Updates" : 0.45,
             "Past Day Percent Successful Mobility Location Updates" : 1.0
         }
-    }
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
-
-***
-# <a name="userSearch">User Search</a>
-***
-
-## What does it do?
-Designed for administrators to view all of the information in the system, this API provides a user with the ability to see anything about users. Providing no parameters will provide you with everything about all of the users in the system; the proverbial "with great power comes great responsibility" should be greatly considered here.
-
-## URI
-    user/search
-
-## Access Rules
-Only admins may access this API call.
-
-## Input Parameters
-* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
-* (r) client = A string identifying the client performing the action.
-* (o) username = A partial username string limiting the results only those users whose username contains this string.
-* (o) admin = true/false, this limits the results to only those users whose admin status matches this parameter.
-* (o) enabled = true/false, this limits the results to only those users whose account's enabled status matches this parameter.
-* (o) new_account = true/false, this limits the results to only those users whose new account status matches this parameter.
-* (o) campaign_creation_privilege = true/false, this limits the results to only those users whose campaign creation privilege matches this parameter.
-* (o) first_name = A partial first name string limiting the results to only those users that have a personal entry and their first name contains this string.
-* (o) last_name = A partial last name string limiting the results to only those users that have a personal entry and their last name contains this string.
-* (o) organization = A partial organization string limiting the results to only those users that have a personal entry and their organization value contains this string.
-* (o) personal_id = A partial personal ID string limiting the results to only those users that have a personal entry and their personal ID contains this string.
-* (o) email_address = A partial email address string limiting the results to only those users that have a personal entry and their email address contains this string.
-* (o) json_data = A string limiting the results to only those users that have a personal entry and their JSON data contains this value.
-
-## Example POST
-    POST /app/user/search HTTP/1.1
-     Host: dev.ohmage.org
-     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
-     Content-Length: byte-length-of-content
-     Content-Type: application/x-www-form-urlencoded
-   
-     auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=ohmage-gwt&username=bob.bui&new_account=false
-
-## cURL Example
-    curl -v -d "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=ohmage-gwt&username=bob.bui&new_account=false" http://localhost/app/user/search
-
-## Output Format
-
-### Success
-    {
-        "result":"success",
-        "data":{
-            "username1":{
-                "permissions":{
-                    "admin":true,
-                    "enabled":true,
-                    "new_account":false,
-                    "can_create_campaigns":true
-                },
-                "campaigns":[
-                    "urn:campaign:one",
-                    "urn:campaign:two"
-                ],
-                "classes":[
-                    "urn:class:one",
-                    "urn:class:two",
-                    "urn:class:three"
-                ]
-                "personal":{
-                   "first_name":"First",
-                   "last_name":"Last",
-                   "organization":"CENS",
-                   "personal_id":"12345",
-                   "email_address":"root@localhost.localdomain"
-                }
-            },
-            ...
-        }    
     }
 
 ### Failure
