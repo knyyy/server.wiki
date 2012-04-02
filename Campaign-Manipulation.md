@@ -84,6 +84,8 @@ Any user that has been associated with a campaign can read a campaign. A user be
 * (o) running_state = running || stopped
 * (o) user_role = author (used as a filter on the logged-in user)
 * (o) class_urn_list = urn:class:class1,urn:class:class2
+* (o) campaign_name_search = A whitespace-deliminated, double-quote-respected, search string which limits the results to only those campaigns whose name contains at least one of the search tokens.
+* (o) campaign_description_search = A whitespace-deliminated, double-quote-respected, search string which limits the results to only those campaigns that have a description and whose description contains at least one of the search tokens.
 
 ## Example POST
     POST /app/campaign/read HTTP/1.1
