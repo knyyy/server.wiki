@@ -75,6 +75,7 @@ Admins can read all class information in the system. Privileged users can see al
 * (r) client = A string representing the client.
 * (r) class_urn_list = A comma-separated list of class URNs.
 * (o) with_user_list = A boolean indicating whether or not the list of users should be returned with the class information. The default is true.
+* (o) class_role = A class role, which limits the results to only those classes to which the user has a role and that role is 'privileged'.
 
 ## Example POST
     POST /app/class/read HTTP/1.1
@@ -98,8 +99,9 @@ Admins can read all class information in the system. Privileged users can see al
         "data": {
             "urn:class:user:is:privileged" : {
             "name" : "AndWellness",
-            "description" : "Ohmage, formerly known as AndWellness and intermittently known as Mobilize and incorrectly pronounced as homage."
-             "users" : {
+            "description" : "Ohmage, formerly known as AndWellness and intermittently known as Mobilize and incorrectly pronounced as homage.",
+            "role" : "privileged",
+            "users" : {
                 "joe.shmoe" : "privileged",
                 "other.guy" : "restricted",
                  "some.one" : "restricted",
@@ -109,6 +111,7 @@ Admins can read all class information in the system. Privileged users can see al
          "urn:class:user:is:restricted" : {
              "name" : "Other",
              "description" : "",
+             "role" : "restricted",
              "users" : {
                  "this.guy" : "",
                  "joe.shmoe" : "",
