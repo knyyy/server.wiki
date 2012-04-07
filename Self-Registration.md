@@ -73,14 +73,14 @@ Anyone may call this API.
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
 
-     user=new.user
+     username=new.user
      &password=new.password
      &email_address=user@e.mail
      &recaptcha_challenge_field=83w8oh4wh7kwh489jq3l9j3l48h8l2h4l
      &recaptcha_response_field=YeOldeAnswer
 
 ## cURL Example
-    curl -v -d "user=new.user&password=new.password&email_address=user@e.mail&recaptcha_challenge_field=83w8oh4wh7kwh489jq3l9j3l48h8l2h4l&recaptcha_response_field=YeOldeAnswer" http://localhost:8080/app/user/register
+    curl -v -d "username=new.user&password=new.password&email_address=user@e.mail&recaptcha_challenge_field=83w8oh4wh7kwh489jq3l9j3l48h8l2h4l&recaptcha_response_field=YeOldeAnswer" http://localhost:8080/app/user/register
 
 ## Output Format
 
