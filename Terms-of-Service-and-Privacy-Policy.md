@@ -4,7 +4,7 @@ This page describes the ohmage terms of service and privacy policy. It is a work
 
 ## General Information
 
-ohmage is an open source project developed at UCLA's CENS (soon to be MobilizeLabs) research lab. ohmage is licensed under the [Apache 2.0 Software License] (http://www.apache.org/licenses/LICENSE-2.0.html). Anyone may fork our public GitHub projects. These policies reflect ohmage installs managed by the core ohmage team.
+ohmage is an open source project developed at UCLA's CENS (soon to be MobilizeLabs) research lab. ohmage is licensed under the [Apache 2.0 Software License] (http://www.apache.org/licenses/LICENSE-2.0.html). Anyone may fork our public GitHub projects. These policies reflect ohmage installs managed by the core ohmage team at CENS/MobilizeLabs.
 
 ## Terms of Service
 
