@@ -27,3 +27,9 @@ In cases where you have self-registered with ohmage, it is up to you to choose a
 In ohmage, you have control over the privacy settings of your self-report data. Each self-report may be marked as "shared" or "private". When a self-report is marked as private, only you, system administrators, and research supervisors can view that data. A research supervisor is a person who is managing a population of participants in order to perform research. As a participant, you may also delete your self-report responses. 
 
 For passively collected data such as smartphone analytics and mobility modes, the data is private to you, system administrators, and research supervisors. This information is used to analyze self-report data along different axes. For example, your mobility modes may be compared to your self-reports about sleep in a sleep study. Another example is the ability to view mobility modes on a map to determine travel patterns.
+
+One of our goals is to put you in control of your data. It is also important for system administrators and research supervisors to have access to your data in order to interpret patterns, perform research, and fix system problems. The ohmage team will put your privacy first and we will never share your data with a third-party.
+
+### Final Notes
+
+We are constantly striving to build a great software and a pleasing experience to our end users. We think our app is awesome and we hope you enjoy using it!
