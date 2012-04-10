@@ -10,7 +10,7 @@
 ***
 
 ## What does it do?
-This API should be used to get the Terms of Service is they are going to be displayed to the user as well as the public key for the ReCaptcha widget.
+This API should be used to get the Terms of Service if they are going to be displayed to the user as well as the public key for the ReCaptcha widget.
 
 ## URI
     registration/read
