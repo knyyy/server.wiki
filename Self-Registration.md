@@ -3,6 +3,7 @@
 * <a href="#registrationRead">Registration Read</a>
 * <a href="#userRegistration">User Registration</a>
 * <a href="#userActivation">User Activation</a>
+* <a href="#userPasswordReset">Password Reset</a>
 
 ***
 # <a name="registrationRead">Registration Read</a>
@@ -124,6 +125,49 @@ Anyone may call this API, and it is expected that the caller is doing so from a 
 
 ## cURL Example
     curl -v -d "registration_id=76e87c6de788ef54d4c536de55fdeduefede54e54d34de32c45de34d56f58e709dc9e900" http://localhost:8080/app/user/activate
+
+## Output Format
+
+### Success
+    {
+        "result" : "success"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="userPasswordReset">Password Reset</a>
+***
+
+## What does it do?
+Given a username and email address, this will reset the user's password. If the username and email address match, an email with a new, temporary password will be sent to the user. The next time they attempt to login with that password, it will prompt them to change it. If the user doesn't exist or the email address and username don't match up, "success" will still be returned because this call doesn't require authentication, and we don't want someone to be able to spam out server for email addresses.
+
+## URI
+    user/reset_password
+
+## Access Rules
+Anyone may call this API. The username must match a user's username exactly, but the email address will be case insensitive.
+
+## Input Parameters
+* (r) username = The username of the user whose password is to be reset.
+* (r) email_address = The email address of the user whose password is to be reset.
+
+## Example POST
+    POST /app/user/reset_password HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+     username=test.user
+     email_address=test@email.com
+
+## cURL Example
+    curl -v -d "username=test.user&email_address=test@email.com" http://localhost:8080/app/user/reset_password
 
 ## Output Format
 
