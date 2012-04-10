@@ -22,7 +22,7 @@ If you are a participant in a research study, you always have the option to opt-
 
 ### Your Privacy
 
-In cases where you have self-registered with ohmage, it is up to you to choose and username and password. You are also asked to provide your email address. Your email address will be used to contact you to complete the registration process and reset your password should it be necessary. CENS-MobilizeLabs does not share or sell your email address or personal information with any third-party.
+In cases where you have self-registered with ohmage, it is up to you to choose and username and password. You are also asked to provide your email address. We will only use your email address to contact you to complete the registration process and reset your password should it be necessary. CENS-MobilizeLabs does not share or sell your email address or personal information with any third-party.
 
 In ohmage, you have control over the privacy settings of your self-report data. Each self-report may be marked as "shared" or "private". When a self-report is marked as private, only you, system administrators, and research supervisors can view that data. A research supervisor is a person who is managing a population of participants in order to perform research. As a participant, you may also delete your self-report responses. 
 
