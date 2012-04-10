@@ -228,12 +228,12 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
   <tr>
     <td>mobility:time</td>
     <td>t</td>
-    <td>A long representing the number of milliseconds since the Unix epoch when this point was generated.</td>
+    <td>A long representing the number of milliseconds since the Unix epoch when this point was generated. This is in UTC.</td>
   </tr>
   <tr>
     <td>mobility:timestamp</td>
     <td>ts</td>
-    <td>An ISO8601-formatted string representing when this point was generated based on the time zone.</td>
+    <td>An ISO8601-formatted string representing when this point was generated based on the time zone. This is in the given timezone, see "mobility:timezone".</td>
   </tr>
   <tr>
     <td>mobility:timezone</td>
@@ -253,7 +253,7 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
         <tr>
           <td>location:time</td>
           <td>t</td>
-          <td>A long representing the milliseconds since the Unix epoch when this location information was aggregated.</td>
+          <td>A long representing the milliseconds since the Unix epoch when this location information was aggregated. This is in UTC.</td>
         </tr>
         <tr>
           <td>location:timezone</td>
@@ -329,12 +329,12 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
               <tr>
                 <td>wifi:time</td>
                 <td>t</td>
-                <td>A long representing the number of milliseconds since the Unix epoch when this information was aggregated.</td>
+                <td>A long representing the number of milliseconds since the Unix epoch when this information was aggregated. This is in UTC.</td>
               </tr>
               <tr>
                 <td>wifi:timestamp</td>
                 <td>ts</td>
-                <td>An ISO8601-formatted string representing when this information was aggregated based on this time zone.</td>
+                <td>An ISO8601-formatted string representing when this information was aggregated based on the "wifi:timezone".</td>
               </tr>
               <tr>
                 <td>wifi:timezone</td>
