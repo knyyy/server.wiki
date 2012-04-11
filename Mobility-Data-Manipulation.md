@@ -378,11 +378,6 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
           <td>The variance of the sensor data.</td>
         </tr>
         <tr>
-          <td>classification:n95variance</td>
-          <td>n95v</td>
-          <td>The variance of the sensor data based on the N95 classifier.</td>
-        </tr>
-        <tr>
           <td>classification:average</td>
           <td>a</td>
           <td>The average value of the sensor data.</td>
