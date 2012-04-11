@@ -88,6 +88,7 @@ The access rules are the same as those used for [survey_response/read](https://g
 * (r) campaign_urn = The URN of the campaign to aggregate survey responses from.
 * (r) width = The desired width of the resulting image.
 * (r) height = The desired height of the resulting image.
+* (o) privacy_state = "shared" to plot only shared responses.
 * (o) start_date = A start date for the time range of the request. It must be of the format "yyyy-MM-dd".
 * (o) end_date = A end date for the time range of the request. It must be of the format "yyyy-MM-dd".
 * (o) aggregate = An integer indicating how many days worth of data to aggregate into one point (or bar in a bar chart).
