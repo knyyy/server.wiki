@@ -1,4 +1,5 @@
-# Introduction
+# Terms of Service and Privacy Policy
+## Introduction
 
 This page describes the ohmage terms of service and privacy policy. It is a work-in-progress and will be updated as necessary.  The contents of this page will be served up by [registration/read](https://github.com/cens/ohmageServer/wiki/Self-Registration#wiki-registrationRead) and displayed during the self-registration process.
 
