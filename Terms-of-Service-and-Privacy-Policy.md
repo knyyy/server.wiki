@@ -17,8 +17,6 @@ Any website collects information about its users. This typically includes data a
 
 ohmage is designed for the analysis of scripted self-report (survey) data, smartphone analytics data, and user mobility data. All of these data streams can be combined together to provide useful information to end users, researchers, clinicians and students from a wide variety of application domains. If you are a participant in a study in a domain of research around health behaviors, you will be given a very thorough explanation about the study and the information collected. This process is handled by the IRB (Institutional Review Board) from various institutions. UCLA's IRB information can be found [here] (http://ohrpp.research.ucla.edu/pages/about-irb). Each research study has its own IRB application that is thoroughly vetted and approved by an IRB before the study can begin.
 
-When data for a particular study is very sensitive, the ohmage team at CENS-MobilizeLabs is responsible for creating accounts, and, specifically, for providing anonymized usernames and for not collecting any personally identifiable information to link to the anonymized usernames. In these research studies, system administrators and researchers do have access to participant self-report data, location information, smartphone analytics data, and mobility data. The teams that do have access to this data have gone through IRB training with regards to handling sensitive data in a way that is respectful of participant privacy and that adheres to the rules set forth by the IRB.
-
 If you are a participant in a research study, you always have the option to opt-out and discontinue your participation.
 
 ### Your Privacy
