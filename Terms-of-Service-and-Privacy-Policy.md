@@ -15,7 +15,7 @@ Any website collects information about its users. This typically includes data a
 
 ### Why We Collect This Data
 
-ohmage is designed for the analysis of scripted self-report (survey) data, smartphone analytics data, and user mobility data. All of these data streams can be combined together to provide useful information to end users, researchers, clinicians and students from a wide variety of application domains. If you are a participant in a study in a domain of research around health behaviors, you will be given a very thorough explanation about the study and the information collected. This process is handled by the IRB (Institutional Review Board) from various institutions. UCLA's IRB information can be found [here] (http://ohrpp.research.ucla.edu/pages/about-irb). Each research study has its own IRB application that is thoroughly vetted and approved by an IRB before the study can begin.
+ohmage is designed for the analysis of scripted self-report (survey) data, smartphone analytics data, and user activity data. All of these data streams can be combined together to provide useful information to end users, researchers, clinicians and students from a wide variety of application domains. If you are a participant in a study in a domain of research around health behaviors, you will be given a very thorough explanation about the study and the information collected. This process is handled by the IRB (Institutional Review Board) from various institutions. UCLA's IRB information can be found [here] (http://ohrpp.research.ucla.edu/pages/about-irb). Each research study has its own IRB application that is thoroughly vetted and approved by an IRB before the study can begin.
 
 If you are a participant in a research study, you always have the option to opt-out and discontinue your participation.
 
@@ -25,7 +25,7 @@ In cases where you have self-registered with ohmage, it is up to you to choose a
 
 In ohmage, you have control over the privacy settings of your self-report data. Each self-report may be marked as "shared" or "private". When a self-report is marked as private, only you, system administrators, and research supervisors can view that data. A research supervisor is a person who is managing a population of participants in order to perform research. As a participant, you may also delete your self-report responses. 
 
-For passively collected data such as smartphone analytics and mobility modes, the data is private to you, system administrators, and research supervisors. This information is used to analyze self-report data along different axes. For example, your mobility modes may be compared to your self-reports about sleep in a sleep study. Another example is the ability to view mobility modes on a map to determine travel patterns.
+For passively collected data such as smartphone analytics and user activity, the data is private to you, system administrators, and research supervisors. This information is used to analyze self-report data along different axes. For example, your activity may be compared to your self-reports about sleep in a sleep study.
 
 One of our goals is to put you in control of your data. It is also important for system administrators and research supervisors to have access to your data in order to interpret patterns, perform research, and fix system problems. The ohmage team will put your privacy first and we will never share your data with a third-party.
 
