@@ -191,7 +191,7 @@ Mobility data is private to the user uploading the data. There is a configuratio
 * (r) date = An ISO8601-formatted date from which to retrieve mobility data points.
 * (o) username = The username of the user whose data is desired. This is only applicable if the requesting user is an admin or if the server allows it (the "mobility_enabled" flag from config/read) and the requesting user is privileged in any class to which the desired user belongs.
 * (o) with_sensor_data = true/false Indicates whether or not to return the sensor data with the regular data. The default is false. Deprecated in favor of 'column_list'.
-* (o) column_list = A comma-separated list of <a href="#mobilityReadColumns">columns</a>.
+* (o) column_list = A comma-separated list of <a href="#mobilityReadColumns">columns</a>. If any column header is given, for example <tt>sensor:accel_data</tt>, and any of its sub-columns are given, for example <tt>accel:x</tt>, the result will be the greater of the columns. In this example, all accelerometer data columns would be returned because <tt>sensor:accel_data</tt> exists, and <tt>accel:x</tt> would be effectively ignored.
 
 ## Example POST
     POST /app/mobility/read HTTP/1.1
@@ -209,14 +209,11 @@ Mobility data is private to the user uploading the data. There is a configuratio
     curl -v -d "client=curl&start_date=2012-03-15&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/read
 
 ## Output Format
+### Success
 The output is "minified" JSON due to the possible high frequency of mobility data collection. The typical number of points is 1440 per day (once per minute).
 
-The output contains the standard <tt>result</tt> element along with a JSON Array of JSON Objects with the following schema.
+The output contains the standard <tt>result</tt> element along with a JSON Array of JSON Objects.
 
-* If any column header is given, for example "sensor:accel_data", and any of its sub-columns are given, for example "accel:x", the result will be the greater of the columns. In this example, all accelerometer data columns would be returned because "sensor:accel_data" exists, and "accel:x" would be effectively ignored.
-* The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available and that the classification information will definitely be missing. Whenever any data is missing, its corresponding key will be omitted.
-
-### Success
 The following is an example output where the following keys were given, "mobility:id, mobility:mode, mobility:timestamp, mobility:time, mobility:timezone, location, mobility:sub_type, sensor_data, sensor_data:speed, classification:mode". Note that "sensor_data:speed" is overridden by "sensor_data".
 
     {
@@ -451,6 +448,8 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
       </table></td>
   </tr>
 </table>
+
+* The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available and that the classification information will definitely be missing. Whenever any data is missing, its corresponding key will be omitted.
 
 ***
 # <a name="mobilityReadChunked">Mobility Read Chunked</a>
