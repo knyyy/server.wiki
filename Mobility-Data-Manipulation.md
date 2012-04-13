@@ -213,7 +213,68 @@ The output is "minified" JSON due to the possible high frequency of mobility dat
 
 The output contains the standard <tt>result</tt> element along with a JSON Array of JSON Objects with the following schema.
 
-### <a name="mobilityReadColumns">Columns</a>
+* If any column header is given, for example "sensor:accel_data", and any of its sub-columns are given, for example "accel:x", the result will be the greater of the columns. In this example, all accelerometer data columns would be returned because "sensor:accel_data" exists, and "accel:x" would be effectively ignored.
+* The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available and that the classification information will definitely be missing. Whenever any data is missing, its corresponding key will be omitted.
+
+### Success
+The following is an example output where the following keys were given, "mobility:id, mobility:mode, mobility:timestamp, mobility:time, mobility:timezone, location, mobility:sub_type, sensor_data, sensor_data:speed, classification:mode". Note that "sensor_data:speed" is overridden by "sensor_data".
+
+    {
+       "result" : "success"
+       "data" : [
+           {
+               "id":"81DB3AE9-16CB-4B63-B2F6-9E30404B7C65",
+               "m":"still",
+               "ts":"2012-02-07 18:07:44",
+               "t":1328666862,
+               "tz":"PT",
+               "ls":"valid",
+               "l":{
+                   "la":41.891,
+                   "lo":-87.628,
+                   "pr":"GPS",
+                   "t":1328666862,
+                   "tz":"PT"
+                   "ac":30
+               },
+               "st":"sensor_data",
+               "data":{
+                   "sp":83.4389,
+                   "wd":{
+                       "t":1328666321,
+                       "tz":"America/Los_Angeles",
+                       "sc":[
+                           {
+                               "ss":"72:3b:39:11:8a",
+                               "st":-3.389289
+                           },
+                           ...
+                       ]
+                   },
+                   "ad":[
+                       {
+                           "x":3982.3902,
+                           "y":89.8928094,
+                           "z":39.93092899
+                       },
+                       ...
+                   ],
+               },
+             "cd":{
+               "m":"walking"
+             }
+           },
+           ...
+       ]
+    } 
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+## <a name="mobilityReadColumns">Columns</a>
 <table>
   <tr>
     <td>Column Name</td>
@@ -390,68 +451,6 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
       </table></td>
   </tr>
 </table>
-
-* If any column header is given, for example "sensor:accel_data", and any of its sub-columns are given, for example "accel:x", the result will be the greater of the columns. In this example, all accelerometer data columns would be returned because "sensor:accel_data" exists, and "accel:x" would be effectively ignored.
-* The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available and that the classification information will definitely be missing. Whenever any data is missing, its corresponding key will be omitted.
-
-### Success
-The following is an example output where the following keys were given, "mobility:id, mobility:mode, mobility:timestamp, mobility:time, mobility:timezone, location, mobility:sub_type, sensor_data, sensor_data:speed, classification:mode". Note that "sensor_data:speed" is overridden by "sensor_data".
-
-    {
-       "result" : "success"
-       "data" : [
-           {
-               "id":"81DB3AE9-16CB-4B63-B2F6-9E30404B7C65",
-               "m":"still",
-               "ts":"2012-02-07 18:07:44",
-               "t":1328666862,
-               "tz":"PT",
-               "ls":"valid",
-               "l":{
-                   "la":41.891,
-                   "lo":-87.628,
-                   "pr":"GPS",
-                   "t":1328666862,
-                   "tz":"PT"
-                   "ac":30
-               },
-               "st":"sensor_data",
-               "data":{
-                   "sp":83.4389,
-                   "wd":{
-                       "t":1328666321,
-                       "tz":"America/Los_Angeles",
-                       "sc":[
-                           {
-                               "ss":"72:3b:39:11:8a",
-                               "st":-3.389289
-                           },
-                           ...
-                       ]
-                   },
-                   "ad":[
-                       {
-                           "x":3982.3902,
-                           "y":89.8928094,
-                           "z":39.93092899
-                       },
-                       ...
-                   ],
-               },
-             "cd":{
-               "m":"walking"
-             }
-           },
-           ...
-       ]
-    } 
-
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
 
 ***
 # <a name="mobilityReadChunked">Mobility Read Chunked</a>
