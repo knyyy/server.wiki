@@ -206,7 +206,7 @@ Mobility data is private to the user uploading the data. There is a configuratio
       &date=2012-02-29
 
 ## cURL Example
-    curl -v -d "client=curl&start_date=2012-03-15&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/read
+    curl -v -d "client=curl&date=2012-02-29&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/read
 
 ## Output Format
 ### Success
@@ -264,6 +264,64 @@ The following is an example output where the following keys were given, "mobilit
            ...
        ]
     } 
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="mobilityReadCsv">Mobility Read - CSV</a>
+***
+
+## What does it do?
+Allows users to read mobility data and has it returned as a CSV file.
+
+## URI
+    mobility/read/csv
+
+## Access Rules
+Mobility data is private to the user uploading the data. There is a configuration flag in ohmage that allows privileged class users to view other user's mobility data provided that the two users have a class in common and the requesting user is  privileged in the common class (or classes).
+
+## Input Parameters
+
+### Supports Token-Based Authentication ...
+
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
+
+### ... or User-Password Authentication
+
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+
+* (r) client = A short description of the software client performing the upload.
+* (r) start_date = An ISO8601-formatted date from which to begin retrieving mobility data points.
+* (r) end_date = An ISO8601-formatted date from which to stop retrieving mobility data points.
+* (o) username = The username of the user whose data is desired. This is only applicable if the requesting user is an admin or if the server allows it (the "mobility_enabled" flag from config/read) and the requesting user is privileged in any class to which the desired user belongs.
+* (o) column_list = A comma-separated list of <a href="#mobilityReadColumns">columns</a>. If any column header is given, for example <tt>sensor:accel_data</tt>, and any of its sub-columns are given, for example <tt>accel:x</tt>, this will return an error. Because the columns are returned in the same order that they are requested and because <tt>sensor:accel_data</tt> would be exploded into its concrete sub-columns, this would result in a duplicate <tt>accel:x</tt> column. Duplicate columns in this API are an error.
+
+## Example POST
+    POST /app/mobility/read/csv HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      user=username
+      &password=hashed_password
+      &client=curl
+      &start_date=2012-02-29
+      &end_date=2012-03-02
+
+## cURL Example
+    curl -v -d "client=curl&start_date=2012-03-15&end_date=2012-03-20&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" https://dev.andwellness.org/app/mobility/read/csv
+
+## Output Format
+### Success
+The HTTP response will contain a CSV file where the first row is the column names separated by a comma and the subsequent rows, if any, are the actual data corresponding to their respective columns.
 
 ### Failure
 
