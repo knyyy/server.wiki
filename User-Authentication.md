@@ -113,7 +113,7 @@ Anyone may access this API.
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
 
-     client=ohmage-gwt
+     client=ohmage-gwt&auth_token=f0d68da0-8a65-11e1-93c2-c3f583aee15b
 
 ## cURL Example
     curl -v -d "client=curl&auth_token=f0d68da0-8a65-11e1-93c2-c3f583aee15b" https://dev.ohmage.org/app/user/logout
