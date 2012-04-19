@@ -1,6 +1,11 @@
 <a name="top" />
+
+* <a href="#statelessAuthentication">Stateless Authentication</a>
+* <a href="#statefulAuthentication">Stateful Authentication</a>
+* <a href="#expireToken">Expire Token</a>
+
 ***
-# Stateless Authentication
+# <a name="statelessAuthentication">Stateless Authentication</a>
 ***
 
 ## What does it do?
@@ -44,7 +49,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
-# Stateful Authentication
+# <a name="statefulAuthentication">Stateful Authentication</a>
 ***
 
 ## What does it do?
