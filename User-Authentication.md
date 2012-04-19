@@ -15,7 +15,7 @@ Allows one-time authenticated access for initial mobile application logins. Retu
     user/auth
 
 ## Access Rules
-Anyone may access this API. It helps if they are already a user in the system.
+Anyone may access this API.
 
 ## Input Parameters
 * (r) user = The username of the user attempting to login.
@@ -59,7 +59,7 @@ Generates an authentication token that can be used across multiple client reques
     user/auth_token
 
 ## Access Rules
-Anyone may access this API. It helps if they are already a user in the system.
+Anyone may access this API.
 
 ## Input Parameters
 * (r) user = The username of the user attempting to login.
@@ -84,6 +84,45 @@ Anyone may access this API. It helps if they are already a user in the system.
     {
        "result" : "success",
        "token": "1234567890"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+***
+# <a name="expireToken">Expire Token</a>
+***
+
+## What does it do?
+Expires an authentication token.
+
+## URI
+    user/logout
+
+## Access Rules
+Anyone may access this API.
+
+## Input Parameters
+* (r) client = The client name of the device performing the action (e.g., ohmage-android)
+
+## Example POST
+    POST /app/user/logout HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+
+     client=ohmage-gwt
+
+## cURL Example
+    curl -v -d "client=curl" https://dev.ohmage.org/app/user/logout
+
+## Output Format
+
+### Success
+    {
+       "result" : "success"
     }
 
 ### Failure
