@@ -116,7 +116,7 @@ Anyone may access this API.
      client=ohmage-gwt
 
 ## cURL Example
-    curl -v -d "client=curl" https://dev.ohmage.org/app/user/logout
+    curl -v -d "client=curl&auth_token=f0d68da0-8a65-11e1-93c2-c3f583aee15b" https://dev.ohmage.org/app/user/logout
 
 ## Output Format
 
