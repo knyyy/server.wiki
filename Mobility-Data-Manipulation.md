@@ -33,6 +33,7 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Usage/Description</th></tr>
+<tr><td>id</td><td>A UUID for this record</td></tr>
 <tr><td>time</td><td>The integer milliseconds since the UNIX epoch representing the time when this data point was created.</td></tr>
 <tr><td>timezone</td><td>The timezone ID for the timezone on the device when this data point was created.</td></tr>
 <tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
@@ -54,6 +55,7 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 
     "data":[
         {
+            "id":"eba1e960-8b0a-11e1-88a7-0050563cd332",
             "time":1328659200,
             "timezone":"PT",
             "subtype":"mode_only",
