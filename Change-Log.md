@@ -3,8 +3,12 @@
 * <a href="#2.9">2.9</a>
 * <a href="#2.10">2.10</a>
 * <a href="#2.11">2.11</a>
+* <a href="#2.12">2.12</a>
 
 -
+# <a name="2.12">2.12</a>
+* aw.log renamed to ohmage.log
+* /opt/aw renamed to /opt/ohmage
 
 # <a name="2.11">2.11</a>
 * A new API, mobility/read/csv, now returns the Mobility information as a CSV file.
