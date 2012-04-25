@@ -4,6 +4,7 @@
 * <a href="#mobilityRead">Mobility Read</a>
 * <a href="#mobilityReadCsv">Mobility Read CSV</a>
 * <a href="#mobilityReadChunked">Mobility Read - Chunked</a>
+* <a href="#mobilityReadAggregate">Mobility Read - Aggregate</a>
 * <a href="#mobilityDatesRead">Mobility Dates Read</a>
 
 ***
@@ -613,6 +614,94 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 <a href="#top">Back to Top</a>
 
+***
+# <a name="mobilityReadAggregate">Mobility Read Aggregate</a>
+***
+
+## What does it do?
+Allows users to read the Mobility data and have it aggregate the number of milliseconds per mode for a given duration over a date range. The user specifies a date range of Mobility data. Then, they specify a "chunk duration". Then, the data is "chunked" by starting at the start date, creating a chunk, and starting at the end of the previous chunk creates new chunks until the end of the chunk is beyond the end date. For each chunk, it counts the number of milliseconds for each mode. If two points are separated by less than 6 minutes, the time between the points is all considered to be the same made as the latter of the two points. If a point doesn't have another point within 6 minutes before it, then the duration for that point is exactly one minute.
+
+## URI
+    mobility/aggregate/read
+
+## Access Rules
+See access rules for mobility/read above.
+
+## Input Parameters
+
+### Supports Token-Based Authentication ...
+
+* (r) auth_token = A valid authentication token from user/auth_token. May also be set using the Set-Cookie header.
+
+### ... or User-Password Authentication
+
+* (r) user = A username of the user attempting to login
+* (r) password = A password for the above user. 
+
+### Additional Parameters
+
+* (r) client = A short description of the software client performing the upload.
+* (r) start_date = An ISO8601-formatted date indicating the start of a date range.
+* (r) end_date = An ISO8601-formatted date indicating the end of a date range.
+* (r) duration = The number of milliseconds per chunk.
+* (o) username = A user's username on whom the data should be aggregated.
+
+## Example POST
+    POST /app/mobility/aggregate/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+  
+      user=username
+      &password=hashed_password
+      &client=curl
+      &start_date=2012-02-29
+      &end_date=2012-03-15
+      &duration=86400000
+
+## cURL Example
+    curl -v -d "start_date=2012-03-15&end_date=2012-03-16&duration=86400000&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=curl" https://dev.andwellness.org/app/mobility/aggregate/read
+
+## Output Format
+
+The output contains the standard <tt>result</tt> element along with a JSON Array of JSON Objects with the following schema.
+
+<table border="1" cellpadding="10" cellspacing="0">
+<tr bgcolor="#99CCFF"><th>JSON Key</th><th>Description</th></tr>
+<tr><td>timestamp</td><td>The timestamp of the beginning of this chunk.</td></tr>
+<tr><td>data</td><td>A JSON array of JSON objects where each object represents a mode and a duration.
+<table bgcolor="#99CCFF">
+<tr><th>JSON Key</th><th>Description</th></tr>
+<tr><td>mode</td><td>This chunk's mode.</td></tr>
+<tr><td>duration</td><td>The number of milliseconds the user was in this mode for this chunk.</td></tr>
+</table>
+</td></tr>
+</table>
+
+### Success
+    {
+       "result" : "success"
+       "data" : [
+           {
+               "timestamp":"2012-02-07 18:07:44",
+               "data":[
+                   {
+                       "mode":"walk",
+                       "duration":2378946
+                   },
+                   ...
+               ]
+           },
+           ...
+       ]
+   } 
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
 
 ***
 # <a name="mobilityDatesRead">Mobility Dates Read</a>
