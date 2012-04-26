@@ -10,7 +10,7 @@ All API calls comply with the HTTP Header `Content-Encoding: gzip`, and similarl
 
 Data posted to an ohmage server must be encoded using UTF-8.
 
-The out-of-the-box ohmage server install roots the application at /app. All API calls follow a URL syntax of noun/verb where  'noun' refers to a system entity being acted on by 'verb'.
+The out-of-the-box ohmage server install roots the application at `/app`. Most API calls follow a URI syntax of noun/verb where 'noun' refers to a system entity being acted on by 'verb'. There are exceptions where either nouns or verbs may have specializations e.g., `annotation/survey_response/create` and `mobility/read/chunked`. 
 
 In the parameter lists for all API documentation, `'(r)'` specifies a required parameter and `'(o)'` specifies an optional parameter.
 
