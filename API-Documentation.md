@@ -14,7 +14,7 @@ The out-of-the-box ohmage server install roots the application at /app. All API 
 
 In the parameter lists for all API documentation, '(r)' specifies a required parameter and '(o)' specifies an optional parameter.
 
-This API documentation is relevant for versions 2.10 of ohmageServer, which can be checked out using the `ohmage-2.10` branch.
+This API documentation is relevant for versions 2.11 of ohmageServer, which can be checked out using the `ohmage-2.11` branch.
 
 ## APIs by Entity
 * <a href="https://github.com/cens/ohmageServer/wiki/Annotation-Manipulation">Annotation Manipulation</a>
