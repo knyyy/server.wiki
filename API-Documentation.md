@@ -24,6 +24,7 @@ This API documentation is relevant for versions 2.10 of ohmageServer, which can 
 * <a href="https://github.com/cens/ohmageServer/wiki/Document-Manipulation">Document Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Image-Manipulation">Image Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a>
+* <a href="https://github.com/cens/ohmageServer/wiki/Self-Registration">Self-Registration</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Server-Configuration-Read">Server Configuration Read</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Survey-Manipulation">Survey Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/User-Authentication">User Authentication</a>
