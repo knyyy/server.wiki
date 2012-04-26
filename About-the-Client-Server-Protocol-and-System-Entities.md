@@ -12,11 +12,13 @@ Data posted to an ohmage server must be encoded using UTF-8.
 
 The out-of-the-box ohmage server install roots the application at /app. All API calls follow a URL syntax of noun/verb where  'noun' refers to a system entity being acted on by 'verb'.
 
-In the parameter lists for all API documentation, '(r)' specifies a required parameter and '(o)' specifies an optional parameter.
+In the parameter lists for all API documentation, `'(r)'` specifies a required parameter and `'(o)'` specifies an optional parameter.
 
 This API documentation is relevant for versions 2.11 of ohmageServer, which can be checked out using the `ohmage-2.11` branch.
 
-## APIs by Entity
+Each ohmage install comes with an EasyPost page which allows you to access all of the APIs via a simple web page. An example [lives here](https://dev.mobilizingcs.org/app/EasyPost.html).
+
+## APIs by System Entity
 * <a href="https://github.com/cens/ohmageServer/wiki/Annotation-Manipulation">Annotation Manipulation</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Audit-APIs">Audit APIs</a>
 * <a href="https://github.com/cens/ohmageServer/wiki/Campaign-Manipulation">Campaign Manipulation</a>
