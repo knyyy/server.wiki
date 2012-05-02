@@ -619,7 +619,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Allows users to read the Mobility data and have it aggregate the number of milliseconds per mode for a given duration over a date range. The user specifies a date range of Mobility data. Then, they specify a "chunk duration". Then, the data is "chunked" by starting at the start date, creating a chunk, and starting at the end of the previous chunk creates new chunks until the end of the chunk is beyond the end date. For each chunk, it counts the number of milliseconds for each mode. If two points are separated by less than 6 minutes, the time between the points is all considered to be the same made as the latter of the two points. If a point doesn't have another point within 6 minutes before it, then the duration for that point is exactly one minute.
+Allows users to read the Mobility data and have it aggregate the number of milliseconds per mode for a given duration over a date range. The user specifies a date range of Mobility data. Then, they specify a "chunk duration" in terms of days. Then, the data is "chunked" by starting at the start date, creating a chunk of the number of days, and then creating new chunks where the last chunk left off until it reaches the end date. This is in contrast to mobility/read/chunked, where a new chunk is based on the date and time of the first point in the chunk. For each chunk, it counts the number of milliseconds for each mode. If two points are separated by less than 6 minutes, the time between the points is all considered to be the same made as the latter of the two points. If a point doesn't have another point within 6 minutes before it, then the duration for that point is exactly one minute.
 
 ## URI
     mobility/aggregate/read
@@ -643,7 +643,7 @@ See access rules for mobility/read above.
 * (r) client = A short description of the software client performing the upload.
 * (r) start_date = An ISO8601-formatted date indicating the start of a date range.
 * (r) end_date = An ISO8601-formatted date indicating the end of a date range.
-* (r) duration = The number of milliseconds per chunk.
+* (r) duration = The number of days per chunk.
 * (o) username = A user's username on whom the data should be aggregated.
 
 ## Example POST
@@ -658,10 +658,10 @@ See access rules for mobility/read above.
       &client=curl
       &start_date=2012-02-29
       &end_date=2012-03-15
-      &duration=86400000
+      &duration=1
 
 ## cURL Example
-    curl -v -d "start_date=2012-03-15&end_date=2012-03-16&duration=86400000&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=curl" https://dev.andwellness.org/app/mobility/aggregate/read
+    curl -v -d "start_date=2012-03-15&end_date=2012-03-16&duration=1&auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e&client=curl" https://dev.andwellness.org/app/mobility/aggregate/read
 
 ## Output Format
 
