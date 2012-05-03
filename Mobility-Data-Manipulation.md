@@ -91,8 +91,10 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 <tr><td>timezone</td><td>The timezone ID for the timezone of the device when this location value was collected.</td></tr>
 </table>
 </td></tr>
-<tr><td>subtype</td><td>Must be sensor_data.</td></tr>
 <tr><td>mode</td><td>A string defining a mobility mode. Must be one of: still, walk, run, bike, drive.</td></tr>
+<tr><td>subtype</td><td>Must be <tt>sensor_data</tt>.</td></tr>
+<tr><td>data</td><td>This is the sensor data:
+<table>
 <tr><td>speed</td><td>A double representing device speed.</td></tr>
 <tr><td>accel_data</td><td>
 A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</tt>.
@@ -103,6 +105,7 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
 <tr><td>time</td><td>An integer value representing the milliseconds since the UNIX epoch at which time this wifi data value  collected.</td></tr>
 <tr><td>timezone</td><td>A string value defining the timezone in which the scan took place.</td></tr>
 <tr><td>scan</td><td>A JSON Array of JSON Objects of the form <tt>[{"ssid":"ssid_name", "strength":0.0},...]</tt></td></tr>
+</table></td></tr>
 </table></td></tr>
 </table>
 
@@ -123,12 +126,14 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
                 "timezone":"PT"
             },
             "mode":"still",
-            "speed":0.0,
-            "accel_data":[{"x":0.0,"y":0.0,"z":0.0},...],
-            "wifi_data":{
-                 "time":1328660189,
-                 "timezone":"PT",
-                 "scan":[{"ssid":"ssid_name", "strength":0.0},...]
+            "data":{
+                "speed":0.0,
+                "accel_data":[{"x":0.0,"y":0.0,"z":0.0},...],
+                "wifi_data":{
+                     "time":1328660189,
+                     "timezone":"PT",
+                     "scan":[{"ssid":"ssid_name", "strength":0.0},...]
+                }
             }
         },
         ...
