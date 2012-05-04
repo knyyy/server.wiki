@@ -674,7 +674,7 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 
 <table border="1" cellpadding="10" cellspacing="0">
 <tr bgcolor="#99CCFF"><th>JSON Key</th><th>Description</th></tr>
-<tr><td>timestamp</td><td>The timestamp of the beginning of this chunk.</td></tr>
+<tr><td>timestamp</td><td>The timestamp of this chunk.</td></tr>
 <tr><td>data</td><td>A JSON array of JSON objects where each object represents a mode and a duration.
 <table bgcolor="#99CCFF">
 <tr><th>JSON Key</th><th>Description</th></tr>
@@ -689,7 +689,7 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
        "result" : "success"
        "data" : [
            {
-               "timestamp":"2012-02-07 18:07:44",
+               "timestamp":"2012-02-07",
                "data":[
                    {
                        "mode":"walk",
