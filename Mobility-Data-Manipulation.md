@@ -95,6 +95,7 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
 <tr><td>subtype</td><td>Must be <tt>sensor_data</tt>.</td></tr>
 <tr><td>data</td><td>This is the sensor data:
 <table>
+<tr><td>mode</td><td>The mode that was calculated based on this information.</td></tr>
 <tr><td>speed</td><td>A double representing device speed.</td></tr>
 <tr><td>accel_data</td><td>
 A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</tt>.
@@ -127,6 +128,7 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
             },
             "mode":"still",
             "data":{
+                "mode":"still",
                 "speed":0.0,
                 "accel_data":[{"x":0.0,"y":0.0,"z":0.0},...],
                 "wifi_data":{
