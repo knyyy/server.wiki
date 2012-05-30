@@ -6,6 +6,7 @@
     * <a href="#surveyItem">Survey Item</a>
         * <a href="#message">Message</a>
         * <a href="#prompt">Prompt</a>
+        * <a href="#promptTypes">Prompt Types</a>
         * <a href="#repeatableSet">Repeatable Set</a>
     * <a href="#condition">Condition</a>
 * <a href="#examples">Examples</a>
