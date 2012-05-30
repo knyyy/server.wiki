@@ -197,7 +197,7 @@ A survey item can be any of the following.
     <td>A list of key, label, and, optionally, value duo/trios that define type-specific properties.</td>
     <td>Yes.</td></tr></table>
 
-#### <a name="promptTypes">Prompt Types</a>
+### <a name="promptTypes">Prompt Types</a>
 <table border="1">
   <tr>
     <th>Type name</th>
