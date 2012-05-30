@@ -198,6 +198,7 @@ A survey item can be any of the following.
     <td>Yes.</td></tr></table>
 
 ### <a name="promptTypes">Prompt Types</a>
+
 <table border="1">
   <tr>
     <th>Type name</th>
