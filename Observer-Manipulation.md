@@ -39,6 +39,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
       <tr><td>metadata</td><td>The types of meta-data to save. This tag, including all of its sub-components, is optional. If it is missing, meta-data will never be saved for any records, even when it is given. All of its sub-components need to only be present and not have any value associated with them. If they do have a value, it must be a boolean value indicating whether or not to save them. For example, if "<timestamp /> was present, then the timestamp would always be saved when given. If the tag were missing or was "<timestamp>false</timestamp>", then it would never be saved, even if it was given. The available tags are <tt>timestamp</tt> and <tt>location</tt>.</td></tr>
       <tr><td>schema</td><td>An Avro schema defining the data that is being collected. Every data point uploaded to this stream must conform to this schema. However, the schema is not strict; it is acceptable to add additional fields. For example, a schema may require an object that is some unique identifier for the record and some integer value. It is perfectly acceptable to upload records that also contain an additional double value as long as the identifier value and integer value are present.</td></tr>
     </table>
+    </td>
   </tr>
 </table>
 
@@ -228,6 +229,92 @@ OR
     
 ## cURL Examples
     curl -v -F "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" -F "observer_definition=@/myObserver.xml;type=text/xml" http://localhost:8080/app/observer/create 
+
+## Output Format
+
+### Success
+    {
+       "result" : "success"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="streamUpload">Stream Upload</a>
+***
+
+## What does it do?
+Uploads a set of data points for a user. All of the points must belong to the same observer with the same version, but may belong to any of the streams defined in that observer-version combination.
+
+## URI
+    stream/upload
+
+## Access Rules
+Anyone is allowed to upload their own data to an existing observer.
+
+## Input Parameters
+### Authentication
+* (r) user = The user's username.
+* (r) password = The user's password.
+
+OR
+
+* (r) auth_token = The user's authentication token.
+
+### Additional Parameters
+
+* (r) observer_id = The unique identifier for this observer.
+* (r) observer_version = The version of this observer to which this data applied.
+* (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>.
+
+## <a name="streamUploadDataFormat">Data Format</a>
+The data must be a JSON array of JSON objects. Each object must follow this definition:
+<table>
+  <tr><th>Key</th><th>Description</th></tr>
+  <tr><td>stream_id</td><td>The unique identifier for the stream to which this data applies.</td></tr>
+  <tr><td>stream_version</td><td>The version of this stream to which this data applies. Because the observer's ID and version and the stream's ID were already supplied, this value is redundant. The reasoning behind it is a second layer of validation. When an observer's version changes, it is not a requirement that all, or any, streams change. Therefore, this stream ID-version may have been valid in previous versions of the observer, and, therefore, so would the data associated with it. Conversely, if this stream did change and the change was only a change in the name of a field in this stream's schema but not its type, then data that was valid with the previous schema would also be syntactically valid for this schema. However, it may not be semantically valid; for example, if a field was changed from "first_name" to "last_name" but the type remained a string, then old data from an outdated client that is returning the first name would be saved as the last name, which, while syntactically correct, is not semantically correct. Therefore, this reiteration of the version gives us a stronger guarantee that this data does apply to this stream's ID-version combination.</td></tr>
+  <tr><td>metadata</td><td>This should be a JSON object containing the metadata for this point. This field is optional, even if the definition states that records may contain metadata. The format of this object is:
+    <table>
+      <tr><th>Key</th><th>Description</th></tr>
+      <tr><td>timestamp</td><td>The ISO8601-formatted date-time-timezone string. If this is not present, then the time and timezone fields will be used.</td></tr>
+      <tr><td>time</td><td>The number of milliseconds since the Unix epoch at UTC. This will only be checked if "timestamp" was not present.</td></tr>
+      <tr><td>timezone</td><td>The timezone of the device at the time of this recording as a string. This will only be checked if the "timestamp" was not present and the "time" was.</td></tr>
+      <tr><td>location</td><td>This is the location definition as an object. Its definition is:
+        <table>
+          <tr><th>Key</th><th>Description</th></tr>
+          <tr><td>time</td><td>The number of milliseconds since the Unix epoch at UTC.</td></tr>
+          <tr><td>timezone</td><td>The timezone of the device at the time of this recording as a string.</td></tr>
+          <tr><td>latitude</td><td>The latitude component.</td></tr>
+          <tr><td>longitude</td><td>The longitude component.</td></tr>
+          <tr><td>accuracy</td><td>The accuracy of the reading.</td></tr>
+          <tr><td>provider</td><td>A string representing who provided this information.</td></tr>
+        </table>
+        </td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr><td>data</td><td>The data according which must match this stream's definition. Additional fields may be provided, but the defined fields must be present. The additional fields will be saved.</td></tr>
+</table>
+
+## Example POST
+    POST /app/stream/upload HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &observer_id=org.ohmage.myObserver
+      &observer_version=123456789
+      &data=<The data>
+    
+## cURL Examples
+    curl -v -F "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" -F "observer_id=org.ohmage.myObserver" -F "observer_version=123456789" -F "data=@/my.data;type=text/xml" http://localhost:8080/app/stream/upload 
 
 ## Output Format
 
