@@ -8,6 +8,7 @@ This feature is still experimental. Its definition may change at any time, witho
 # Table of Contents
 * <a href="#observerDefinition">Observer Definition</a>
 * <a href="#observerCreation">Observer Creation</a>
+* <a href="#streamUpload">Stream Upload</a>
 
 ***
 # <a name="observerDefinition">Observer Definition</a>
