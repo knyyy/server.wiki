@@ -329,3 +329,86 @@ The data must be a JSON array of JSON objects. Each object must follow this defi
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
 <a href="#top">Back to Top</a>
+
+***
+# <a name="streamUpload">Stream Read</a>
+***
+
+## What does it do?
+Reads the contents of a stream. For now, we only allow a single stream's data to be read at a time. The reason for this is that all of the parameters are specific to each stream read, so allowing multiple streams to be read simultaneously would require that the stream ID, stream version, and column list would need to be duplicated for each stream.
+
+## URI
+    stream/read
+
+## Access Rules
+Anyone is allowed to read their own data. For now, we don't have a way to allow users to read data about other users.
+
+## Input Parameters
+### Authentication
+* (r) user = The user's username.
+* (r) password = The user's password.
+
+OR
+
+* (r) auth_token = The user's authentication token.
+
+### Additional Parameters
+
+* (r) observer_id = The unique identifier for this observer.
+* (o) observer_version = The version of the observer. Because a stream may not change between observer version changes, then querying a stream with a specific version and not providing this parameter would allow you to read across observer versions where the stream version didn't change.
+* (r) stream_id = The unique identifier for the steam.
+* (r) stream_version = The version of the stream.
+* (o) start_date = Limits the results to only those after or on this date. This must be an ISO8601 date-time of the form "yyyy-MM-dd'T'HH:mm:ss.SSSZZ".
+* (o) end_date = Limits the results to only those before or on this date. This must be an ISO8601 date-time of the form "yyyy-MM-dd'T'HH:mm:ss.SSSZZ".
+* (o) column_list = Limits the results to only those whose columns are in this list. The format of the list is a comma-separated set of strings. Each string denotes the column to return based on the following schema, "<column>:<sub-column>:<sub-sub-column>:...". For a few record of the form {"a":"b","one":{"sub1":"first", "sub2":"second", "sub3":[{"sub-sub1":1, "sub-sub2":2}, {"sub-sub1":10, "sub-sub3":30}]}}, the column_list "a, one:sub1, one:sub3:sub-sub2" would return {"a":"b", "one":{"sub1":"first", "sub3":[{"sub-sub2":2}, {}]}}. The columns do not need to be defined in the schema, so additional data that was added may be queried, but records without that data will be empty but present, i.e. {}.
+* (o) num_to_skip = The number of records to skip. If this is negative, it will be set to 0. It is valid to skip more records than exist, but the number of records returned will be 0.
+* (o) num_to_return = The number of records to return. If this is negative or greater than the maximum, it will be reset to the maximum. The current maximum is 2000.
+
+## Example POST
+    POST /app/stream/read HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &observer_id=org.ohmage.myObserver
+      &stream_id=myStream
+      &stream_version=123456789
+      &column_list=some_int,some_record:sub_item,some_array:sub_item:sub_sub_item
+    
+## cURL Examples
+    curl -v -F "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" -F "observer_id=org.ohmage.myObserver" -F "stream_id=myStream" -F "stream_version=123456789" -F "column_list=some_int,some_record:sub_item,some_array:sub_item:sub_sub_item" http://localhost:8080/app/stream/read 
+
+## Output Format
+
+### Success
+    {
+      "result" : "success"
+      "metadata":{
+        "count":<A number representing the number of results.>,
+        "prev":"<The URL for the previous set of results.>",
+        "next":"<The URL for the next set of results.>"
+      },
+      "data":[
+        {
+          "metadata":{ // If no metadata exists, this key will not exist.
+            "timestamp":"<The ISO8601 timestamp.>" // If no timestamp exists, this key will not exist.
+            "location":{ // If no location exists, this key will not exist.
+              "latitude":12.345
+              "longitude":67.890
+              "accuracy":15
+              "provider":"Magic"
+            }
+          },
+          "data":{} // The data based on the given columns and the data collected for this point.
+        },
+        ...
+      ]
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
