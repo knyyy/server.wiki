@@ -42,6 +42,154 @@ Presently, all of our observers are defined in XML and the schema of each compon
   </tr>
 </table>
 
+## Example Definition
+    <?xml version="1.0" encoding="UTF-8"?>
+    <observer>
+        <id>edu.ucla.cens.Mobility</id>
+        <version>2012050700</version>
+        
+        <name>Mobility</name>
+        <description>The Mobility probe collects the user's current movement type (still, walking, running, etc.), which we call "mode", and may also collect the phone's movements.</description>
+        <versionString>3.0</versionString>
+        
+        <stream>
+            <id>regular</id>
+            <version>2012050700</version>
+            
+            <name>Mobility - Regular</name>
+            <description>This records only the user's mode.</description>
+            
+            <metadata>
+                <timestamp />
+                <location />
+            </metadata>
+            
+            <schema>
+                {
+                    "type":"record",
+                    "namespace":"edu.ucla.cens.MobilityRegular",
+                    "name":"regular",
+                    "doc":"Only contains the user's mode.",
+                    "fields":[
+                        {
+                            "name":"mode",
+                            "doc":"The user's mode.",
+                            "type":"string"
+                        }
+                    ]
+                }
+            </schema>
+        </stream>
+        
+        <stream>
+            <id>extended</id>
+            <version>2012050700</version>
+            
+            <name>Mobility - Extended</name>
+            <description>This records the user's mode as well as accelerometer, WiFi, and GPS data.</description>
+            
+            <metadata>
+                <timestamp />
+                <location />
+            </metadata>
+            
+            <schema>
+                {
+                    "type":"record",
+                    "namespace":"edu.ucla.cens.MobilityExtended",
+                    "name":"extended",
+                    "doc":"Only contains the user's mode.",
+                    "fields":[
+                        {
+                            "name":"mode",
+                            "doc":"The user's mode.",
+                            "type":"string"
+                        },
+                        {
+                            "name":"speed",
+                            "doc":"The user's speed in the last minute.",
+                            "type":"double"
+                        },
+                        {
+                            "name":"accel_data",
+                            "doc":"An array of the accelerometer readings over the last minute.",
+                            "type":{
+                                "type":"array",
+                                "items":{
+                                    "type":"record",
+                                    "name":"accel_point",
+                                    "doc":"A single accelerometer reading.",
+                                    "fields":[
+                                        {
+                                            "name":"x",
+                                            "doc":"The x-component of the accelerometer reading.",
+                                            "type":"double"
+                                        },
+                                        {
+                                            "name":"y",
+                                            "doc":"The y-component of the accelerometer reading.",
+                                            "type":"double"
+                                        },
+                                        {
+                                            "name":"z",
+                                            "doc":"The z-component of the accelerometer reading.",
+                                            "type":"double"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name":"wifi_data",
+                            "doc":"A WiFi reading from the last minute.",
+                            "type":{
+                                "type":"record",
+                                "name":"wifi_point",
+                                "doc":"A WiFi reading from the last minute.",
+                                "fields":[
+                                    {
+                                        "name":"time",
+                                        "doc":"The time this data was recorded.",
+                                        "type":"long"
+                                    },
+                                    {
+                                        "name":"timezone",
+                                        "doc":"The time zone of the device when this data was recorded.",
+                                        "type":"string"
+                                    },
+                                    {
+                                        "name":"scan",
+                                        "doc":"The scan of WiFi information.",
+                                        "type":{
+                                            "type":"array",
+                                            "items":{
+                                                "type":"record",
+                                                "name":"access_point",
+                                                "doc":"A single access point's information.",
+                                                "fields":[
+                                                    {
+                                                        "name":"ssid",
+                                                        "doc":"The access point's SSID.",
+                                                        "type":"string"
+                                                    },
+                                                    {
+                                                        "name":"strength",
+                                                        "doc":"The strength of the signal from the access point.",
+                                                        "type":"double"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            </schema>
+        </stream>
+    </observer>
+
 ***
 # <a name="observerCreation">Observer Creation</a>
 ***
