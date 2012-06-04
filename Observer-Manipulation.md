@@ -217,6 +217,7 @@ OR
 
 ### Additional Parameters
 
+* (r) client = A description of the client making the call.
 * (r) observer_definition = The observer's definition as defined <a href="#observerDefinitionXml">above</a>.
 
 ## Example POST
@@ -269,6 +270,7 @@ OR
 
 ### Additional Parameters
 
+* (r) client = A description of the client making the call.
 * (r) observer_id = The unique identifier for this observer.
 * (r) observer_version = The version of this observer to which this data applied.
 * (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>.
@@ -355,6 +357,7 @@ OR
 
 ### Additional Parameters
 
+* (r) client = A description of the client making the call.
 * (r) observer_id = The unique identifier for this observer.
 * (o) observer_version = The version of the observer. Because a stream may not change between observer version changes, then querying a stream with a specific version and not providing this parameter would allow you to read across observer versions where the stream version didn't change.
 * (r) stream_id = The unique identifier for the steam.
