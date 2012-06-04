@@ -7,8 +7,9 @@ This feature is still experimental. Its definition may change at any time, witho
 
 # Table of Contents
 * <a href="#observerDefinition">Observer Definition</a>
-* <a href="#observerCreation">Observer Creation</a>
-* <a href="#streamUpload">Stream Upload</a>
+* <a href="#observerCreation">Observer Creation API</a>
+* <a href="#streamUpload">Stream Upload API</a>
+* <a href="#streamRead">Stream Read API</a>
 
 ***
 # <a name="observerDefinition">Observer Definition</a>
@@ -331,7 +332,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
-# <a name="streamUpload">Stream Read</a>
+# <a name="streamRead">Stream Read</a>
 ***
 
 ## What does it do?
