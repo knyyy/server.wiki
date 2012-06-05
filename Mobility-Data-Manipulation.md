@@ -60,7 +60,7 @@ Mobility data points come in two flavors: `mode_only` and `sensor_data`. The for
             "time":1328659200,
             "timezone":"PT",
             "subtype":"mode_only",
-            "location_status":"accurate"
+            "location_status":"valid"
             "location": {
                 "latitude":41.891,
                 "longitude":-87.628,
@@ -117,7 +117,7 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
             "time":1328659200,
             "timezone":"PT",
             "subtype":"sensor_data",
-            "location_status":"accurate"
+            "location_status":"valid"
             "location": {
                 "latitude":41.891,
                 "longitude":-87.628,
