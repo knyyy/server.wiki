@@ -251,7 +251,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 ***
 
 ## What does it do?
-Uploads a set of data points for a user. All of the points must belong to the same observer with the same version, but may belong to any of the streams defined in that observer-version combination.
+Uploads a set of data points for a user. All of the points must belong to the same observer but may belong to any of the streams and any of those streams' versions associated with that observer. The idea is that a data point is first associated with an observer, to which all of the data points in a single upload must belong. Then, it is associated with a stream for any version of that observer. Then, it is associated with a specific version of that stream, which defines a specific schema.
 
 ## URI
     stream/upload
@@ -272,7 +272,6 @@ OR
 
 * (r) client = A description of the client making the call.
 * (r) observer_id = The unique identifier for this observer.
-* (r) observer_version = The version of this observer to which this data applied.
 * (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>.
 
 ## <a name="streamUploadDataFormat">Data Format</a>
@@ -280,7 +279,7 @@ The data must be a JSON array of JSON objects. Each object must follow this defi
 <table>
   <tr><th>Key</th><th>Description</th></tr>
   <tr><td>stream_id</td><td>The unique identifier for the stream to which this data applies.</td></tr>
-  <tr><td>stream_version</td><td>The version of this stream to which this data applies. Because the observer's ID and version and the stream's ID were already supplied, this value is redundant. The reasoning behind it is a second layer of validation. When an observer's version changes, it is not a requirement that all, or any, streams change. Therefore, this stream ID-version may have been valid in previous versions of the observer, and, therefore, so would the data associated with it. Conversely, if this stream did change and the change was only a change in the name of a field in this stream's schema but not its type, then data that was valid with the previous schema would also be syntactically valid for this schema. However, it may not be semantically valid; for example, if a field was changed from "first_name" to "last_name" but the type remained a string, then old data from an outdated client that is returning the first name would be saved as the last name, which, while syntactically correct, is not semantically correct. Therefore, this reiteration of the version gives us a stronger guarantee that this data does apply to this stream's ID-version combination.</td></tr>
+  <tr><td>stream_version</td><td>The version of this stream to which this data applies.</td></tr>
   <tr><td>metadata</td><td>This should be a JSON object containing the metadata for this point. This field is optional, even if the definition states that records may contain metadata. The format of this object is:
     <table>
       <tr><th>Key</th><th>Description</th></tr>
