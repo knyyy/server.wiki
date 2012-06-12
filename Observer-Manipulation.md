@@ -272,6 +272,7 @@ OR
 
 * (r) client = A description of the client making the call.
 * (r) observer_id = The unique identifier for this observer.
+* (r) observer_version = The current version of this observer that is being used to generate this data. This is required as it is needed for the stream/read API. If a maintainer were to update an observer but not modify one of the existing streams, then, without this parameter, it would be impossible to facilitate stream/read's "observer_version" parameter which allows a caller to limit the data to only those points after the change.
 * (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>.
 
 ## <a name="streamUploadDataFormat">Data Format</a>
