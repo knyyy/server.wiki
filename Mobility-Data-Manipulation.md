@@ -490,7 +490,7 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
       </table></td>
   </tr>
   <tr>
-    <td>classifier_data</td>
+    <td>mobility:classifier_data</td>
     <td>cd</td>
     <td>The classifier data generated for this point by the server if this point's sub-type is "sensor_data" and its more is not "error". If this mode is not a "sensor_data" sub-type or its mode is "error", it will be omitted from the JSON.
       <table>
