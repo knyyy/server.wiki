@@ -247,6 +247,63 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
+# <a name="observerUpdate">Observer Update</a>
+***
+
+## What does it do?
+Allows a user to update an existing observer.
+
+The observer's ID cannot change and its version number must increase. Any streams that existed before may be removed, remain unchanged, or be updated as long as their version number increases. There is no concept of "renaming" a stream, so a stream with the same definition as a previous stream but with a different name is considered a completely different stream. Readers with this knowledge may correlate the data as needed. All previous versions of observers, streams, and their data will remain. For example, an observer with three streams, S1v1, S2v1, and S3v1, may be upgraded by removing S1, increasing the version of S2 to version 2, leaving S3 alone, and creating a new stream S4. The original observer will still exist as will the new observer; likewise, 5 streams will exist, S1v1, S2v1, S2v2, S3v1, and S4v1. S3v1 will belong to both versions of the observer.
+
+The only parameter, other than authentication and the client, is the definition of the new observer. The observer ID will be used to find and compare it to the latest version of the observer.
+
+## URI
+    observer/update
+
+## Access Rules
+The creator of the observer is the only one that can update it.
+
+## Input Parameters
+### Authentication
+* (r) user = The user's username.
+* (r) password = The user's password.
+
+OR
+
+* (r) auth_token = The user's authentication token.
+
+### Additional Parameters
+
+* (r) client = A description of the client making the call.
+* (r) observer_definition = The observer's definition as defined <a href="#observerDefinitionXml">above</a>.
+
+## Example POST
+    POST /app/observer/update HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     
+      auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e
+      &observer_definition=<XML Content>
+    
+## cURL Examples
+    curl -v -F "auth_token=abcfcd36-ab25-4494-8434-7798cb1d718e" -F "observer_definition=@/myObserverV2.xml;type=text/xml" http://localhost:8080/app/observer/create 
+
+## Output Format
+
+### Success
+    {
+       "result" : "success"
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
 # <a name="streamUpload">Stream Upload</a>
 ***
 
