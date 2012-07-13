@@ -253,6 +253,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 <th>Author</th>
 <th>Analyst</th>
 <th>Supervisor</th>
+<th>Admin</th>
 </tr>
 
 <tr>
@@ -261,6 +262,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 <td>N/A</td>
 <td>N/A</td>
 <td>N/A</td>
+<td>anytime</td>
 </tr>
 
 <tr>
@@ -269,6 +271,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 <td>anytime</td>
 <td>if the campaign is shared</td>
 <td>anytime</td>
+<td>anytime</td>
 </tr>
 
 <tr>
@@ -276,6 +279,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 <td>never</td>
 <td>never</td>
 <td>never</td>
+<td>anytime</td>
 <td>anytime</td>
 </tr>
 </table>
