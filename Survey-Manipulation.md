@@ -119,6 +119,7 @@ All fields are required.
 <tr><td>active_triggers</td><td>A JSONArray of the names of the triggers (reminders) that were active when the survey was launched. If no reminders were active (i.e., the survey was launched manually), this must be an empty JSON array.</td></tr>
 </table>
 </td></tr>
+<tr><td>privacy_state</td><td>The privacy state of this survey response. If omitted, this defaults to 'private'.</td></tr>
 <tr><td>responses</td><td>A JSON array composed of JSON object prompt responses and/or JSON object repeatable set responses. 
 <br />
 <table border="1">
