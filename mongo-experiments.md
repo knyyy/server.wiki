@@ -29,7 +29,7 @@ Some simple examples of map reduce jobs:
 	db.responses.mapReduce(
 		function(){
 			if(!this["prompt_id_WhySnack"]) return;
-			var re = new RegExp("[\\\\\f\t\n.,;:'`\(\)<>/]+", "g");
+			var re = new RegExp("[\\\\\f\t\n.,;:'\(\)<>/]+", "g");
 			var words = this["prompt_id_WhySnack"].toLowerCase().replace(re, " ").split(" ");
 			words.forEach(function(word) {
 				if(word.length > 2){
