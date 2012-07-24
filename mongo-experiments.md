@@ -23,3 +23,25 @@ Some simple examples of map reduce jobs:
 			return result;
 		}, {out: { inline : 1}}
 	);
+
+### Counting unique words (for use in wordcloud)
+
+	db.responses.mapReduce(
+		function(){
+			if(!this["prompt_id_WhySnack"]) return;
+			var re = new RegExp("[\\\\\f\t\n.,;:'`\(\)<>/]+", "g");
+			var words = this["prompt_id_WhySnack"].toLowerCase().replace(re, " ").split(" ");
+			words.forEach(function(word) {
+				if(word.length > 2){
+					emit(word, 1);
+				}
+			});
+		}, function(word, values){
+			var count = 0;
+			values.forEach(function(value) {
+				count += value
+			});
+			return count;
+		}, {out: "wordcount" }
+	);
+	db.wordcount.find().sort({"value":-1}).limit(50)
