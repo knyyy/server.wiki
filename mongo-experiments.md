@@ -44,4 +44,4 @@ Some simple examples of map reduce jobs:
 			return count;
 		}, {out: "wordcount" }
 	);
-	db.wordcount.find().sort({"value":-1}).limit(50)
+	db.wordcount.find().sort({"value":-1})
