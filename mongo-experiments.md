@@ -12,3 +12,14 @@ Some simple examples of map reduce jobs:
 
 ### Counting single choice categories
 
+	db.responses.mapReduce(
+		function(){
+			emit(this["survey_privacy_state"], {count: 1})
+		}, function(state, values){
+			var result = {count: 0};
+			values.forEach(function(value) {
+				result.count += value.count;
+			});
+			return result;
+		}, {out: { inline : 1}}
+	);
