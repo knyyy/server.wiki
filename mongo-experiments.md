@@ -1,6 +1,6 @@
 # MongoDB Experiments
 
-SSH into buzzer.ohmage.org and start mongo console by typing `mongo` in the terminal.
+To try, ssh into `buzzer.ohmage.org` and start mongo console by typing `mongo` in the terminal.
 We imported some snack data:
 
     use snack;
