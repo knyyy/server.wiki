@@ -24,6 +24,23 @@ Some simple examples of map reduce jobs:
 		}, {out: { inline : 1}}
 	);
 
+### Which day of the week was a response
+
+	//count hour of the day
+	db.responses.mapReduce(
+		function(){
+			if(!this["context_utc_timestamp"][0]) return
+			var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+			emit(days[this["context_utc_timestamp"][0].getDay()], {count: 1})
+		}, function(state, values){
+			var result = {count: 0};
+			values.forEach(function(value) {
+				result.count += value.count;
+			});
+			return result;
+		}, {out: { inline : 1}}
+	);
+
 ### Counting unique words (for use in wordcloud)
 
 	db.responses.mapReduce(
