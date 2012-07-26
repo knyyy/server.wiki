@@ -62,3 +62,20 @@ Some simple examples of map reduce jobs:
 		}, {out: "wordcount" }
 	);
 	db.wordcount.find().sort({"value":-1})
+
+### Getting the first and last response date for every class
+
+	db.responses.mapReduce(
+	    function(){
+		if(!this.context_location_timestamp) return;
+		var mydate = this.context_location_timestamp[0];
+		emit(this.campaign, {min: mydate, max: mydate})
+	    }, function(key, values){
+		var result = {min:9999999999999, max:0};
+		values.forEach(function(value) {
+		    result.min = result.min < value.min ? result.min : value.min;
+		    result.max = result.max > value.max ? result.max : value.max;
+		});
+		return result;
+	    }, {out: { inline : 1}}
+	);
