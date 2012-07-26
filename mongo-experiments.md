@@ -76,6 +76,6 @@ Some simple examples of map reduce jobs:
                 result.min = result.min < value.min ? result.min : value.min;
                 result.max = result.max > value.max ? result.max : value.max;
             });
-        return result;
+            return result;
         }, {out: { inline : 1}}
     );
