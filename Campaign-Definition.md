@@ -6,8 +6,8 @@
     * <a href="#surveyItem">Survey Item</a>
         * <a href="#message">Message</a>
         * <a href="#prompt">Prompt</a>
-        * <a href="#promptTypes">Prompt Types</a>
         * <a href="#repeatableSet">Repeatable Set</a>
+    * <a href="#promptTypes">Prompt Types</a>
     * <a href="#condition">Condition</a>
 * <a href="#examples">Examples</a>
 * <a href="#notes">Notes</a>
@@ -202,9 +202,60 @@ A survey item can be any of the following.
   <tr>
     <td>properties</td>
     <td>A list of key, label, and, optionally, value duo/trios that define type-specific properties.</td>
-    <td>Yes.</td></tr></table>
+    <td>Yes.</td>
+  </tr>
+</table>
 
-### <a name="promptTypes">Prompt Types</a>
+### <a name="repeatableSet">Repeatable Set</a>
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Required</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>A unique identifier for the repeatable set.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>terminationQuestion</td>
+    <td>The text to be displayed to the user to allow them to choose to repeat the set.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>terminationTrueLabel</td>
+    <td>The text indicating that the user does not wish to repeat the set.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>terminationFalseLabel</td>
+    <td>The text indicating that the user does wish to repeat the set.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>terminationSkipEnabled</td>
+    <td>This determines whether or not the skip button will be shown on the termination prompt.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
+    <td>terminationSkipLabel</td>
+    <td>The text for the termination button if it is enabled.</td>
+    <td>Yes, if 'terminationSkipEnabled' is true.</td>
+  </tr>
+  <tr>
+    <td>condition</td>
+    <td>The <a href="#condition">condition</a> which determines if the repeatable set is displayed or not.</td>
+    <td>No.</td>
+  </tr>
+  <tr>
+    <td>prompts</td>
+    <td>A collection of <a href="#surveyItem">survey items</a>, except repeatable sets because there cannot be repeatable sets within repeatable sets.</td>
+    <td>Yes.</td>
+  </tr>
+</table>
+
+## <a name="promptTypes">Prompt Types</a>
 
 <table border="1">
   <tr>
@@ -392,55 +443,6 @@ A survey item can be any of the following.
     <td>An ISO-8601 timestamp.</td>
     <td>None.</td>
     <td>Not allowed.</td>
-  </tr>
-</table>
-
-### <a name="repeatableSet">Repeatable Set</a>
-<table border="1">
-  <tr>
-    <th>Name</th>
-    <th>Description</th>
-    <th>Required</th>
-  </tr>
-  <tr>
-    <td>id</td>
-    <td>A unique identifier for the repeatable set.</td>
-    <td>Yes.</td>
-  </tr>
-  <tr>
-    <td>terminationQuestion</td>
-    <td>The text to be displayed to the user to allow them to choose to repeat the set.</td>
-    <td>Yes.</td>
-  </tr>
-  <tr>
-    <td>terminationTrueLabel</td>
-    <td>The text indicating that the user does not wish to repeat the set.</td>
-    <td>Yes.</td>
-  </tr>
-  <tr>
-    <td>terminationFalseLabel</td>
-    <td>The text indicating that the user does wish to repeat the set.</td>
-    <td>Yes.</td>
-  </tr>
-  <tr>
-    <td>terminationSkipEnabled</td>
-    <td>This determines whether or not the skip button will be shown on the termination prompt.</td>
-    <td>Yes.</td>
-  </tr>
-  <tr>
-    <td>terminationSkipLabel</td>
-    <td>The text for the termination button if it is enabled.</td>
-    <td>Yes, if 'terminationSkipEnabled' is true.</td>
-  </tr>
-  <tr>
-    <td>condition</td>
-    <td>The <a href="#condition">condition</a> which determines if the repeatable set is displayed or not.</td>
-    <td>No.</td>
-  </tr>
-  <tr>
-    <td>prompts</td>
-    <td>A collection of <a href="#surveyItem">survey items</a>, except repeatable sets because there cannot be repeatable sets within repeatable sets.</td>
-    <td>Yes.</td>
   </tr>
 </table>
 
