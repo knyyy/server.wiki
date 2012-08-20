@@ -108,7 +108,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                         {
                             "name":"speed",
                             "doc":"The user's speed over the last minute.",
-                            "type":"double"
+                            "type":"number"
                         },
                         {
                             "name":"accel_data",
@@ -120,17 +120,17 @@ Presently, all of our observers are defined in XML and the schema of each compon
                                     {
                                         "name":"x",
                                         "doc":"The x-component of the accelerometer reading.",
-                                        "type":"double"
+                                        "type":"number"
                                     },
                                     {
                                         "name":"y",
                                         "doc":"The y-component of the accelerometer reading.",
-                                        "type":"double"
+                                        "type":"number"
                                     },
                                     {
                                         "name":"z",
                                         "doc":"The z-component of the accelerometer reading.",
-                                        "type":"double"
+                                        "type":"number"
                                     }
                                 ]
                             }
@@ -143,7 +143,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                                 {
                                     "name":"time",
                                     "doc":"The time this data was recorded.",
-                                    "type":"long"
+                                    "type":"number"
                                 },
                                 {
                                     "name":"timezone",
@@ -166,7 +166,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                                             {
                                                 "name":"strength",
                                                 "doc":"The strength of the signal from the access point.",
-                                                "type":"double"
+                                                "type":"number"
                                             }
                                         ]
                                     }
