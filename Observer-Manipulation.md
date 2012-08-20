@@ -23,7 +23,7 @@ An observer is a set of streams that define sets of data collected. This is anal
 A stream is a definition of a set of data to be collected. This is analogous to our surveys, where a survey defines a specific set of questions to ask a user.
 
 ## <a name="observerDefinitionXml">Definition</a>
-Presently, all of our observers are defined in XML and the schema of each component is an <a href="http://avro.apache.org">Avro</a> <a href="http://avro.apache.org/docs/current/spec.html">definition</a>. The XML should have a root tag that is "observer" and is defined as follows:
+Presently, all of our observers are defined in XML and the schema of each component is an <a href="https://github.com/cens/Concordia/wiki">Concordia definition</a>. The XML should have a root tag that is "observer" and is defined as follows:
 
 <table>
   <tr><th>Key</th><th>Description</th></tr>
@@ -40,7 +40,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
       <tr><td>name</td><td>A user-friendly name for this stream.</td></tr>
       <tr><td>description</td><td>A user-friendly description describing the type of data collected by this stream.</td></tr>
       <tr><td>metadata</td><td>The types of meta-data to save. This tag, including all of its sub-components, is optional. If it is missing, meta-data will never be saved for any records, even when it is given. All of its sub-components need to only be present and not have any value associated with them. If they do have a value, it must be a boolean value indicating whether or not to save them. For example, if "<timestamp /> was present, then the timestamp would always be saved when given. If the tag were missing or was "<timestamp>false</timestamp>", then it would never be saved, even if it was given. The available tags are <tt>timestamp</tt> and <tt>location</tt>.</td></tr>
-      <tr><td>schema</td><td>An Avro schema defining the data that is being collected. Every data point uploaded to this stream must conform to this schema. However, the schema is not strict; it is acceptable to add additional fields. For example, a schema may require an object that is some unique identifier for the record and some integer value. It is perfectly acceptable to upload records that also contain an additional double value as long as the identifier value and integer value are present.</td></tr>
+      <tr><td>schema</td><td>A Concordia schema defining the data that is being collected. Every data point uploaded to this stream must conform to this schema. However, the schema is not strict; it is acceptable to add additional fields. For example, a schema may require an object that contains some unique identifier for the record and some additional, integer value. It is perfectly acceptable to upload records that also contain an additional boolean value as long as the identifier value and integer value are present.</td></tr>
     </table>
     </td>
   </tr>
@@ -70,11 +70,9 @@ Presently, all of our observers are defined in XML and the schema of each compon
             
             <schema>
                 {
-                    "type":"record",
-                    "namespace":"edu.ucla.cens.MobilityRegular",
-                    "name":"regular",
+                    "type":"object",
                     "doc":"Only contains the user's mode.",
-                    "fields":[
+                    "schema":[
                         {
                             "name":"mode",
                             "doc":"The user's mode.",
@@ -99,11 +97,9 @@ Presently, all of our observers are defined in XML and the schema of each compon
             
             <schema>
                 {
-                    "type":"record",
-                    "namespace":"edu.ucla.cens.MobilityExtended",
-                    "name":"extended",
-                    "doc":"Only contains the user's mode.",
-                    "fields":[
+                    "type":"object",
+                    "doc":"Contains the user's mode, plus all of the additional sensor data.",
+                    "schema":[
                         {
                             "name":"mode",
                             "doc":"The user's mode.",
@@ -111,82 +107,71 @@ Presently, all of our observers are defined in XML and the schema of each compon
                         },
                         {
                             "name":"speed",
-                            "doc":"The user's speed in the last minute.",
+                            "doc":"The user's speed over the last minute.",
                             "type":"double"
                         },
                         {
                             "name":"accel_data",
                             "doc":"An array of the accelerometer readings over the last minute.",
-                            "type":{
-                                "type":"array",
-                                "items":{
-                                    "type":"record",
-                                    "name":"accel_point",
-                                    "doc":"A single accelerometer reading.",
-                                    "fields":[
-                                        {
-                                            "name":"x",
-                                            "doc":"The x-component of the accelerometer reading.",
-                                            "type":"double"
-                                        },
-                                        {
-                                            "name":"y",
-                                            "doc":"The y-component of the accelerometer reading.",
-                                            "type":"double"
-                                        },
-                                        {
-                                            "name":"z",
-                                            "doc":"The z-component of the accelerometer reading.",
-                                            "type":"double"
-                                        }
-                                    ]
-                                }
+                            "type":"array",
+                            "schema":{
+                                "type":"object",
+                                "schema":[
+                                    {
+                                        "name":"x",
+                                        "doc":"The x-component of the accelerometer reading.",
+                                        "type":"double"
+                                    },
+                                    {
+                                        "name":"y",
+                                        "doc":"The y-component of the accelerometer reading.",
+                                        "type":"double"
+                                    },
+                                    {
+                                        "name":"z",
+                                        "doc":"The z-component of the accelerometer reading.",
+                                        "type":"double"
+                                    }
+                                ]
                             }
                         },
                         {
                             "name":"wifi_data",
                             "doc":"A WiFi reading from the last minute.",
-                            "type":{
-                                "type":"record",
-                                "name":"wifi_point",
-                                "doc":"A WiFi reading from the last minute.",
-                                "fields":[
-                                    {
-                                        "name":"time",
-                                        "doc":"The time this data was recorded.",
-                                        "type":"long"
-                                    },
-                                    {
-                                        "name":"timezone",
-                                        "doc":"The time zone of the device when this data was recorded.",
-                                        "type":"string"
-                                    },
-                                    {
-                                        "name":"scan",
-                                        "doc":"The scan of WiFi information.",
-                                        "type":{
-                                            "type":"array",
-                                            "items":{
-                                                "type":"record",
-                                                "name":"access_point",
-                                                "doc":"A single access point's information.",
-                                                "fields":[
-                                                    {
-                                                        "name":"ssid",
-                                                        "doc":"The access point's SSID.",
-                                                        "type":"string"
-                                                    },
-                                                    {
-                                                        "name":"strength",
-                                                        "doc":"The strength of the signal from the access point.",
-                                                        "type":"double"
-                                                    }
-                                                ]
+                            "type":"object",
+                            "schema":[
+                                {
+                                    "name":"time",
+                                    "doc":"The time this data was recorded.",
+                                    "type":"long"
+                                },
+                                {
+                                    "name":"timezone",
+                                    "doc":"The time zone of the device when this data was recorded.",
+                                    "type":"string"
+                                },
+                                {
+                                    "name":"scan",
+                                    "doc":"The scan of WiFi information.",
+                                    "type":"array",
+                                    "schema":{
+                                        "type":"object",
+                                        "doc":"A single access point's information.",
+                                        "schema":[
+                                            {
+                                                "name":"ssid",
+                                                "doc":"The access point's SSID.",
+                                                "type":"string"
+                                            },
+                                            {
+                                                "name":"strength",
+                                                "doc":"The strength of the signal from the access point.",
+                                                "type":"double"
                                             }
-                                        }
+                                        ]
                                     }
-                                ]
-                            }
+                                }
+                            ]
                         }
                     ]
                 }
