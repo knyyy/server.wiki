@@ -16,7 +16,7 @@ This feature is still experimental. Its definition may change at any time, witho
 # <a name="observerDefinition">Observer Definition</a>
 ***
 
-## Observers
+## Observer
 An observer is a set of streams that define sets of data collected. This is analogous to our campaigns, where a campaign defines an overall set of surveys for a user.
 
 ## Stream
@@ -39,7 +39,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
       <tr><td>version</td><td>A number describing the stream's version. This value must be increased any time any part of the stream's definition is changed.</td></tr>
       <tr><td>name</td><td>A user-friendly name for this stream.</td></tr>
       <tr><td>description</td><td>A user-friendly description describing the type of data collected by this stream.</td></tr>
-      <tr><td>metadata</td><td>The types of meta-data to save. This tag, including all of its sub-components, is optional. If it is missing, meta-data will never be saved for any records, even when it is given. All of its sub-components need to only be present and not have any value associated with them. If they do have a value, it must be a boolean value indicating whether or not to save them. For example, if "<timestamp /> was present, then the timestamp would always be saved when given. If the tag were missing or was "<timestamp>false</timestamp>", then it would never be saved, even if it was given. The available tags are <tt>timestamp</tt> and <tt>location</tt>.</td></tr>
+      <tr><td>metadata</td><td>The types of meta-data to save. This tag, including all of its sub-components, is optional. If this is missing or has no sub-components, meta-data will never be saved for any records, even when it is given. If this tag and sub-components are given, the meta-data will be saved if given, but it is still optional. It is acceptable for a record to be uploaded without meta-data, or without a specific piece of meta-data that is defined here.<br /><br />Sub-components' value defaults to "true", meaning that if they are present without a value, they will attempt to be saved. If they do have a value, it must be a boolean value indicating whether or not to save them. For example, if "&lt;timestamp /&gt; was present, then the timestamp would be saved when given; this is the same as "&lt;timestamp&gt;true&lt;/timestamp&gt;". If the tag was missing or was "&lt;timestamp&gt;false&lt;/timestamp&gt;", then it would never be saved, even if it was given.<br /><br />The available tags are <tt>id</tt>, <tt>timestamp</tt>, and <tt>location</tt>.</td></tr>
       <tr><td>schema</td><td>A Concordia schema defining the data that is being collected. Every data point uploaded to this stream must conform to this schema. However, the schema is not strict; it is acceptable to add additional fields. For example, a schema may require an object that contains some unique identifier for the record and some additional, integer value. It is perfectly acceptable to upload records that also contain an additional boolean value as long as the identifier value and integer value are present.</td></tr>
     </table>
     </td>
