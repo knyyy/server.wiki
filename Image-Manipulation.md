@@ -50,7 +50,7 @@ All of the images have the same access rules, but the data returned will vary fr
 ***
 
 ## What does it do?
-Allows users to read image data.
+Allows users to read image data. This can be made with a HTTP GET or POST call.
 
 ## URI
     image/read
