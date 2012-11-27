@@ -8,7 +8,7 @@
 
 -
 
-# <a name="2.12">2.12</a>
+# <a name="2.13">2.13</a>
 * Implemented the alpha Open mHealth specification.
 ** Works for campaigns and observers.
 * Added the 'chronological' parameter to stream/read.
