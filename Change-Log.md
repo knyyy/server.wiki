@@ -10,7 +10,7 @@
 
 # <a name="2.13">2.13</a>
 * Implemented the alpha Open mHealth specification.
-** Works for campaigns and observers.
+    * Works for campaigns and observers.
 * Added the 'chronological' parameter to stream/read.
 * Updated the password requirements to make them more lenient.
 
@@ -18,9 +18,9 @@
 * aw.log renamed to ohmage.log
 * /opt/aw renamed to /opt/ohmage
 * Began the alpha version of observers.
-** Uses Concordia.
-** Mobility converted to an observer and Mobility APIs are now backed by the observers.
-** Allows a user to query data about another user.
+    * Uses Concordia.
+    * Mobility converted to an observer and Mobility APIs are now backed by the observers.
+    * Allows a user to query data about another user.
 * Added the ability to search about specific prompts instead of just surveys.
 * Updated survey_response/upload to allow a privacy state to be included.
 
