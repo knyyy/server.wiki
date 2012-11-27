@@ -1,14 +1,28 @@
 <a name="top" />
 
+* <a href="#2.13">2.13</a>
 * <a href="#2.12">2.12</a>
 * <a href="#2.11">2.11</a>
 * <a href="#2.10">2.10</a>
 * <a href="#2.9">2.9</a>
 
 -
+
+# <a name="2.12">2.12</a>
+* Implemented the alpha Open mHealth specification.
+** Works for campaigns and observers.
+* Added the 'chronological' parameter to stream/read.
+* Updated the password requirements to make them more lenient.
+
 # <a name="2.12">2.12</a>
 * aw.log renamed to ohmage.log
 * /opt/aw renamed to /opt/ohmage
+* Began the alpha version of observers.
+** Uses Concordia.
+** Mobility converted to an observer and Mobility APIs are now backed by the observers.
+** Allows a user to query data about another user.
+* Added the ability to search about specific prompts instead of just surveys.
+* Updated survey_response/upload to allow a privacy state to be included.
 
 # <a name="2.11">2.11</a>
 * A new API, mobility/read/csv, now returns the Mobility information as a CSV file.
