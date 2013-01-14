@@ -70,7 +70,7 @@ Allows users to read image data. This can be made with a HTTP GET or POST call.
 
 * (r) client = A short description of the software client performing the upload.
 * (r) id = The id of the image being requested.
-* (o) size = Used for retrieving thumbnail versions of images. If present, the only allowed value for this parameter is <tt> small</tt>.
+* (o) size = Used for retrieving other versions of images. Valid values are: <tt>original</tt>, <tt> small</tt>, and <tt>icon</tt>.
 
 ## Example POST
     POST /app/image/read HTTP/1.1
