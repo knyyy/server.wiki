@@ -366,8 +366,18 @@ The data must be a JSON array of JSON objects. Each object must follow this defi
 ## Output Format
 
 ### Success
+Success indicates that the server successfully read and understood the parameters, but it does not mean that all of the points were persisted in the database. If a point is invalid for whatever reason, an entry will be added to the "invalid_points" JSON array in the response. The elements in the array are JSON objects with the following keys, "index" (the index of the invalid point from the upload array), "comment" (a user-friendly explanation of what was wrong with the point), and "persisted" (a boolean indicating if the point was persisted in the database). The array will always be present but may be empty if all points were valid. 
+
     {
-       "result" : "success"
+        "result" : "success",
+        "invalid_points" : [
+            {
+               "index":0,
+               "comment":"The required ID field in the metadata was missing.",
+               "persisted":false
+            },
+            ...
+        ]
     }
 
 ### Failure
