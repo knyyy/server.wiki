@@ -1,5 +1,6 @@
 <a name="top" />
 
+* <a href="#2.14">2.14</a>
 * <a href="#2.13">2.13</a>
 * <a href="#2.12">2.12</a>
 * <a href="#2.11">2.11</a>
@@ -7,6 +8,20 @@
 * <a href="#2.9">2.9</a>
 
 -
+
+# <a name="2.14">2.14</a>
+* Modified the way images are stored.
+    * The original image is saved as-is, not as a PNG.
+    * The other sizes are saved as JPEGs.
+    * Add a new size of image, icon.
+        * Constantly sized (128 x 128 pixel).
+        * Resized to have its smallest dimension be this size and the remaining part of its largest dimension is cropped off.
+* WhoAmI API implemented. Returns the username of the user given an auth_token.
+* The fully-qualified domain name (FQDN) should now reference exactly that, the domain name, without any protocol or path information, e.g. <tt>play.ohmage.org</tt> not <tt>https://play.ohmage.org/</tt>.
+* The authentication token and its use are being reworked.
+    * For this release, the only change is that it is now accessible to server-side scripts. In a future release, the auth_token will be required as a parameter for all requests that require authentication and the token will be somewhat ignored.
+    * The reasoning behind this is to prevent [CSRF](http://en.wikipedia.org/wiki/Cross-site_request_forgery) attacks. Because the authentication token must still exist as a cookie in order for client-side scripts to read it, it will still be sent with each request along with the corresponding parameter. The server will then check to ensure that these values match.
+* In conjunction with the change to the authentication token, the /user/auth_token API will now take another, optional parameter, 'redirect'. This value must be a URI; if given and authentication is successful, a redirect will be sent to the user to the given URI. This is used as opposed to some sort of redirect URL because it works with our legacy system; in a future release, this may, instead, return a redirect URL to allow the login page to perform some other actions before redirecting the user.
 
 # <a name="2.13">2.13</a>
 * Implemented the alpha Open mHealth specification.
