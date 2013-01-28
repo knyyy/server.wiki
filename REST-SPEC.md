@@ -60,6 +60,7 @@ Perhaps the most important guideline is that if there is some sort of primary ke
 <td>test</td>
 <td>test</td>
 </tr>
+</table>
 
 ## Miscellaneous 3.0 Changes 
 
