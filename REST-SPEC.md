@@ -89,7 +89,7 @@ Below some proposals on how the current operations would map to equivalent opera
 </tr>
 <tr>
 <td>get user info</td>
-<td>/user_info/read?username=jeroen</td>
+<td>/user_info/read?username=jeroen<br />/user_stats/read?username=jeroen</td>
 <td>GET /users/jeroen</td>
 </tr>
 <tr>
