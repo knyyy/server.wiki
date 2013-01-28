@@ -2,6 +2,8 @@
 
 This document is an early attempt to propose a spec for transitioning to a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) api in Ohmage 3.0.
 
+Please anyone feel free to add changes, comments, discussions, etc.
+
 ## REST principles
 
 Lots has been written about REST. Some principles that are relevant to our project.
@@ -33,9 +35,7 @@ If the target resource is decided by the server, you use POST:
 
 ### HTTP Endpoints
 
-The endpoint is the http path that is included in the request. This defines the target resource. 
-
-Perhaps the most important guideline is that if the set of resources is identified by some sort of **primary key**, this should be in the endpoint and _not as a parameter_. E.g:
+The endpoint is the http path that is included in the request. This defines the target resource. Perhaps the most important guideline is that if the set of resources is identified by some sort of **primary key**, this should be in the endpoint and _not as a parameter_. E.g:
 
     DELETE /ohmage/users/jeroen
     GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
