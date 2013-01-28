@@ -67,6 +67,10 @@ If we are still using the authentication token, the server will set this as the 
 
 ## Ohmage Server API Spec
 
+Below some proposals on how the current operations would map to equivalent operations under the REST spec. Feel free to modify, discuss.
+
+### User Manipulation
+
 <table>
 <tr>
 <th>Operation</th>
