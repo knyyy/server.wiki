@@ -31,9 +31,16 @@ If the target resource is decided by the server, you use POST:
 
     GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
 
-
-
 ### HTTP Endpoints
+
+The endpoint is the http path that is included in the request. This defines the target resource. 
+
+Perhaps the most important guideline is that if there is some sort of primary key, this should be in the endpoint and not in a paremeter. E.g:
+
+    GET /ohmage/users/jeroen
+    GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
+    GET /ohmage/classes/
+
 
 ### HTTP Status codes
 
@@ -53,3 +60,9 @@ If the target resource is decided by the server, you use POST:
 <td>test</td>
 <td>test</td>
 </tr>
+
+## Miscellaneous 3.0 Changes 
+
+While we are at it, we should probably 
+
+ * Rename `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the mobilize context. Usually, sets of users are called `groups`.
