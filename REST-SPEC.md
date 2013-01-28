@@ -6,3 +6,11 @@ This document is an early attempt to propose a spec for transitioning to a [REST
 
 Lots has been written about REST. Some principles that are relevant to our project.
 
+### HTTP Methods
+
+### HTTP Endpoints
+
+### HTTP Status codes
+
+
+
