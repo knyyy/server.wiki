@@ -74,9 +74,9 @@ If we are still using the authentication token, the server will set this as the 
 <th>3.xx API</th>
 </tr>
 <tr>
-<td>Test</td>
-<td>test</td>
-<td>test</td>
+<td>Create new user</td>
+<td>`user/create`</td>
+<td>PUT `/ohmage/user/jeroen`</td>
 </tr>
 </table>
 
