@@ -39,7 +39,7 @@ Perhaps the most important guideline is that if the set of resources is identifi
 
     DELETE /ohmage/users/jeroen
     GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
-    GET /ohmage/campaigns/lausd_campaign
+    PUT /ohmage/campaigns/lausd_campaign
     GET /ohmage/responses/lausd_campaign/snack_survey?start_date="2012-01-01" 
 
 
