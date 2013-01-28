@@ -14,5 +14,14 @@ Lots has been written about REST. Some principles that are relevant to our proje
 
 ## Ohmage Server API Spec
 
-
-
+<table>
+<tr>
+<th>Operation</th>
+<th>2.xx API</th>
+<th>3.xx API</th>
+</tr>
+<tr>
+<td>Test</td>
+<td>test</td>
+<td>test</td>
+</tr>
