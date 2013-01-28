@@ -75,9 +75,35 @@ If we are still using the authentication token, the server will set this as the 
 </tr>
 <tr>
 <td>Create new user</td>
-<td>user/create</td>
-<td>PUT /ohmage/user/jeroen</td>
+<td>/user/create?username=jeroen</td>
+<td>PUT /users/jeroen</td>
 </tr>
+<tr>
+<td>list users</td>
+<td>/user/read</td>
+<td>GET /users</td>
+</tr>
+<tr>
+<td>get user info</td>
+<td>/user_info/read?username=jeroen</td>
+<td>GET /users/jeroen</td>
+</tr>
+<tr>
+<td>modify user</td>
+<td>/user/update?username=jeroen</td>
+<td>POST /users/jeroen</td>
+</tr>
+<tr>
+<td>modify password</td>
+<td>/user/change_password?user=jeroen</td>
+<td>POST /users/jeroen</td>
+</tr>
+<tr>
+<td>remove user</td>
+<td>/user/delete?user=jeroen</td>
+<td>DELETE /users/jeroen</td>
+</tr>
+
 </table>
 
 ## Miscellaneous 3.0 Changes 
