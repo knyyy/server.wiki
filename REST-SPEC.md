@@ -54,7 +54,7 @@ HTTP defines many status codes with abstract defined meanings. An important part
   * `HTTP 550 Permission Denied`. Use when user is authenticated, but request was blocked by ACL.
 
 
-We should probably avoid `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat. 
+Perhaps we should avoid `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat?
 
 #### HTTP Response Body
 
