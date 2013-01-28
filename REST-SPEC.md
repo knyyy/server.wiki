@@ -46,7 +46,7 @@ The endpoint is the http path that is included in the request. This defines the 
 
 ### HTTP Status codes
 
-Some important status codes:
+HTTP defines many status codes with abstract defined meanings. An important part of implementing REST is discussing how these map to our API. Some obvious examples: 
 
   * `HTTP 200` means success. The client can assume the request was successful, and returned what was requested.
   * `HTTP 400` Bad Request. Use when the client is requesting something that does not make sense. E.g. missing parameters.
