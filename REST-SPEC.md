@@ -49,8 +49,10 @@ The endpoint is the http path that is included in the request. This defines the 
 Some important status codes:
 
   * `HTTP 200` means success. The client can assume the request was successful, and returned what was requested.
-  * `HTTP 403` means permission denied. Should probably be reserved for authentication problems. Note that it important we have a way to distinguish between not being authenticated at all, or trying to make a call that was not allowed by ACL.
- * `HTTP 400` general error.
+  * `HTTP 400` Bad Request. Use when the client is requesting something that does not make sense. E.g. missing parameters.
+  * `HTTP 403` permission denied. Use when user is not authenticated.
+  * `HTTP 550` permission denied. Use when user is authenticated, but request was blocked by ACL.
+
 
 We should probably not use `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat. 
 
