@@ -58,6 +58,8 @@ Perhaps we should avoid `HTTP 503` and `HTTP 404`, because these can occur when 
 
 #### HTTP Response Body
 
+The response body can be anything, as long as it matches what is stated in the `content-type` response header. See [here](http://webdesign.about.com/od/multimedia/a/mime-types-by-content-type.htm) for a list.
+
 ### Cookies
 
 
