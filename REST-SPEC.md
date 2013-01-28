@@ -48,10 +48,10 @@ The endpoint is the http path that is included in the request. This defines the 
 
 HTTP defines many status codes with abstract defined meanings. An important part of implementing REST is discussing how these map to our API. Some obvious examples: 
 
-  * `HTTP 200` means success. The client can assume the request was successful, and returned what was requested.
-  * `HTTP 400` Bad Request. Use when the client is requesting something that does not make sense. E.g. missing parameters.
-  * `HTTP 403` permission denied. Use when user is not authenticated.
-  * `HTTP 550` permission denied. Use when user is authenticated, but request was blocked by ACL.
+  * `HTTP 200 OK` Means success and nothing else. The client can assume the request was successful, and returned what was requested.
+  * `HTTP 400 Bad Request`. Use when the client is requesting something that does not make sense. E.g. invalid endpoint, missing parameters.
+  * `HTTP 403 Permission Denied`. Use when user is not authenticated.
+  * `HTTP 550 Permission Denied`. Use when user is authenticated, but request was blocked by ACL.
 
 
 We should probably not use `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat. 
