@@ -60,7 +60,9 @@ Perhaps we should avoid `HTTP 503` and `HTTP 404`, because these can occur when 
 
 The response body can be anything, as long as it matches what is stated in the `content-type` response header. See [here](http://webdesign.about.com/od/multimedia/a/mime-types-by-content-type.htm) for a list.
 
-### Cookies
+### Authentication, cookies
+
+If we are still using the authentication token, the server will set this as the `auth_token` cookie using a `setCookie` response header. Safe methods (GET) only have to include this cookie as a request header, which happens automatically in all browsers. Unsafe methods (POST, PUT, DELETE) must add the token as a POST parameter, to prevent XSRF.
 
 
 ## Ohmage Server API Spec
