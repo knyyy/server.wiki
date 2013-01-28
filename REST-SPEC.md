@@ -76,6 +76,7 @@ Below some proposals on how the current operations would map to equivalent opera
 <th>Operation</th>
 <th>2.xx API</th>
 <th>3.xx API</th>
+<th>Notes</th>
 </tr>
 <tr>
 <td>Create new user</td>
@@ -91,6 +92,7 @@ Below some proposals on how the current operations would map to equivalent opera
 <td>get user info</td>
 <td>/user_info/read?username=jeroen<br />/user_stats/read?username=jeroen</td>
 <td>GET /users/jeroen</td>
+<td>List of campaigns, roles, classes for logged in user should move to GET /campaigns, GET /classes, etc.
 </tr>
 <tr>
 <td>modify user</td>
