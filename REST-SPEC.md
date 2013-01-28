@@ -111,6 +111,22 @@ Below some proposals on how the current operations would map to equivalent opera
 
 </table>
 
+### Campaign Manipulation
+
+<table>
+<tr>
+<th>Operation</th>
+<th>2.xx API</th>
+<th>3.xx API</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>Create new campaign</td>
+<td>/campaigns/create</td>
+<td>PUT /campaigns/my_new_campaign_urn *OR* <br />/POST/campaigns</td>
+</tr>
+</table>
+
 ## Miscellaneous 3.0 Changes 
 
 While we are at it, we should probably 
