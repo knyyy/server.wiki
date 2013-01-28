@@ -18,15 +18,15 @@ Lots has been written about REST. Some principles that are relevant to our proje
 
 * **HTTP POST** is used for server calls that change server state. 
 
-It distinction between POST and PUT is not always obvious. This [SO topic](http://stackoverflow.com/questions/630453/put-vs-post-in-rest) is quite helpful. In practice it often depends on your endpoint. If the resource is part of the endpoint, you would use PUT:
+It distinction between POST and PUT is not always obvious. This [SO topic](http://stackoverflow.com/questions/630453/put-vs-post-in-rest) is quite helpful. In practice it often depends on your endpoint. If the primary key is decided by the client and part of the endpoint, you would use PUT:
 
-    PUT /ohmage/users/jeroen
+    PUT /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
     200 OK
 
     GET /ohmage/users/jeroen
 
 
-If the target resource is decided by the server, you use POST:
+If the primary key is determined by the server, you use POST:
 
     POST /ohmage/images
     200 OK cf0ca2f0-699d-11e2-bcfd-0800200c9a66
