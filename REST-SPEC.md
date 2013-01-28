@@ -91,7 +91,7 @@ Below some proposals on how the current operations would map to equivalent opera
 <tr>
 <td>get user info</td>
 <td>/user_info/read?username=jeroen<br />/user_stats/read?username=jeroen</td>
-<td>GET /users/jeroen (info for user) <br />GET /campaigns (campaigns available to user) <br />GET /classes (classes available to current user)</td>
+<td>GET /users/jeroen (info for user) <br />GET /campaigns (campaigns available to current user) <br />GET /classes (classes available to current user)</td>
 </tr>
 <tr>
 <td>modify user</td>
