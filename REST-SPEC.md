@@ -85,3 +85,4 @@ If we are still using the authentication token, the server will set this as the 
 While we are at it, we should probably 
 
  * Rename `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the mobilize context. Usually, sets of users are called `groups`.
+ * Deprecate plain text authentication, so that we can support non SSL HTTP. Either use some standardized open authentication system, or implement simple challenge response.
