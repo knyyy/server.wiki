@@ -75,8 +75,8 @@ If we are still using the authentication token, the server will set this as the 
 </tr>
 <tr>
 <td>Create new user</td>
-<td>`user/create`</td>
-<td>`PUT /ohmage/user/jeroen`</td>
+<td>user/create</td>
+<td>PUT /ohmage/user/jeroen</td>
 </tr>
 </table>
 
