@@ -35,11 +35,13 @@ If the target resource is decided by the server, you use POST:
 
 The endpoint is the http path that is included in the request. This defines the target resource. 
 
-Perhaps the most important guideline is that if there is some sort of primary key, this should be in the endpoint and not in a paremeter. E.g:
+Perhaps the most important guideline is that if the set of resources is identified by some sort of **primary key**, this should be in the endpoint and _not as a parameter_. E.g:
 
-    GET /ohmage/users/jeroen
+    DELETE /ohmage/users/jeroen
     GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
-    GET /ohmage/classes/
+    GET /ohmage/campaigns/lausd_campaign
+    GET /ohmage/responses/lausd_campaign/snack_survey?start_date="2012-01-01" 
+
 
 
 ### HTTP Status codes
