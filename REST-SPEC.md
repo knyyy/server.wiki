@@ -173,7 +173,11 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
 <td>GET /class/myclass<\td>
 </tr>
-
+<tr>
+<td>Modify Class</td>
+<td>/class/update?class_urn=myclass</td>
+<td>POST /class/myclass</td>
+</tr>
 </table>
 
 ## Miscellaneous 3.0 Changes 
