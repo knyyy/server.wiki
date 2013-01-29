@@ -131,6 +131,11 @@ Below some proposals on how the current operations would map to equivalent opera
 <td>PUT /campaigns/my_new_campaign_urn <br />POST /campaigns</td>
 <td>Option 1 would move urn/id<br /> out of XML into API</td>
 </tr>
+<tr>
+<td>Read campaign </td>
+<td>/campaign/read?campaign_urn_list=my_new_campaign_urn</td>
+<td>GET /campaigns/my_new_campaign_urn</td>
+ 
 </table>
 
 ## Miscellaneous 3.0 Changes 
