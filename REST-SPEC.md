@@ -133,12 +133,12 @@ Below some proposals on how the current operations would map to equivalent opera
 </tr>
 <tr>
 <td>Read campaign </td>
-<td>/campaign/read?campaign_urn_list=my_new_campaign_urn</td>
+<td>/campaign/read?campaign_urn_list=urn</td>
 <td>GET /campaigns/my_campaign_urn</td>
 </tr>
 <tr>
 <td>Modify campaign</td>
-<td>/campaign/update?campaign_urn=my_campaign_urn</td>
+<td>/campaign/update?campaign_urn=urn</td>
 <td>POST /campaigns/my_campaign_urn</td>
 <tr />
 
