@@ -1,6 +1,6 @@
 # Ohmage REST spec
 
-This document is an early attempt to propose a spec for transitioning to a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) api in Ohmage 3.0.
+This document is an early attempt to propose a spec for transitioning to a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) api in Ohmage 3.0. The tables below show how the current API calls would map to a REST API. If not specified otherwise, parameters and functionality are unchanged.
 
 Please anyone feel free to add changes, comments, discussions, etc.
 
