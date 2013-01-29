@@ -332,8 +332,7 @@ The data must be a JSON array of JSON objects. Each object must follow this defi
       <tr><td>location</td><td>This is the location definition as an object. Its definition is:
         <table>
           <tr><th>Key</th><th>Description</th></tr>
-          <tr><td>time</td><td>The number of milliseconds since the Unix epoch at UTC.</td></tr>
-          <tr><td>timezone</td><td>The timezone of the device at the time of this recording as a string.</td></tr>
+          <tr><td>timestamp</td><td>The ISO8601-formatted date-time-timezone string. If this is not present, then the time and timezone fields will be used.</td></tr>
           <tr><td>latitude</td><td>The latitude component.</td></tr>
           <tr><td>longitude</td><td>The longitude component.</td></tr>
           <tr><td>accuracy</td><td>The accuracy of the reading.</td></tr>
