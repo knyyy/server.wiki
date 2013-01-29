@@ -124,7 +124,7 @@ One thing to consider is to move the naming of the campaign_urn out of the XML a
 </tr>
 <tr>
 <td>List campaigns</td>
-<td>/user_info/read</td>
+<td>/user_info/read <br /> /campaign/search</td>
 <td>GET /campaigns</td>
 </tr>
 <tr>
