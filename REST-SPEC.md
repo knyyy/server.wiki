@@ -142,14 +142,42 @@ One thing to consider is to move the naming of the campaign_urn out of the XML a
 <td>/campaign/update?campaign_urn=my_campaign_urn</td>
 <td>POST /campaigns/my_campaign_urn</td>
 <tr />
+</table>
 
 
- 
+
+
+
+### Class (group) manipulation
+
+Perhaps we should consider renaming `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the classroom context. Usually, sets of users are called `groups`
+
+<table>
+<tr>
+<th>Operation</th>
+<th>2.xx API</th>
+<th>3.xx API</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>List Classes</td>
+<td>/user_info/read <br />/class/search</td>
+<td>GET /classes</td>
+</tr>
+<tr>
+<td>Create Class</td>
+<td>/class/create?class_urn=myclass</td>
+<td>PUT /classes/myclass<\td>
+</tr>
+<td>Users in Class</td>
+<td>/class/roster/read?class_urn=myclass</td>
+<td>GET /class/myclass<\td>
+</tr>
+
 </table>
 
 ## Miscellaneous 3.0 Changes 
 
 While we are at it, we should probably 
 
- * Rename `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the mobilize context. Usually, sets of users are called `groups`.
  * Deprecate plain text authentication, so that we can support non SSL HTTP. Either use some standardized open authentication system, or implement simple challenge response.
