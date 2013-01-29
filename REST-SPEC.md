@@ -189,9 +189,3 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>/classes/delete?class_urn=myclass</td>
 <td>DELETE /classes/myclass</td>
 </table>
-
-## Miscellaneous 3.0 Changes 
-
-While we are at it, we should probably 
-
- * Deprecate plain text authentication, so that we can support non SSL HTTP. Either use some standardized open authentication system, or implement simple challenge response.
