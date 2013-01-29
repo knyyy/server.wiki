@@ -324,12 +324,11 @@ The data must be a JSON array of JSON objects. Each object must follow this defi
   <tr><th>Key</th><th>Description</th></tr>
   <tr><td>stream_id</td><td>The unique identifier for the stream to which this data applies.</td></tr>
   <tr><td>stream_version</td><td>The version of this stream to which this data applies.</td></tr>
-  <tr><td>metadata</td><td>This should be a JSON object containing the metadata for this point. This field is optional, even if the definition states that records may contain metadata. The format of this object is:
+  <tr><td>metadata</td><td>This should be a JSON object containing the metadata for this point. This object may be omitted if the definition states that all metadata fields should _not_ be sent and/or are optional. The format of this object is:
     <table>
       <tr><th>Key</th><th>Description</th></tr>
+      <tr><td>id</td><td>A string that uniquely identifies this point for this user for this observer-stream.</td></tr>
       <tr><td>timestamp</td><td>The ISO8601-formatted date-time-timezone string. If this is not present, then the time and timezone fields will be used.</td></tr>
-      <tr><td>time</td><td>The number of milliseconds since the Unix epoch at UTC. This will only be checked if "timestamp" was not present.</td></tr>
-      <tr><td>timezone</td><td>The timezone of the device at the time of this recording as a string. This will only be checked if the "timestamp" was not present and the "time" was.</td></tr>
       <tr><td>location</td><td>This is the location definition as an object. Its definition is:
         <table>
           <tr><th>Key</th><th>Description</th></tr>
