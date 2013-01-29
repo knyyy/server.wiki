@@ -129,7 +129,6 @@ Below some proposals on how the current operations would map to equivalent opera
 <td>Create new campaign</td>
 <td>/campaigns/create</td>
 <td>PUT /campaigns/my_new_campaign_urn <br />POST /campaigns</td>
-<td>Option 1 would move urn/id<br /> out of XML into API</td>
 </tr>
 <tr>
 <td>Read campaign </td>
