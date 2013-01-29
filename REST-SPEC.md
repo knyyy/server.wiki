@@ -170,7 +170,7 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>PUT /classes/myclass<\td>
 </tr>
 <td>Users in Class</td>
-<td>/class/roster/read?class_urn=myclass</td>
+<td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
 <td>GET /class/myclass<\td>
 </tr>
 
