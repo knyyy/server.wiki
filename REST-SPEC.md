@@ -184,6 +184,10 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>POST /classes/myclass</td>
 <td>Request header: Content-Type: CSV</td>
 </tr>
+<tr>
+<td>Remove class</td>
+<td>/class/delete?class_urn=myclass</td>
+<td>DELETE /classes/myclass</td>
 </table>
 
 ## Miscellaneous 3.0 Changes 
