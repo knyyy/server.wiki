@@ -189,3 +189,5 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>/classes/delete?class_urn=myclass</td>
 <td>DELETE /classes/myclass</td>
 </table>
+
+### More to come
