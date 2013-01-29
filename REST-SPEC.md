@@ -171,12 +171,12 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 </tr>
 <td>Users in Class</td>
 <td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
-<td>GET /class/myclass<\td>
+<td>GET /classes/myclass<\td>
 </tr>
 <tr>
 <td>Modify Class</td>
 <td>/class/update?class_urn=myclass</td>
-<td>POST /class/myclass</td>
+<td>POST /classes/myclass</td>
 </tr>
 <tr>
 <td>Roster CSV update</td>
@@ -186,7 +186,7 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 </tr>
 <tr>
 <td>Remove class</td>
-<td>/class/delete?class_urn=myclass</td>
+<td>/classes/delete?class_urn=myclass</td>
 <td>DELETE /classes/myclass</td>
 </table>
 
