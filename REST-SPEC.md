@@ -134,12 +134,12 @@ One thing to consider is to move the naming of the campaign_urn out of the XML a
 </tr>
 <tr>
 <td>Read campaign </td>
-<td>/campaign/read?campaign_urn_list=urn</td>
+<td>/campaign/read?campaign_urn_list=my_campaign_urn</td>
 <td>GET /campaigns/my_campaign_urn</td>
 </tr>
 <tr>
 <td>Modify campaign</td>
-<td>/campaign/update?campaign_urn=urn</td>
+<td>/campaign/update?campaign_urn=my_campaign_urn</td>
 <td>POST /campaigns/my_campaign_urn</td>
 <tr />
 
