@@ -113,7 +113,7 @@ Below some proposals on how the current operations would map to equivalent opera
 
 ### Campaign Manipulation
 
-One thing to consider is to move the naming of the campaign_urn out of the XML and into the API. This seems more sensible, and would allow us to deploy a single campaign XML several times without having to modify the XML.
+One thing to consider is to move the naming of the campaign_urn out of the XML and into the API. This seems more sensible, and would allow us to deploy a single campaign XML several times without having to modify the XML. In that case we would use HTTP PUT to create campaigns. If we stick with a urn as defined in the XML file HTTP POST seems more appropriate.
 
 <table>
 <tr>
