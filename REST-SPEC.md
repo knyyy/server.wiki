@@ -178,6 +178,10 @@ Perhaps we should consider renaming `class` to `group`. Class is a bit of a misn
 <td>/class/update?class_urn=myclass</td>
 <td>POST /class/myclass</td>
 </tr>
+<tr>Roster CSV update</td>
+<td>/class/roster/update?class_urn=myclass</td>
+<td>POST /classes/myclass</td>
+<td>Content-Type: CSV</td>
 </table>
 
 ## Miscellaneous 3.0 Changes 
