@@ -54,7 +54,7 @@ HTTP defines many status codes with abstract defined meanings. An important part
 
 Perhaps we should avoid `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat?
 
-**John** - I would use HTTP codes even if Tomcat uses them. I have been tossing around an idea for a while now; we should return a 404 for all resources that the user cannot view, even if they exist, but the ACL blocks them. The way we conceptualize resources and their paths is based on visibility, not access; in other words, /campaigns lists all of the campaigns the user see. If the user asks for a specific resource, i.e. /campaigns/my_campaign_id, and it does exist but isn't visible to that user, we should return a 404 rather than 550.
+**John** - I would use HTTP codes even if Tomcat uses them. I have been tossing around an idea for a while now; we should return a 404 for all resources that the user cannot view, even if they exist but the ACL blocks them. The way we conceptualize the content of groups of resources, e.g. /campaigns, is based on visibility, not access; in other words, /campaigns lists all of the campaigns the user can see. It does list not all of the campaigns that exist in the system, where the definition of the "invisible" campaigns is removed or something like that. If the user asks for a specific resource, i.e. /campaigns/my_campaign_id, and it does exist but isn't visible to that user, we should return a 404 rather than 550.
 
 #### HTTP Response Body
 
