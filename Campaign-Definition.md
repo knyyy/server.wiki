@@ -53,7 +53,12 @@ A campaign is defined as the following:
   <tr>
     <td>serverURL</td>
     <td>A server name to retrieve campaigns from and submit data to.</td>
-    <td>Yes.</td>
+    <td>No.</td>
+  </tr>
+  <tr>
+    <td>iconUrl</td>
+    <td>A URL to retrieve the campaign icon from. Please note that the icon should be fair use with no copyright restriction.</td>
+    <td>No.</td>
   </tr>
   <tr>
     <td>surveys</td>
