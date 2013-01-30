@@ -87,31 +87,37 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
     <td>Create new user</td>
     <td>/user/create?username=jeroen</td>
     <td>POST /users?username=jeroen</td>
+    <td></td>
   </tr>
   <tr>
     <td>List visible users</td>
     <td>/user/read</td>
     <td>GET /users</td>
+    <td></td>
   </tr>
   <tr>
     <td>Get a user's  info</td>
     <td>/user_info/read<br />/user_stats/read?username=jeroen</td>
     <td>GET /users/jeroen (info about user) <br />GET /campaigns (campaigns available to current user) <br />GET /classes (classes available to current user)</td>
+    <td></td>
   </tr>
   <tr>
     <td>Modify user</td>
     <td>/user/update?username=jeroen</td>
     <td>PUT /users/jeroen</td>
+    <td></td>
   </tr>
   <tr>
     <td>Modify password</td>
     <td>/user/change_password?user=jeroen</td>
     <td>PUT /users/jeroen</td>
+    <td></td>
   </tr>
   <tr>
     <td>Remove user</td>
     <td>/user/delete?user=jeroen</td>
     <td>DELETE /users/jeroen</td>
+    <td></td>
   </tr>
 </table>
 
@@ -130,21 +136,25 @@ One thing to consider is to move the naming of the campaign_urn out of the XML a
     <td>Create new campaign</td>
     <td>/campaigns/create</td>
     <td>POST /campaigns</td>
+    <td></td>
   </tr>
   <tr>
     <td>List campaigns</td>
     <td>/user_info/read <br /> /campaign/search</td>
     <td>GET /campaigns</td>
+    <td></td>
   </tr>
   <tr>
     <td>Read information about a specific campaign</td>
     <td>/campaign/read?campaign_urn_list=my_campaign_urn</td>
     <td>GET /campaigns/my_campaign_urn</td>
+    <td></td>
   </tr>
   <tr>
     <td>Modify campaign</td>
     <td>/campaign/update?campaign_urn=my_campaign_urn</td>
     <td>PUT /campaigns/my_campaign_urn</td>
+    <td></td>
   <tr />
 </table>
 
@@ -161,34 +171,52 @@ See the comment at the head of this section.
     <th>Notes</th>
   </tr>
   <tr>
-    <td>List Classes</td>
-    <td>/user_info/read <br />/class/search</td>
-    <td>GET /classes</td>
-  </tr>
-  <tr>
     <td>Create Class</td>
     <td>/class/create?class_urn=myclass</td>
     <td>POST /classes<\td>
-  </tr>
-    <td>Users in Class</td>
-    <td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
-    <td>GET /classes/myclass<\td>
+    <td></td>
   </tr>
   <tr>
-    <td>Roster CSV update</td>
-    <td>/class/roster/update?class_urn=myclass</td>
-    <td>POST /classes/myclass</td>
+    <td>List Classes</td>
+    <td>/user_info/read <br />/class/search</td>
+    <td>GET /classes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Information about a class</td>
+    <td>/class/read?class_urn=myclass</td>
+    <td>GET /classes/myclass<\td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Users in class</td>
+    <td>/class/read?class_urn=myclass<br />/class/roster/read?class_urn=myclass</td>
+    <td>GET /classes/myclass<\td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Get class roster in CSV</td>
+    <td>/class/roster/read?class_urn=myclass</td>
+    <td>GET /classes/myclass<\td>
     <td>Request header: Accept: text/csv<br />A convention some people use is to append ".csv" to the path, e.g. "/classes/myclass.csv".</td>
   </tr>
   <tr>
     <td>Modify Class</td>
     <td>/class/update?class_urn=myclass</td>
     <td>PUT /classes/myclass</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Roster CSV update</td>
+    <td>/class/roster/update?class_urn=myclass</td>
+    <td>PUT /classes/myclass</td>
+    <td>Request header: Content-Type: text/csv</td>
   </tr>
   <tr>
     <td>Remove class</td>
     <td>/classes/delete?class_urn=myclass</td>
     <td>DELETE /classes/myclass</td>
+    <td></td>
   </tr>
 </table>
 
