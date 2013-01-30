@@ -25,7 +25,6 @@ It distinction between POST and PUT is not always obvious. This [SO topic](http:
 
     GET /ohmage/users/jeroen
 
-
 If the primary key is determined by the server, you use POST:
 
     POST /ohmage/images
@@ -37,14 +36,12 @@ If the primary key is determined by the server, you use POST:
 
 ### HTTP Endpoints
 
-The endpoint is the http path that is included in the request. This defines the target resource. Perhaps the most important guideline is that if the set of resources is identified by some sort of **primary key**, this should be in the endpoint and _not as a parameter_. E.g:
+The endpoint is the HTTP path that is included in the request. This defines the target resource. Perhaps the most important guideline is that if the set of resources is identified by some sort of **primary key**, this should be in the endpoint and _not a parameter_. E.g:
 
     DELETE /ohmage/users/jeroen
     GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
     PUT /ohmage/campaigns/lausd_campaign
     GET /ohmage/responses/lausd_campaign/snack_survey?start_date="2012-01-01" 
-
-
 
 ### HTTP Status codes
 
@@ -52,11 +49,13 @@ HTTP defines many status codes with abstract defined meanings. An important part
 
   * `HTTP 200 OK` Means success and nothing else. The client can assume the request was successful, and returned what was requested.
   * `HTTP 400 Bad Request`. Use when the client is requesting something that does not make sense. E.g. invalid endpoint, missing parameters.
-  * ~~`HTTP 403 Permission Denied`. Use when user is not authenticated.~~ When the authentication token is missing or invalid, we will use a `400`.
-  * `HTTP 550 Permission Denied`. Use when user is authenticated, but request was blocked by ACL.
-
+  * `HTTP 401 Permission Denied`. Use when user's authentication token is invalid. If it is missing, a HTTP 400 will be returned.
+  * `HTTP 550 Permission Denied`. Use when user is authenticated, but request was blocked by ACL. See John's note below.
 
 Perhaps we should avoid `HTTP 503` and `HTTP 404`, because these can occur when something is wrong with Tomcat?
+
+**John**
+I would use HTTP codes even if Tomcat uses them. I have been tossing around an idea for a while now; we should return a 404 for all resources that the user cannot view, even if they exist, but the ACL blocks them. The way we conceptualize resources and their paths is based on visibility, not access; in other words, /campaigns lists all of the campaigns the user see. If the user asks for a specific resource, i.e. /campaigns/my_campaign_id, and it does exist but isn't visible to that user, we should return a 404 rather than 550.
 
 #### HTTP Response Body
 
