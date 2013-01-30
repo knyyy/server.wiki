@@ -76,6 +76,8 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
 
 ### User Manipulation
 
+**User**
+
 <table>
   <tr>
     <th>Operation</th>
@@ -121,8 +123,13 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
   </tr>
 </table>
 
+**Group**
+
+TODO
+
 ### Campaign Manipulation
 
+**Campaign**
 One thing to consider is to move the naming of the campaign_urn out of the XML and into the API. This seems more sensible, and would allow us to deploy a single campaign XML several times without having to modify the XML. In that case we would use HTTP PUT to create campaigns. If we stick with a urn as defined in the XML file HTTP POST seems more appropriate.
 
 <table>
@@ -158,7 +165,37 @@ One thing to consider is to move the naming of the campaign_urn out of the XML a
   <tr />
 </table>
 
-### Class (group) manipulation
+**Survey**
+
+TODO
+
+**Prompt**
+
+TODO?
+
+**Survey Response**
+
+TODO
+
+**Prompt Response**
+
+TODO
+
+### Observer manipulation
+
+**Observer**
+
+TODO
+
+**Stream**
+
+TODO
+
+**Data**
+
+TODO
+
+### Class manipulation
 
 ~~Perhaps we should consider renaming `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the classroom context. Usually, sets of users are called `groups`.~~
 See the comment at the head of this section.
@@ -220,4 +257,18 @@ See the comment at the head of this section.
   </tr>
 </table>
 
-### More to come
+### Content Manipulation
+
+I think we should have a new approach for static content. Basically, we allow people to upload this and get an ID for it. Or maybe they just get the ID right away and then upload the content later. Either way, the survey responses aren't uploaded until all of those IDs are found. It decouples the survey responses and their heavier content.
+
+**Images**
+
+TODO
+
+**Videos**
+
+TODO
+
+**Documents**
+
+TODO
