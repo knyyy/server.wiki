@@ -50,7 +50,7 @@ HTTP defines many status codes with abstract defined meanings. An important part
 
   * `HTTP 200 OK` Means success and nothing else. The client can assume the request was successful, and returned what was requested.
   * `HTTP 400 Bad Request`. Use when the client is requesting something that does not make sense. E.g. invalid endpoint, missing parameters.
-  * `HTTP 403 Permission Denied`. Use when user is not authenticated.
+  * ~~`HTTP 403 Permission Denied`. Use when user is not authenticated.~~ When the authentication token is missing or invalid, we will use a `400`.
   * `HTTP 550 Permission Denied`. Use when user is authenticated, but request was blocked by ACL.
 
 
