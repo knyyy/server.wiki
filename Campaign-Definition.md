@@ -51,7 +51,7 @@ A campaign is defined as the following:
     <td>Yes.</td>
   </tr>
   <tr>
-    <td>serverURL</td>
+    <td>serverUrl</td>
     <td>A server name to retrieve campaigns from and submit data to.</td>
     <td>No.</td>
   </tr>
