@@ -77,43 +77,42 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
 ### User Manipulation
 
 <table>
-<tr>
-<th>Operation</th>
-<th>2.xx API</th>
-<th>3.xx API</th>
-<th>Notes</th>
-</tr>
-<tr>
-<td>Create new user</td>
-<td>/user/create?username=jeroen</td>
-<td>PUT /users/jeroen</td>
-</tr>
-<tr>
-<td>list users</td>
-<td>/user/read</td>
-<td>GET /users</td>
-</tr>
-<tr>
-<td>get user info</td>
-<td>/user_info/read<br />/user_stats/read?username=jeroen</td>
-<td>GET /users/jeroen (info about user) <br />GET /campaigns (campaigns available to current user) <br />GET /classes (classes available to current user)</td>
-</tr>
-<tr>
-<td>modify user</td>
-<td>/user/update?username=jeroen</td>
-<td>POST /users/jeroen</td>
-</tr>
-<tr>
-<td>modify password</td>
-<td>/user/change_password?user=jeroen</td>
-<td>POST /users/jeroen</td>
-</tr>
-<tr>
-<td>remove user</td>
-<td>/user/delete?user=jeroen</td>
-<td>DELETE /users/jeroen</td>
-</tr>
-
+  <tr>
+    <th>Operation</th>
+    <th>2.xx API</th>
+    <th>3.xx API</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>Create new user</td>
+    <td>/user/create?username=jeroen</td>
+    <td>PUT /users/jeroen</td>
+  </tr>
+  <tr>
+    <td>list users</td>
+    <td>/user/read</td>
+    <td>GET /users</td>
+  </tr>
+  <tr>
+    <td>get user info</td>
+    <td>/user_info/read<br />/user_stats/read?username=jeroen</td>
+    <td>GET /users/jeroen (info about user) <br />GET /campaigns (campaigns available to current user) <br />GET /classes (classes available to current user)</td>
+  </tr>
+  <tr>
+    <td>modify user</td>
+    <td>/user/update?username=jeroen</td>
+    <td>POST /users/jeroen</td>
+  </tr>
+  <tr>
+    <td>modify password</td>
+    <td>/user/change_password?user=jeroen</td>
+    <td>POST /users/jeroen</td>
+  </tr>
+  <tr>
+    <td>remove user</td>
+    <td>/user/delete?user=jeroen</td>
+    <td>DELETE /users/jeroen</td>
+  </tr>
 </table>
 
 ### Campaign Manipulation
@@ -121,78 +120,76 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
 One thing to consider is to move the naming of the campaign_urn out of the XML and into the API. This seems more sensible, and would allow us to deploy a single campaign XML several times without having to modify the XML. In that case we would use HTTP PUT to create campaigns. If we stick with a urn as defined in the XML file HTTP POST seems more appropriate.
 
 <table>
-<tr>
-<th>Operation</th>
-<th>2.xx API</th>
-<th>3.xx API</th>
-<th>Notes</th>
-</tr>
-<tr>
-<td>List campaigns</td>
-<td>/user_info/read <br /> /campaign/search</td>
-<td>GET /campaigns</td>
-</tr>
-<tr>
-<td>Create new campaign</td>
-<td>/campaigns/create</td>
-<td>PUT /campaigns/my_new_campaign_urn <br />POST /campaigns</td>
-</tr>
-<tr>
-<td>Read campaign </td>
-<td>/campaign/read?campaign_urn_list=my_campaign_urn</td>
-<td>GET /campaigns/my_campaign_urn</td>
-</tr>
-<tr>
-<td>Modify campaign</td>
-<td>/campaign/update?campaign_urn=my_campaign_urn</td>
-<td>POST /campaigns/my_campaign_urn</td>
-<tr />
+  <tr>
+    <th>Operation</th>
+    <th>2.xx API</th>
+    <th>3.xx API</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>List campaigns</td>
+    <td>/user_info/read <br /> /campaign/search</td>
+    <td>GET /campaigns</td>
+  </tr>
+  <tr>
+    <td>Create new campaign</td>
+    <td>/campaigns/create</td>
+    <td>PUT /campaigns/my_new_campaign_urn <br />POST /campaigns</td>
+  </tr>
+  <tr>
+    <td>Read campaign </td>
+    <td>/campaign/read?campaign_urn_list=my_campaign_urn</td>
+    <td>GET /campaigns/my_campaign_urn</td>
+  </tr>
+  <tr>
+    <td>Modify campaign</td>
+    <td>/campaign/update?campaign_urn=my_campaign_urn</td>
+    <td>POST /campaigns/my_campaign_urn</td>
+  <tr />
 </table>
-
-
-
-
 
 ### Class (group) manipulation
 
-Perhaps we should consider renaming `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the classroom context. Usually, sets of users are called `groups`
+~~Perhaps we should consider renaming `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the classroom context. Usually, sets of users are called `groups`.~~
+See the comment at the head of this section.
 
 <table>
-<tr>
-<th>Operation</th>
-<th>2.xx API</th>
-<th>3.xx API</th>
-<th>Notes</th>
-</tr>
-<tr>
-<td>List Classes</td>
-<td>/user_info/read <br />/class/search</td>
-<td>GET /classes</td>
-</tr>
-<tr>
-<td>Create Class</td>
-<td>/class/create?class_urn=myclass</td>
-<td>PUT /classes/myclass<\td>
-</tr>
-<td>Users in Class</td>
-<td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
-<td>GET /classes/myclass<\td>
-</tr>
-<tr>
-<td>Modify Class</td>
-<td>/class/update?class_urn=myclass</td>
-<td>POST /classes/myclass</td>
-</tr>
-<tr>
-<td>Roster CSV update</td>
-<td>/class/roster/update?class_urn=myclass</td>
-<td>POST /classes/myclass</td>
-<td>Request header: Content-Type: CSV</td>
-</tr>
-<tr>
-<td>Remove class</td>
-<td>/classes/delete?class_urn=myclass</td>
-<td>DELETE /classes/myclass</td>
+  <tr>
+    <th>Operation</th>
+    <th>2.xx API</th>
+    <th>3.xx API</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>List Classes</td>
+    <td>/user_info/read <br />/class/search</td>
+    <td>GET /classes</td>
+  </tr>
+  <tr>
+    <td>Create Class</td>
+    <td>/class/create?class_urn=myclass</td>
+    <td>PUT /classes/myclass<\td>
+  </tr>
+    <td>Users in Class</td>
+    <td>/class/roster/read?class_urn=myclass<br />/class/read?class_urn=myclass</td>
+    <td>GET /classes/myclass<\td>
+  </tr>
+  <tr>
+    <td>Modify Class</td>
+    <td>/class/update?class_urn=myclass</td>
+    <td>POST /classes/myclass</td>
+  </tr>
+  <tr>
+    <td>Roster CSV update</td>
+    <td>/class/roster/update?class_urn=myclass</td>
+    <td>POST /classes/myclass</td>
+    <td>Request header: Content-Type: CSV</td>
+  </tr>
+  <tr>
+    <td>Remove class</td>
+    <td>/classes/delete?class_urn=myclass</td>
+    <td>DELETE /classes/myclass</td>
+  </tr>
 </table>
 
 ### More to come
