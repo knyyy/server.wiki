@@ -130,6 +130,7 @@ TODO
 ### Campaign Manipulation
 
 **Campaign**
+
 One thing to consider is to move the naming of the campaign_urn out of the XML and into the API. This seems more sensible, and would allow us to deploy a single campaign XML several times without having to modify the XML. In that case we would use HTTP PUT to create campaigns. If we stick with a urn as defined in the XML file HTTP POST seems more appropriate.
 
 <table>
@@ -198,6 +199,7 @@ TODO
 ### Class manipulation
 
 ~~Perhaps we should consider renaming `class` to `group`. Class is a bit of a misnomer, because it implies some sort of inheritance and makes little sense outside the classroom context. Usually, sets of users are called `groups`.~~
+
 See the comment at the head of this section.
 
 <table>
