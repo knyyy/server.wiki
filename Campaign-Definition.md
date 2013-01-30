@@ -51,6 +51,11 @@ A campaign is defined as the following:
     <td>Yes.</td>
   </tr>
   <tr>
+    <td>serverURL</td>
+    <td>A server name to retrieve campaigns from and submit data to.</td>
+    <td>Yes.</td>
+  </tr>
+  <tr>
     <td>surveys</td>
     <td>This is a list of surveys where each survey is defined below. For XML, each survey must be surrounded by survey tags.
       <table border="1">
