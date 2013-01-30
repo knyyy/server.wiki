@@ -12,18 +12,18 @@ Lots has been written about REST. Some principles that are relevant to our proje
 
 * **GET** is a _safe_ method, which means it should be used for calls not alter server state, typically _reading_ operations. The server should set an appropriate value for responses to GET request for the  `cache-control` response header, that specifies if this call can be cached, by who (proxy/browser), and for how long. Note that requests done by authenticated users should be cached in the browser, but not by any proxies or caching servers. Also note that for GET requests, it is sufficient to provide the `auth_token` in a cookie, as there is no risk for CSRF.
 
-* **PUT** is idempotent, meaning that multiple identical requests should have the same effect as a single request. It is used for write operations, in which the requests exactly defines the new state of the server. It is somewhat analogous to a `SQL INSERT`. 
+* **POST** is idempotent and is used for server calls that add resources to an existing list of resources.
 
-* **DELETE** is idempotent as well. It is used to remove a resource. Note that the idempotence implies that when removal of a resource is implemented with HTTP DELETE, the server should not throw an error if the resource is already removed (I think)
+* **PUT** is also idempotent. It is used for update operations, where the parameters are similar to POST's parameters except that the unique identifier is the URL and the other parameters will modify the existing values. 
 
-* **POST** is used for server calls that change server state. 
+* **DELETE** is idempotent as well. It is used to remove a resource. Note that the idempotence implies that when removal of a resource is implemented with HTTP DELETE, the server should not throw an error if the resource is already removed.
 
 It distinction between POST and PUT is not always obvious. This [SO topic](http://stackoverflow.com/questions/630453/put-vs-post-in-rest) is quite helpful. In practice it often depends on your endpoint. If the primary key is decided by the client and part of the endpoint, you would use PUT:
 
     PUT /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
     200 OK
 
-    GET /ohmage/users/jeroen
+    GET /ohmage/images/cf0ca2f0-699d-11e2-bcfd-0800200c9a66
 
 If the primary key is determined by the server, you use POST:
 
