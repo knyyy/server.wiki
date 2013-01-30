@@ -64,10 +64,15 @@ The response body can be anything, as long as it matches what is stated in the `
 
 If we are still using the authentication token, the server will set this as the `auth_token` cookie using a `setCookie` response header. Safe methods (GET) only have to include this cookie as a request header, which happens automatically in all browsers. Unsafe methods (POST, PUT, DELETE) must add the token as a POST parameter, to prevent XSRF.
 
-
 ## Ohmage Server API Spec
 
 Below some proposals on how the current operations would map to equivalent operations under the REST spec. Feel free to modify, discuss.
+
+**John** - The way I would like to model the "important" objects in our system (not images, videos, documents, prompts, etc.) is like this. The "base" objects are `user`, `survey`, and `stream`. The "composite" objects are `group`, `campaign`, and `observer`.
+
+Anyone can create any of these objects, but certain objects can only be created in their composite form. `campaign`s can be used to create `survey`s, but `survey`s cannot be created by themselves. A `campaign` can reference a `survey` from another campaign. `observer`s work in the same way, except on `stream`s.
+
+A `class` is not really a `group` due to some requirements by Mobilize, where this term was first coined. The big difference is that a `class` contains a group of `user`s as well as a group of `campaign`s and, potentially in the future, a group of `observer`s. I think it's best to think of a `class` as a composite of composites and, maybe, individual `user`s.
 
 ### User Manipulation
 
