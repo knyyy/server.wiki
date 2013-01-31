@@ -481,7 +481,7 @@ A condition is defined as follows:
   </tr>
   <tr>
     <td>operator</td>
-    <td>"==" | "!=" | "&lt;" | "&gt;" | "&lt;=" | "&gt;="</td>
+    <td><tt>==</tt> | <tt>!=</tt> | <tt>&amp;lt;</tt>(&lt;) | <tt>&amp;gt;</tt>(&gt;) | <tt>&amp;lt;=</tt>(&lt;=) | <tt>&amp;gt;=</tt>(&gt;=)</td>
   </tr>
   <tr>
     <td>value</td>
