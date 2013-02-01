@@ -468,7 +468,7 @@ A survey item can be any of the following.
           <td>max_seconds</td>
           <td>Maximum length of the video clip. Default:180 seconds</td>
         </tr></table>
-        Note: The maximum file size allowed is 300MB. If the video clip exceeds the size limit, the prompt will fail and the app will ask the user to retake the video. The failed video clips will be saved in a local storage. Data upload of a large file may be faulty or unreliable. 
+        Note: The maximum file size allowed is 300MB. If the video clip exceeds the size limit, the prompt will fail and the app will ask the user to retake the video. The failed video clips will be saved in a local storage. Please note that uploading a large video file may be slow and unreliable due to network outages or bad signal. Users may change their uploading configuration to use wifi only.   
     </td>
     <td>Not allowed.</td>
   </tr>
