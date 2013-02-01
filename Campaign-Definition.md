@@ -454,6 +454,22 @@ A survey item can be any of the following.
     <td>None.</td>
     <td>Not allowed.</td>
   </tr>
+  <tr>
+    <td>video (only support in native ohmage)</td>
+    <td>A video taken by the user at the time that the user was prompted.</td>
+    <td>A UUID that represents a distinct video clip. The video clip (mp4) can be retrieve from the /app/video/read URI.</td>
+    <td>
+     <table>
+        <tr>
+          <th>key</th>
+          <th>label</th>
+        </tr>
+        <tr>
+          <td>max_seconds</td>
+          <td>Maximum length of the video clip. Default:180 seconds</td>
+        </tr></table></td>
+    <td>Not allowed.</td>
+  </tr>
 </table>
 
 ## <a name="condition">Condition</a>
