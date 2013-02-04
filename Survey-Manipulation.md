@@ -20,11 +20,15 @@ Allows survey responses for a particular campaign to be uploaded to the system. 
 Campaign participants may upload surveys if the campaign in question is running.
 
 ## Input Parameters
+
+* (r) user = The username of the participant taking the survey.
+* (r) password = The hashed password of the participant taking the survey.
+<br />**OR**<br />
+* (r) auth_token = A previously generated, valid authentication token.
+
 * (r) client = A string representing the client.
 * (r) campaign_urn = A campaign URN.
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
-* (r) user = The username of the participant taking the survey.
-* (r) password = The hashed password of the participant taking the survey.
 * (r) surveys = A JSON array of data packets (See below for specification.)
 * (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents.
 * (deprecated in favor of the "images" parameter) 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
