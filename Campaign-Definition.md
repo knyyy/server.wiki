@@ -50,6 +50,7 @@ A campaign is defined as the following:
     <td>A name to be displayed to the user for this campaign.</td>
     <td>Yes.</td>
   </tr>
+<!--
   <tr>
     <td>serverUrl</td>
     <td>A server name to retrieve campaigns from and submit data to.</td>
@@ -60,6 +61,7 @@ A campaign is defined as the following:
     <td>A URL to retrieve the campaign icon from. Please note that the icon should be fair use with no copyright restriction.</td>
     <td>No.</td>
   </tr>
+-->
   <tr>
     <td>surveys</td>
     <td>This is a list of surveys where each survey is defined below. For XML, each survey must be surrounded by survey tags.
@@ -94,6 +96,7 @@ A campaign is defined as the following:
           <td>The text to be displayed on the submit screen once a survey has been completed.</td>
           <td>Yes.</td>
         </tr>
+<!--
         <tr>
           <td>showSummary</td>
           <td>A boolean value indicating whether or not to show the summary screen.</td>
@@ -109,6 +112,7 @@ A campaign is defined as the following:
           <td>A boolean indicating whether or not the user can edit a response while viewing the summary.</td>
           <td>Yes, if 'showSummary' is true.</td>
         </tr>
+-->
         <tr>
           <td>anytime</td>
           <td>A boolean value indicating whether or not the survey may be taken at any time. If false, the survey may only be taken when a trigger has fired indicating that the user may now take the survey.</td>
@@ -164,6 +168,7 @@ A survey item can be any of the following.
     <td>A unique identifier for the prompt.</td>
     <td>Yes.</td>
   </tr>
+<!--
   <tr>
     <td>displayLabel</td>
     <td>The user-friendly name of this prompt used in visualizations.</td>
@@ -174,16 +179,19 @@ A survey item can be any of the following.
     <td>The type of the data being collected, which must be one of measurement, event, count, category, or metadata.</td>
     <td>Yes.</td>
   </tr>
+-->
   <tr>
     <td>promptText</td>
     <td>The text to display to the user when prompting them to respond.</td>
     <td>Yes.</td>
   </tr>
+<!--
   <tr>
     <td>abbreviatedText</td>
     <td>An abbreviated version of the prompt text for use in situations where space is limited or for display purposes.</td>
     <td>Yes, if 'showSummary' on the containing survey is true.</td>
   </tr>
+-->
   <tr>
     <td>promptType</td>
     <td>One of the <a href="#promptTypes">prompt types</a>.</td>
@@ -343,7 +351,7 @@ A survey item can be any of the following.
           <th>label</th>
         </tr>
         <tr>
-          <td>res</td>
+          <td>maxDimension</td>
           <td>The maximum vertical resolution of the image response.</td>
         </tr></table></td>
     <td>Not allowed.</td>
