@@ -168,12 +168,12 @@ A survey item can be any of the following.
     <td>A unique identifier for the prompt.</td>
     <td>Yes.</td>
   </tr>
-<!--
   <tr>
     <td>displayLabel</td>
     <td>The user-friendly name of this prompt used in visualizations.</td>
     <td>Yes.</td>
   </tr>
+<!--
   <tr>
     <td>displayType</td>
     <td>The type of the data being collected, which must be one of measurement, event, count, category, or metadata.</td>
