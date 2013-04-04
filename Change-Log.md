@@ -1,5 +1,6 @@
 <a name="top" />
 
+* <a href="#2.15">2.15</a>
 * <a href="#2.14">2.14</a>
 * <a href="#2.13">2.13</a>
 * <a href="#2.12">2.12</a>
@@ -8,6 +9,18 @@
 * <a href="#2.9">2.9</a>
 
 -
+
+# <a name="2.15">2.15</a>
+* Connected the OmH write API to survey_response/read.
+* Allowed basic conditions for all prompt types.
+* Photo prompt's 'res' property is now called 'maxDimension'.
+* Added the default observers (Mobility, LogProbe, and Analytics) to the DB init and update scripts.
+* Added campaign masks.
+* Added configurable logging via the Java args on application startup.
+* Exporting responses via CSV will now return the file named the same as the campaign's name.
+* Added XML exporting of observer definitions.
+* Added the request ID to the audits.
+* Added a limit to mobility/aggregate/read that will limit the results to only 10 days worth of data.
 
 # <a name="2.14">2.14</a>
 * Modified the way images are stored.
