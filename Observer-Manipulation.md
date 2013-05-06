@@ -23,7 +23,7 @@ An observer is a set of streams that define sets of data collected. This is anal
 A stream is a definition of a set of data to be collected. This is analogous to our surveys, where a survey defines a specific set of questions to ask a user.
 
 ## <a name="observerDefinitionXml">Definition</a>
-Presently, all of our observers are defined in XML and the schema of each component is an <a href="https://github.com/cens/Concordia/wiki">Concordia definition</a>. The XML should have a root tag that is "observer" and is defined as follows:
+Presently, all of our observers are defined in XML and the schema of each component is an <a href="https://github.com/jojenki/Concordia/wiki">Concordia definition</a>. The XML should have a root tag that is "observer" and is defined as follows:
 
 <table>
   <tr><th>Key</th><th>Description</th></tr>
