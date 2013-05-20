@@ -11,7 +11,9 @@
 ***
 
 ## What does it do?
-Allows survey responses for a particular campaign to be uploaded to the system. The content type must be multipart/form-data. Images may be attached with a content type of `image/jpeg`.
+Allows survey responses for a particular campaign to be uploaded to the system. The content type must be multipart/form-data.
+
+Media must be attached with a content type of `<media_type>/<sub_type>`, e.g. `image/jpeg`, `video/mpeg`, `audio/mp3`, etc..
 
 ## URI
     survey/upload
@@ -30,8 +32,8 @@ Campaign participants may upload surveys if the campaign in question is running.
 * (r) campaign_urn = A campaign URN.
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
 * (r) surveys = A JSON array of data packets (See below for specification.)
-* (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents.
-* (deprecated in favor of the "images" parameter) 0...n image attachments for the survey dependent on how many images are present in the data payload. Each image must be represented as an attached file where the filename must refer to a UUID contained the survey data JSON
+* (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents. (Deprecated)
+* 0...n attachments for the survey based on how many media responses are present in the data payload. Each media must be represented as an attached file where the filename must be the UUID contained the survey data JSON.
 
 ## Example BASE64-encoded images POST
     POST /app/survey/upload HTTP/1.1
@@ -46,10 +48,9 @@ Campaign participants may upload surveys if the campaign in question is running.
     &campaign_urn=urn:mobilize:sleep
     &campaign_creation_timestamp=2012-01-01 08:00:00
     &surveys=json_array
-    &images=json_object
 
 ## cURL Example
-    curl --trace-ascii ~/curltrace.txt -d "user=josh" -d "password=p" -d "client=curl" -d "campaign_urn=urn:mobilize:sleep" -F "campaign_creation_timestamp=2012-01-01 08:00:00" -d @survey.json.file -d @images.json.file http://localhost:8080/app/survey/upload
+    curl --trace-ascii ~/curltrace.txt -F "user=josh" -F "password=p" -F "client=curl" -F "campaign_urn=urn:mobilize:sleep" -F "campaign_creation_timestamp=2012-01-01 08:00:00" -F "surveys=@survey.json.file;type=application/json" -F "004cb8dd-27ea-4994-b8b9-f3c83b2cfde2=@some.image.jpeg;type=image/jpeg" http://localhost:8080/app/survey/upload
 
 ## Example multipart/form-post POST (deprecated)
     POST /app/survey/upload HTTP/1.1
@@ -83,15 +84,12 @@ Campaign participants may upload surveys if the campaign in question is running.
 
        ... JSON data ...
        --AAABBB 
-       content-disposition: attachment; name="f1718569-2d54-4706-b3ac-2e6d63ad023b"
+       content-disposition: attachment; name="004cb8dd-27ea-4994-b8b9-f3c83b2cfde2"
        content-type: image/jpeg
        content-transfer-encoding: binary
         
        ... contents of jpeg ...
        --AAABBB
-
-## cURL Example (deprecated)
-    curl --trace-ascii ~/curltrace.txt -H "charset=UTF-8" -F "user=josh" -F "password=p" -F "client=curl" -F "campaign_urn=urn:campaign:ucla:test" -F "campaign_creation_timestamp=2011-05-06 18:00:00" -F "surveys=<survey_json_data.txt" -F "dd39cbc6-b298-4377-8af0-3c1635ff8e14=@./kitty.jpg;type=image/jpeg" http://localhost:8080/app/survey/upload
 
 ## Survey Response JSON Format
 
@@ -166,6 +164,14 @@ All fields are required.
 </tr>
 <tr>
 <td><tt>photo</tt></td><td>A UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
+</tr>
+</tr>
+<tr>
+<td><tt>video</tt></td><td>A UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
+</tr>
+</tr>
+<tr>
+<td><tt>audio</tt></td><td>A UUID for uniquely labeling the upload of the binary data.</td><td>`"value":"fb788b16-34f4-4bdb-886a-e76926399adc"</td>
 </tr>
 </table>
 
