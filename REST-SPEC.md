@@ -88,7 +88,7 @@ A `class` is not really a `group` due to some requirements by Mobilize, where th
   <tr>
     <td>Create new user</td>
     <td>/user/create?username=jeroen</td>
-    <td>POST /users?username=jeroen</td>
+    <td>POST /users/jeroen</td>
     <td></td>
   </tr>
   <tr>
