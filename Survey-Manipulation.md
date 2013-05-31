@@ -310,12 +310,12 @@ Allows reading of survey responses with a variety of output formats and many dif
 * (o) end_date = Must be present if start_date is present; allows querying against a date range
 * (r) output_format = One of json-rows, json-columns, or csv.
 * (o) pretty_print = A boolean that if true will indent JSON output.
-* (o) prompt_id_list = Optional, but must be present if survey_id_list is not present. A comma separated list of prompt ids which must exist in the campaign being queried. urn:ohamge:special:all is also allowed.
+* (o) prompt_id_list = Optional, but must be present if survey_id_list is not present. A comma separated list of prompt ids which must exist in the campaign being queried. urn:ohmage:special:all is also allowed.
 * (o) privacy_state = If present, must be one of "private" or "shared". The output is dependent on the access-control rules governing the role of the logged-in user.
 * (o) sort_order = Controls the SQL ORDER BY clause: a comma separated list containing user, timestamp, survey in any order. 
 * (o) start_date = Optional, but must be present if end_date is present: allows querying against a date range.
 * (o) suppress_metadata = A boolean [true|false] to control whether the metadata section of the output will be returned.
-* (o) survey_id_list = Optional, but must be present if prompt_id_list is not present. A comma separated list of survey ids which must exist in the campaign being queried. urn:ohamge:special:all is also allowed.
+* (o) survey_id_list = Optional, but must be present if prompt_id_list is not present. A comma separated list of survey ids which must exist in the campaign being queried. urn:ohmage:special:all is also allowed.
 * (r) user_list = A comma separated list of usernames that must be valid for the campaign being queried. urn:ohmage:special:all is also allowed.
 * (o) return_id = A boolean indicating whether to return the primary key of the survey for client update/delete purposes. This parameter is only available for json-rows output.
 * (o) collapse = A boolean indicating whether to collapse duplicate results: this is most useful when asking the API to provide specific columns e.g., when you only want the a list of unique users to be returned. This will result in a new key in each "row" for json-rows and a new "column" in json-columns and csv output. The new "key" will be "count" and the new "column" will be "urn:ohmage:context:count".
