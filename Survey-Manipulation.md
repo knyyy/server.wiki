@@ -24,7 +24,7 @@ Campaign participants may upload surveys if the campaign in question is running.
 ## Input Parameters
 
 * (r) user = The username of the participant taking the survey.
-* (r) password = The hashed password of the participant taking the survey.
+* (r) password = The hashed password of the participant taking the survey (see: user/auth).
 <br />**OR**<br />
 * (r) auth_token = A previously generated, valid authentication token.
 
@@ -301,7 +301,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 
 ### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
-* (r) password = A password for the above user. 
+* (r) password = The hashed password of the participant taking the survey (see: user/auth).
 
 ### Additional Parameters
 * (r) campaign_urn = A valid campaign URN for the currently logged in user.
@@ -865,7 +865,7 @@ See the access rules for survey_response/read above.
 
 ### ... or User-Password Authentication
 * (r) user = A username of the user attempting to login
-* (r) password = A password for the above user. 
+* (r) password = The hashed password of the participant taking the survey (see: user/auth). 
 
 ### Additional Parameters
 * (r) client = A string representing the client.
