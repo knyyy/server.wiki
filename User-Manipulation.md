@@ -1,6 +1,7 @@
 <a name="top" />
 
 * <a href="#userCreate">User Create</a>
+* <a href="#userSetup">User Setup</a>
 * <a href="#userRead">User Read</a>
 * <a href="#userInfoRead">User Info Read</a>
 * <a href="#userStatsRead">User Stats Read</a>
@@ -53,6 +54,70 @@ Only users with admin capabilities may access this API.
 ### Success
     {
        "result" : "success",
+    }
+
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
+***
+# <a name="userSetup">User Setup</a>
+***
+
+## What does it do?
+Based on a user's personal information, creates a user if no existing user has the given personal information or returns the username and email address of the user with the given personal information. The new user will have the requesting user's email address as their own and has their personal information set to the given personal information.
+
+## URI
+    user/setup
+
+## Access Rules
+Only users with admin or the user_setup_privilege capabilities may access this API.
+
+## Input Parameters
+* (r) auth_token = Authentication token.
+* (r) client = A string representing the client.
+* (r) first_name = The user's first name.
+* (r) last_name = The user's last name.
+* (r) organization = The user's organization.
+* (r) personal_id = The user's personal ID.
+
+## Example POST
+    POST /app/user/setup HTTP/1.1
+     Host: dev.ohmage.org
+     Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
+     Content-Length: byte-length-of-content
+     Content-Type: application/x-www-form-urlencoded
+     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+   
+     auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
+     &first_name=Bob
+     &last_name=Builder
+     &organization=CanDoInc
+     &personal_id=1
+
+## cURL Example
+    curl -v -d "auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f&first_name=Bob&last_name=Builder&organization=CanDoInc&personal_id=1" http://localhost:8080/app/user/setup
+
+## Output Format
+
+### Success when a new user was created.
+    {
+       "result" : "success",
+       "data":{
+           "username":"some_username",
+           "password":"some_password"
+       }
+    }
+
+### Success when the user already existed.
+    {
+       "result" : "success",
+       "data":{
+           "username":"some_username",
+           "email_address":"some_email_address"
+       }
     }
 
 ### Failure
