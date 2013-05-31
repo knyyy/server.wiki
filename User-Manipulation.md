@@ -193,7 +193,9 @@ The search string is tokenized based on whitespace and respects double-quoted st
                     "admin" : <true | false, as literals not strings>,
                     "enabled" : <true | false, as literals not strings>,
                     "new_account" : <true | false, as literals not strings>,
-                    "can_create_campaigns" : <true | false, as literals not strings>
+                    "can_create_campaigns" : <true | false, as literals not strings>,
+                    "can_create_classes" : <true | false, as literals not strings>,
+                    "can_setup_users" : <true | false, as literals not strings>
             },
             "<Second user name>" : {
                 ...
@@ -246,7 +248,9 @@ Requesters may only use this API to query about their own data and relationships
         "data" : {
             "<requesting user's username>" : {
             "permissions": {
-            "can_create_campaigns" : true
+            "can_create_campaigns" : <true | false, as literals not strings>,
+            "can_create_classes" : <true | false, as literals not strings>,
+            "can_setup_users" : <true | false, as literals not strings>,
             "is_admin" : true
         },
         "campaigns" : { 
@@ -358,6 +362,8 @@ Only admins may access this API.
 * (o) enabled = [true | false] Whether or not this account should be enabled.
 * (o) new_account = [true | false] Whether or not the user must change their password before being able to use any of the APIs. The default is 'true'.
 * (o) campaign_creation_privilege = [true | false] Whether or not this account can create new campaigns. The default is based on how the system is currently configured.
+* (o) class_creation_privilege = [true | false] Whether or not this account can create new classes. The default is based on how the system is currently configured.
+* (o) user_setup_privilege = [true | false] Whether or not this account can setup users. The default is based on how the system is currently configured.
 * (o) delete_personal_info = [true | false] Whether or not all personal info (first name, last name, organization, personal ID) should be deleted.
 * (Ø) first_name = The user's first name.
 * (Ø) last_name = The user's last name.
