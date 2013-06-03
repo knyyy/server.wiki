@@ -284,6 +284,24 @@ A survey item can be any of the following.
     <th>Default</th>
   </tr>
   <tr>
+    <td>audio (only support in native ohmage)</td>
+    <td>An audio recording taken by the user at the time that the user was prompted.</td>
+    <td>A UUID that represents a distinct video clip. The video clip can be retrieve from the /app/audio/read URI.</td>
+    <td>
+     <table>
+        <tr>
+          <th>key</th>
+          <th>label</th>
+        </tr>
+        <tr>
+          <td>max_milliseconds</td>
+          <td>Maximum number of milliseconds allowed for the video clip.</td>
+        </tr></table>
+        Note: The maximum file size allowed is 300MB. If the audio clip exceeds the size limit, the prompt will fail and the app will ask the user to retake the audio. The failed audio clips will be saved in a local storage. Please note that uploading a large audio file may be slow and unreliable due to network outages or bad signal. Users may change their uploading configuration to use wifi only.   
+    </td>
+    <td>Not allowed.</td>
+  </tr>
+  <tr>
     <td>multi_choice</td>
     <td>A multiple-choice answer from the user.</td>
     <td>A JSONArray of keys representing the user's choices.</td>
