@@ -43,7 +43,7 @@ A campaign is defined as the following:
   <tr>
     <td>campaignUrn</td>
     <td>Every campaign in the system must have a unique URN, and it is best practice to name this in such a way that it can easily be traced back to the creator, for example: "urn:campaign:text:describing:author:version"</td>
-    <td>At 2.16 it is not optional when creating a campaign if the `campaign_urn` parameter is given; however, when the definition is returned, this field will be present.</td>
+    <td>Beginning with 2.16 it is now optional when creating a campaign if the `campaign_urn` parameter is given; however, when the definition is returned, this field will be present.</td>
   </tr>
   <tr>
     <td>campaignName</td>
