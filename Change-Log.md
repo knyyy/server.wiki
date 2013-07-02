@@ -1,5 +1,6 @@
 <a name="top" />
 
+* <a href="#2.16">2.16</a>
 * <a href="#2.15">2.15</a>
 * <a href="#2.14">2.14</a>
 * <a href="#2.13">2.13</a>
@@ -9,6 +10,24 @@
 * <a href="#2.9">2.9</a>
 
 -
+
+# <a name="2.16">2.16</a>
+* Configuration file
+    * The server now allows for a configuration file to exist at `/etc/ohmage.conf`.
+    * The format is based off of the internal, default configuration file at `web/WEB-INF/config/default.properties`
+* Removed the restriction that observer-stream data must have a timestamp in the past.
+* Added an audio prompt type.
+* Created a solution for allowing third-party applications to add a shim layer to make them OmH-compliant through ohmage and added a default implementation for RunKeeper.
+* Number prompts now allow decimal numbers for limits and their responses.
+* Updated the build to use Java 7.
+* Updated the connection pooler to Tomcat's database connection pooler. The libraries are included to help mitigate other servlet container issues.
+* Added a campaign masking feature to hide specific surveys and/or prompts from a user.
+* Added a class creation privilege.
+* Added a user setup API.
+* Documents can now be created with an application/x-www-form-urlencoded POST instead of only multipart/form-data POST.
+* Allow the campaign URN to be a parameter instead of part of the XML in campaign creation.
+* Fixed character encoding issues.
+* Created a system to allow invalid observer-stream data to be stored and returned, pseudo-anonymously, to the observer's creator to facilitate debugging of observers, streams, and their data generating applications.
 
 # <a name="2.15">2.15</a>
 * Connected the OmH write API to survey_response/read.
