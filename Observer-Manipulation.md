@@ -241,7 +241,7 @@ Allows a user to update an existing observer.
 
 The observer's ID cannot change and its version number must increase. Any streams that existed before may be removed, remain unchanged, or be updated as long as their version number increases. There is no concept of "renaming" a stream, so a stream with the same definition as a previous stream but with a different name is considered a completely different stream. Readers with this knowledge may correlate the data as needed. All previous versions of observers, streams, and their data will remain. For example, an observer with three streams, S1v1, S2v1, and S3v1, may be upgraded by removing S1, increasing the version of S2 to version 2, leaving S3 alone, and creating a new stream S4. The original observer will still exist as will the new observer; likewise, 5 streams will exist, S1v1, S2v1, S2v2, S3v1, and S4v1. S3v1 will belong to both versions of the observer.
 
-The only parameter, other than authentication and the client, is the definition of the new observer. The observer ID will be used to find and compare it to the latest version of the observer.
+Note: If a stream's version does not change but its definition does, the stream will not be updated and success will be returned (assuming no other errors).
 
 ## URI
     observer/update
