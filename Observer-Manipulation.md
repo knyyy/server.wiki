@@ -9,7 +9,6 @@
 
 ***
 # <a name="observerDefinition">Observer Definition</a>
-***
 
 ## Observer
 An observer is a set of streams that define sets of data collected. This is analogous to our campaigns, where a campaign defines an overall set of surveys for a user.
@@ -176,7 +175,6 @@ Presently, all of our observers are defined in XML and the schema of each compon
 
 ***
 # <a name="observerCreation">Observer Creation</a>
-***
 
 ## What does it do?
 Allows a user to create a new observer.
@@ -229,7 +227,6 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 ***
 # <a name="observerUpdate">Observer Update</a>
-***
 
 ## What does it do?
 Allows a user to update an existing observer.
@@ -286,7 +283,6 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 ***
 # <a name="streamUpload">Stream Upload</a>
-***
 
 ## What does it do?
 Uploads a set of data points for a user. All of the points must belong to the same observer but may belong to any of the streams and any of those streams' versions associated with that observer. The idea is that a data point is first associated with an observer, to which all of the data points in a single upload must belong. Then, it is associated with a stream for any version of that observer. Then, it is associated with a specific version of that stream, which defines a specific schema.
@@ -382,7 +378,6 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 ***
 # <a name="streamRead">Stream Read</a>
-***
 
 ## What does it do?
 Reads the contents of a stream. For now, we only allow a single stream's data to be read at a time. The reason for this is that all of the parameters are specific to each stream read, so allowing multiple streams to be read simultaneously would require that the stream ID, stream version, and column list would need to be duplicated for each stream.
