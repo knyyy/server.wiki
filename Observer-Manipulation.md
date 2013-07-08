@@ -1,10 +1,5 @@
 <a name="top" />
 
-# <font color="red">Experimental</font>
-This feature is still experimental. Its definition may change at any time, without notice, and the data collected by it may be deleted on the development machines at any time.
-
-***
-
 # Table of Contents
 * <a href="#observerDefinition">Observer Definition</a>
 * <a href="#observerCreation">Observer Creation API</a>
