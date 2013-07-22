@@ -139,14 +139,14 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 <a href="#top">Back to Top</a>
 
 ***
-# <a name="documentContentsRead">Document Contents Read</a>
+# <a name="documentContentsRead">Document Read Contents</a>
 ***
 
 ## What does it do?
 Allows users to retrieve the contents of documents stored in the system.
 
 ## URI
-    document/contents/read
+    document/read/contents
 
 ## Access Rules
 The requesting user must be associated with the document in some capacity, either directly linked to the user or directly linked to a class or campaign to which the user is a member. Or, the requesting user needs to be an admin.
@@ -169,7 +169,7 @@ The requesting user must be associated with the document in some capacity, eithe
       &document_id=the-document's-unique-identifier
 
 ## cURL Example
-    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&document_id=a08e5e75-7720-41e5-b418-50c21117eaeb&client=curl" http://localhost:8080/app/document/contents/read
+    curl -v -d "auth_token=808e5e75-7720-41e5-b418-50c21117eaeb&document_id=a08e5e75-7720-41e5-b418-50c21117eaeb&client=curl" http://localhost:8080/app/document/read/contents
 
 ## Output Format
    
