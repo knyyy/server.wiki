@@ -420,10 +420,9 @@ Allows users to change their passwords. Admins also have access to this API for 
 Admins may change passwords on behalf of other users. All other users may only change their own password.
 
 ## Input Parameters
-* (r) auth_token = The logged-in user's authentication token.
-* (r) client = A short description of the client making the request.
 * (r) user = Username
 * (r) password = Plaintext password
+* (r) client = A short description of the client making the request.
 * (r) new_password = New password
 * (o) username = The username of the user whose password you wish to change. Only admins may use this parameter.
 
@@ -433,7 +432,6 @@ Admins may change passwords on behalf of other users. All other users may only c
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
      Content-Length: byte-length-of-content
      Content-Type: application/x-www-form-urlencoded
-     Cookie: auth_token=dff783ce-cf1a-4cc8-b750-dee774a82e6f
     
       username=joe.bob
       &password=my.password
