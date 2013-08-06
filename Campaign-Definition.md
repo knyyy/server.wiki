@@ -230,6 +230,9 @@ A survey item can be any of the following.
 </table>
 
 ### <a name="repeatableSet">Repeatable Set</a>
+
+**Note that this feature is not supported in the native Android app.**
+
 <table border="1">
   <tr>
     <th>Name</th>
