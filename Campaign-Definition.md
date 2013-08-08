@@ -543,11 +543,9 @@ A condition is defined as follows:
 </table>
 You may alter the grammar on your installation by editing the condition grammar, condition/condition-grammar.jj, and running the Ant build target "condition-grammar". This will generate the condition grammar with a small set of instructions on how to apply it to the existing code and why that is not done automatically.
 
--
+## <a name="unusedElements">Unused Elements</a>
 
-## <a name="condition">Unused Elements</a>
-
-These are elements that the server allows to be uploaded as part of a campaign XML file, but they are not used in the "official" ohmage phone or front end applications.
+These are elements that the server allows to be uploaded as part of a campaign XML file, but they are not used in the "official" ohmage phone or front end applications. These elements are not included in the above documentation, but you may encounter example XML files with them (e.g., in the [ohmageConfiguration](https://github.com/ohmage/ohmageConfiguration) repository).
 
 * campaign/serverUrl
 * survey/introText
@@ -558,7 +556,7 @@ These are elements that the server allows to be uploaded as part of a campaign X
 * prompt/displayType
 * prompt/abbreviatedText
 
-If you are writing your own ohmage client, you may add additional elements to the XML.
+If you are writing your own ohmage client, you may add additional elements to the XML and the server will not reject the XML.
 
 # <a name="examples">Examples</a>
 Here is an example XML for the "Sleep Campaign":
