@@ -9,6 +9,7 @@
         * <a href="#repeatableSet">Repeatable Set</a>
     * <a href="#promptTypes">Prompt Types</a>
     * <a href="#condition">Condition</a>
+    * <a href="#unusedElements">Unused Elements</a>
 * <a href="#examples">Examples</a>
 * <a href="#notes">Notes</a>
 
