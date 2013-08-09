@@ -28,6 +28,8 @@ Only users with their campaign creation privilege set to true can create campaig
 * (r) class_urn_list = A comma-separated list of classes that already exist in the system and that the currently logged in user is a member of.
 * (r) xml = An XML file that defines the campaign.
 * (o) description = A description of the campaign.
+* (o) campaign_urn = The URN for this new campaign. This may be a parameter instead of in the XML, but if it is in both places it must match exactly.
+* (o) campaign_name = The name for this new campaign. This may be a parameter instead of in the XML, but if it is in both places it must match exactly.
 
 ## Example POST
     POST /app/campaign/create HTTP/1.1
