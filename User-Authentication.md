@@ -5,9 +5,7 @@
 * <a href="#expireToken">Expire Token</a>
 * <a href="#whoAmI">Who Am I</a>
 
-***
 # <a name="statelessAuthentication">Stateless Authentication</a>
-***
 
 ## What does it do?
 Allows one-time authenticated access for initial mobile application logins. Returns the user's hashed password if authentication is successful.
@@ -47,11 +45,9 @@ Anyone may access this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="statefulAuthentication">Stateful Authentication</a>
-***
 
 ## What does it do?
 Generates an authentication token that can be used across multiple client requests. The duration of the authentication token is determined by server configuration. All API requests to the ohmage server must be authenticated. The authentication token serves as a stateful proxy in lieu of having to store sensitive user information in a browser cookie.
@@ -91,9 +87,9 @@ Anyone may access this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="expireToken">Expire Token</a>
-***
 
 ## What does it do?
 Expires an authentication token.
@@ -130,9 +126,7 @@ Anyone may access this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
 # <a name="whoAmI">Who Am I</a>
-***
 
 ## What does it do?
 Allows a client with an auth token to determine who the currently logged-in user is.
@@ -169,3 +163,5 @@ Anyone may access this API.
 ### Failure
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">↑ Back to Top</a>
