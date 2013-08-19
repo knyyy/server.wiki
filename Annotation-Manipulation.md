@@ -7,9 +7,7 @@
 * <a href="#annotationUpdate">Annotation Update</a>
 * <a href="#annotationDelete">Annotation Delete</a>
 
-***
 # <a name="surveyResponseAnnotationCreate">Survey Response Annotation Create</a>
-***
 
 ## What does it do?
 Allows users to create annotations on survey responses.
@@ -57,9 +55,9 @@ Campaign supervisors may create survey response annotations for all participants
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="surveyResponseAnnotationRead">Survey Response Annotation Read</a>
-***
 
 ## What does it do?
 Allows supervisors in campaigns to read their annotations on participant survey responses.
@@ -122,9 +120,9 @@ Campaign supervisors may read their own annotations on survey responses.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="promptResponseAnnotationCreate">Prompt Response Annotation Create</a>
-***
 
 ## What does it do?
 Allows users to create annotations on prompt responses.
@@ -176,9 +174,9 @@ Campaign supervisors may create prompt response annotations for all participants
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="promptResponseAnnotationRead">Prompt Response Annotation Read</a>
-***
 
 ## What does it do?
 Allows supervisors in campaigns to read their annotations on participant prompt responses.
@@ -245,9 +243,9 @@ Campaign supervisors may read their own annotations on prompt responses.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="annotationUpdate">Annotation Update</a>
-***
 
 ## What does it do?
 Allows users to update annotation text for a specific annotation.
@@ -294,9 +292,9 @@ Campaign supervisors may update their own annotations. Admins may update any ann
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="annotationDelete">Annotation Delete</a>
-***
 
 ## What does it do?
 Allows users to delete a specific annotation.
@@ -336,3 +334,5 @@ Campaign supervisors may delete their own annotations. Admins may delete any ann
 #### Failure
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">↑ Back to Top</a>
