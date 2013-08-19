@@ -7,9 +7,7 @@
 * <a href="#mobilityReadAggregate">Mobility Read - Aggregate</a>
 * <a href="#mobilityDatesRead">Mobility Dates Read</a>
 
-***
 # <a name="mobilityUpload">Mobility Upload</a>
-***
 
 ## What does it do?
 Allows users to upload mobility data to the system. Mobility data is not attached to a campaign or a class.
@@ -170,11 +168,9 @@ A JSON Array of JSON Objects of the form <tt>[{"x":0.0,"y":0.0,"z":0.0}, ...]</t
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="mobilityRead">Mobility Read</a>
-***
 
 ## What does it do?
 Allows users to read mobility data.
@@ -280,11 +276,9 @@ The following is an example output where the following keys were given, "mobilit
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="mobilityReadCsv">Mobility Read - CSV</a>
-***
 
 ## What does it do?
 Allows users to read mobility data and has it returned as a CSV file.
@@ -333,12 +327,6 @@ Mobility data is private to the user uploading the data. There is a configuratio
 ## Output Format
 ### Success
 The HTTP response will contain a CSV file where the first row is the column names separated by a comma and the subsequent rows, if any, are the actual data corresponding to their respective columns.
-
-### Failure
-
-See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
-
-<a href="#top">Back to Top</a>
 
 ## <a name="mobilityReadColumns">Columns</a>
 <table>
@@ -520,9 +508,13 @@ See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for 
 
 * The mode may be "ERROR" meaning that any of the data in the sensor data fields may not be available and that the classification information will definitely be missing. Whenever any data is missing, its corresponding key will be omitted.
 
-***
+### Failure
+
+See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
+
+<a href="#top">Back to Top</a>
+
 # <a name="mobilityReadChunked">Mobility Read Chunked</a>
-***
 
 ## What does it do?
 Allows users to read a "chunked" version of mobility data over a date range. Mobility data is aggregated into ten-point chunks where the count of the mobility modes is returned in each chunk.
@@ -619,11 +611,9 @@ TODO - need to verify the modes allowed in the object -- we used to have an INVA
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="mobilityReadAggregate">Mobility Read Aggregate</a>
-***
 
 ## What does it do?
 Allows users to read the Mobility data and have it aggregate the number of milliseconds per mode for a given duration over a date range. The user specifies a date range of Mobility data. Then, they specify a "chunk duration" in terms of days. Then, the data is "chunked" by starting at the start date, creating a chunk of the number of days, and then creating new chunks where the last chunk left off until it reaches the end date. This is in contrast to mobility/read/chunked, where a new chunk is based on the date and time of the first point in the chunk. For each chunk, it counts the number of milliseconds for each mode. If two points are separated by less than 6 minutes, the time between the points is all considered to be the same made as the latter of the two points. If a point doesn't have another point within 6 minutes before it, then the duration for that point is exactly one minute.
@@ -708,11 +698,9 @@ The output contains the standard <tt>result</tt> element along with a JSON Array
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="mobilityDatesRead">Mobility Dates Read</a>
-***
 
 ## What does it do?
 Allows users to read the dates on which they uploaded Mobility data.
@@ -774,4 +762,4 @@ The output is a JSON object with two keys. One will always be "result", and its 
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
