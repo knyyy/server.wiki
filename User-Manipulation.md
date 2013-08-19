@@ -9,9 +9,7 @@
 * <a href="#userChangePassword">User Change Password</a>
 * <a href="#userDelete">User Delete</a>
 
-***
 # <a name="userCreate">User Create</a>
-***
 
 ## What does it do?
 Creates a new user in the system. The user will have the capabilities as described by the input parameters.
@@ -60,11 +58,9 @@ Only users with admin capabilities may access this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userSetup">User Setup</a>
-***
 
 ## What does it do?
 Based on a user's personal information, creates a user if no existing user has the given personal information or returns the username and email address of the user with the given personal information. The new user will have the requesting user's email address as their own and has their personal information set to the given personal information.
@@ -124,11 +120,9 @@ Only users with admin or the user_setup_privilege capabilities may access this A
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userRead">User Read</a>
-***
 
 ## What does it do?
 Returns a list of users belonging to the query criteria described by the input parameters.
@@ -208,11 +202,9 @@ The search string is tokenized based on whitespace and respects double-quoted st
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userInfoRead">User Info Read</a>
-***
 
 ## What does it do?
 Returns detailed user information regarding the logged-in user's permissions in the system and their association with classes and campaigns.
@@ -279,11 +271,9 @@ Requesters may only use this API to query about their own data and relationships
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userStatsRead">User Stats Read</a>
-***
 
 ## What does it do?
 Returns the following statistics about a user: hours since last survey upload, hours since last mobility upload, past day percent successful survey location updates, past day percent successful mobility location updates. The 'user' must be part of the 'campaign'. Also, the 'user' must be either the user that generated the 'auth_token' and the campaign must be running, or they must be a supervisor in the 'campaign'.
@@ -339,11 +329,9 @@ See the access rules for [survey_response/read](https://github.com/cens/ohmageSe
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userUpdate">User Update</a>
-***
 
 ## What does it do?
 Allows updates to user information.
@@ -404,11 +392,9 @@ Only admins may access this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userChangePassword">User Change Password</a>
-***
 
 ## What does it do?
 Allows users to change their passwords. Admins also have access to this API for any user.
@@ -452,11 +438,9 @@ Admins may change passwords on behalf of other users. All other users may only c
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userDelete">User Delete</a>
-***
 
 ## What does it do?
 Deletes users. 
@@ -496,4 +480,4 @@ Only admins may delete users.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
