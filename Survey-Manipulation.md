@@ -6,9 +6,7 @@
 * <a href="#surveyResponseDelete">Survey Response Delete</a>
 * <a href="#surveyResponseFunctionRead">Survey Response Function Read</a>
 
-***
 # <a name="surveyUpload">Survey Upload</a>
-***
 
 ## What does it do?
 Allows survey responses for a particular campaign to be uploaded to the system. The content type must be multipart/form-data.
@@ -244,11 +242,9 @@ When a prompt is not displayed because of a condition evaluating to false, the s
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="surveyResponseRead">Survey Response Read</a>
-***
 
 ## What does it do?
 Allows reading of survey responses with a variety of output formats and many different ways of controlling the items present in the response. 
@@ -747,11 +743,9 @@ leads to the following output.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="surveyResponseUpdatePrivacyState">Survey Response Update Privacy State</a>
-***
 
 ## What does it do?
 Allows users with the appropriate permissions to change the privacy state of survey responses.
@@ -796,11 +790,9 @@ Campaign **participants** may update the privacy state of their own survey respo
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="surveyResponseDelete">Survey Response Delete</a>
-***
 
 ## What does it do?
 Allows users with the appropriate permissions to delete survey responses.
@@ -843,11 +835,9 @@ Campaign **participants** may delete their own survey responses. Campaign **supe
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="surveyResponseFunctionRead">Survey Response Function Read</a>
-***
 
 ## What does it do?
 Allows users with the appropriate permissions to read aggregate data about survey responses. The API takes an id parameter that tells the system which function to perform on the data.
@@ -1022,4 +1012,4 @@ As a final example, if both "survey_id" and "date" were given for the privacy_st
     }
 This means that there were, again, a total of 7 survey responses for the given campaign and that 3 of them are private and 4 of them are shared. Also, again, 2 of them are from survey "survey1" and 5 of them are from survey "survey2". We can also see that several of them were taken on the same day, but because their privacy state and/or survey ID are different they aren't put in the same bucket.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
