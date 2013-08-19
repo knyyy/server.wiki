@@ -4,9 +4,7 @@
 * <a href="#imageRead">Image Read</a>
 * <a href="#imageBatchRead">Image Batch Read</a>
 
-***
 # <a name="accessRules">Access Rules</a>
-***
 
 All of the images have the same access rules, but the data returned will vary from API to API.
 
@@ -45,9 +43,7 @@ All of the images have the same access rules, but the data returned will vary fr
 
 </table>
 
-***
 # <a name="imageRead">Image Read</a>
-***
 
 ## What does it do?
 Allows users to read image data. This can be made with a HTTP GET or POST call.
@@ -96,11 +92,9 @@ The requested image is returned in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="imageBatchRead">Image Batch Read</a>
-***
 
 ## What does it do?
 Allows users to read image data.
@@ -167,4 +161,4 @@ A ZIP file is returned.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
