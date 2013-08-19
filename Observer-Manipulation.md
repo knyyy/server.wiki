@@ -7,7 +7,6 @@
 * <a href="#streamUpload">Stream Upload API</a>
 * <a href="#streamRead">Stream Read API</a>
 
-***
 # <a name="observerDefinition">Observer Definition</a>
 
 ## Observer
@@ -173,7 +172,8 @@ Presently, all of our observers are defined in XML and the schema of each compon
         </stream>
     </observer>
 
-***
+<a href="#top">↑ Back to Top</a>
+
 # <a name="observerCreation">Observer Creation</a>
 
 ## What does it do?
@@ -223,9 +223,8 @@ OR
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="observerUpdate">Observer Update</a>
 
 ## What does it do?
@@ -279,9 +278,8 @@ OR
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="streamUpload">Stream Upload</a>
 
 ## What does it do?
@@ -374,9 +372,8 @@ Success indicates that the server successfully read and understood the parameter
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="streamRead">Stream Read</a>
 
 ## What does it do?
@@ -458,4 +455,4 @@ OR
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
