@@ -6,9 +6,7 @@
 * <a href="#documentUpdate">Document Update</a>
 * <a href="#documentDelete">Document Delete</a>
 
-***
 # <a name="documentCreate">Document Create</a>
-***
 
 ## What does it do?
 Allows users to upload documents (files) to the system.
@@ -64,11 +62,9 @@ Also, one or both of the following must be present. They are each a list of URN-
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="documentInformationRead">Document Information Read</a>
-***
 
 ## What does it do?
 Allows users to view information (metadata) about documents stored in the system. It may be that a user is both directly associated with a document and associated with the same document through a class or campaign. If so and personal_documents is set to false, this API will still return the document and your personal role with the document as well as the campaign's and/or class' role with the document.
@@ -136,11 +132,9 @@ Note: 'personal_documents' is no longer required. This a change that supports ba
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="documentContentsRead">Document Read Contents</a>
-***
 
 ## What does it do?
 Allows users to retrieve the contents of documents stored in the system.
@@ -180,11 +174,9 @@ The requested document is returned in the HTTP stream
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="documentUpdate">Document Update</a>
-***
 
 ## What does it do?
 Allows users to retrieve the contents of documents stored in the system.
@@ -263,11 +255,9 @@ Or
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="documentDelete">Document Delete</a>
-***
 
 ## What does it do?
 Allows users to delete documents stored in the system.
@@ -310,4 +300,4 @@ The user must be an admin, an owner either directly or though a campaign or clas
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
