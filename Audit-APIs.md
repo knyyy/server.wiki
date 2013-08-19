@@ -2,9 +2,7 @@
 
 * <a href="#auditRead">Audit Read</a>
 
-***
 # <a name="auditRead">Audit Read</a>
-***
 
 ## What does it do?
 Allows users to read audit data. Audit data is composed of metadata regarding all requests made to ohmage.
