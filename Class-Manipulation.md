@@ -8,10 +8,7 @@
 * <a href="#classRosterUpdate">Class Roster Update</a>
 * <a href="#classDelete">Class Delete</a>
 
-
-***
 # <a name="classCreate">Class Create</a>
-***
 
 ## What does it do?
 Creates classes (groups of users).
@@ -55,11 +52,9 @@ Only admins may create classes.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classRead">Class Read</a>
-***
 
 ## What does it do?
 Returns class names, descriptions and users for one or many classes.
@@ -124,11 +119,9 @@ Admins can read all class information in the system. Privileged users can see al
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classRosterRead">Class Roster Read</a>
-***
 
 ## What does it do?
 Returns a CSV text file containing newline-separated lists of users associated with the provided class URNs.
@@ -171,11 +164,9 @@ The user must be an admin or must be privileged in each of the classes they are 
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classSearch">Class Search</a>
-***
 
 ## What does it do?
 This API is designed for administrators to allow them to read all of the information about any class. If none of the optional parameters that limit the results are given, then all information about all classes will be returned. Great power, great responsibility. **Deprecated.**
@@ -245,11 +236,9 @@ Only admins may use this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classUpdate">Class Update</a>
-***
 
 ## What does it do?
 Allows classes to be modified. Users may be added or removed and the class metadata (name and description) may be modified.
@@ -298,11 +287,9 @@ Admins may perform any update operation on a class. Privileged class users may p
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classRosterUpdate">Class Roster Update</a>
-***
 
 ## What does it do?
 Allows the list of users that belong to a class to be updated. The class rosters are CSV files where each line must be of the form: `<Existing class URN>,<Existing username>,<Valid class role>`
@@ -344,11 +331,9 @@ Only admins may update class rosters.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="classDelete">Class Delete</a>
-***
 
 ## What does it do?
 Removes a class from the system.
@@ -389,4 +374,4 @@ Only admins may delete classes.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
