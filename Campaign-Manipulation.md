@@ -6,10 +6,7 @@
 * <a href="#campaignUpdate">Campaign Update</a>
 * <a href="#campaignDelete">Campaign Delete</a>
 
-
-***
 # <a name="campaignCreate">Campaign Create</a>
-***
 
 ## What does it do?
 Creates campaigns. 
@@ -60,11 +57,9 @@ Only users with their campaign creation privilege set to true can create campaig
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="campaignRead">Campaign Read</a>
-***
 
 ## What does it do?
 Reads campaigns. 
@@ -187,11 +182,9 @@ Any user that has been associated with a campaign can read a campaign. A user be
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="campaignSearch">Campaign Search</a>
-***
 
 ## What does it do?
 This API is intended for administrators to view any information about any of the campaigns in the system. If all of the optional parameters are missing, then all of the information about all of the campaigns in the system is returned. With great power comes great responsibility.
@@ -278,11 +271,9 @@ Admin access only.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="campaignUpdate">Campaign Update</a>
-***
 
 ## What does it do?
 Updates campaigns.
@@ -342,11 +333,9 @@ Updates campaigns.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="campaignDelete">Campaign Delete</a>
-***
 
 ## What does it do?
 Deletes campaigns.
@@ -386,4 +375,4 @@ Deletes campaigns.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
