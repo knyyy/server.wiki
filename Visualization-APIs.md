@@ -11,14 +11,12 @@ The out-of-the-box visualization APIs dispatch to opencpu in order to generate s
 * <a href="#scatterPlotViz">Scatter Plot Visualization</a>
 * <a href="#2dDensityViz">2D Density Visualization</a>
 
-***
 # <a name="surveyResponseCountViz">Survey Response Count Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey within a particular campaign.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/sharedresponseplot.png" />
+<img src="https://web.ohmage.org/ohmage/sharedresponseplot.png" />
 
 ## URI
     /viz/survey_response_count/read
@@ -64,16 +62,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="surveyResponseCountByPrivacyStateViz">Survey Response Count by Privacy State Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey by privacy state within a particular campaign.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/privatesharedplot.png" />
+<img src="https://web.ohmage.org/ohmage/privatesharedplot.png" />
 
 ## URI
     viz/survey_responses_privacy_state/read
@@ -121,16 +117,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="surveyResponseCountByPrivacyStateTimeSeriesViz">Survey Response Count by Privacy State Time Series Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing the number of survey responses for each survey within a particular campaign as a time series.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/countbyprivacystateplot.png" />
+<img src="https://web.ohmage.org/ohmage/countbyprivacystateplot.png" />
 
 ## URI
     viz/survey_responses_privacy_state_time/read
@@ -176,16 +170,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a>  
 
-***
 # <a name="promptDistributionViz">Prompt Distribution Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing a count of prompt responses for an individual prompt.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/distributionplot.png" />
+<img src="https://web.ohmage.org/ohmage/distributionplot.png" />
 
 ## URI
     viz/prompt_distribution/read
@@ -234,18 +226,16 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="promptTimeSeriesViz">Prompt Time Series Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing a time series of prompt responses for an individual prompt.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/snackcost.png" />
+<img src="https://web.ohmage.org/ohmage/snackcost.png" />
 <br />
-<img src="http://lecs.cs.ucla.edu/ohmage/whythissnack.png" /> 
+<img src="https://web.ohmage.org/ohmage/whythissnack.png" /> 
 
 ## URI
     viz/prompt_timeseries/read
@@ -295,16 +285,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="userTimeSeriesViz">User Time Series Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing a time series of a single user's prompt responses for an individual prompt.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/userplot.png" />
+<img src="https://web.ohmage.org/ohmage/userplot.png" />
 
 ## URI
     viz/user_timeseries/read
@@ -353,16 +341,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="scatterPlotViz">Scatter Plot Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing a scatter plot of two different prompts.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/scatter.png" />
+<img src="https://web.ohmage.org/ohmage/scatter.png" />
 
 ## URI
     viz/scatter_plot/read
@@ -411,16 +397,14 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
 
-***
 # <a name="2dDensityViz">2D Density Visualization</a>
-***
 
 ## What does it do?
 Returns a PNG image showing a 2D density plot of two different prompts. The plot below contains the same data as the scatter plot example above.
 
-<img src="http://lecs.cs.ucla.edu/ohmage/2ddensity.png" />
+<img src="https://web.ohmage.org/ohmage/2ddensity.png" />
 
 ## URI
     viz/2d_density/read
@@ -469,4 +453,4 @@ The requested plot is returned as an PNG image in the HTTP stream.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a> 
+<a href="#top">↑ Back to Top</a> 
