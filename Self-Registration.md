@@ -5,9 +5,7 @@
 * <a href="#userActivation">User Activation</a>
 * <a href="#userPasswordReset">Password Reset</a>
 
-***
 # <a name="registrationRead">Registration Read</a>
-***
 
 ## What does it do?
 This API should be used to get the Terms of Service if they are going to be displayed to the user as well as the public key for the ReCaptcha widget.
@@ -45,11 +43,9 @@ Anyone may call this API.
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userRegistration">User Registration</a>
-***
 
 ## What does it do?
 This creates a new, disabled account. The account must then be activated via <a href="#userActivation">user/activation</a>.
@@ -96,11 +92,9 @@ Along with the success result, the user will receive an email at the supplied em
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userActivation">User Activation</a>
-***
 
 ## What does it do?
 Activates an account that was recently registered. Users have a limited time to click the activation link before their activation request is no longer valid.
@@ -137,11 +131,9 @@ Anyone may call this API, and it is expected that the caller is doing so from a 
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
 
-***
 # <a name="userPasswordReset">Password Reset</a>
-***
 
 ## What does it do?
 Given a username and email address, this will reset the user's password. If the username and email address match, an email with a new, temporary password will be sent to the user. The next time they attempt to login with that password, it will prompt them to change it. If the user doesn't exist or the email address and username don't match up, "success" will still be returned because this call doesn't require authentication, and we don't want someone to be able to spam out server for email addresses.
@@ -180,4 +172,4 @@ Anyone may call this API. The username must match a user's username exactly, but
 
 See the [error page](https://github.com/cens/ohmageServer/wiki/Error-Codes) for a description of error codes and their associated descriptions.
 
-<a href="#top">Back to Top</a>
+<a href="#top">↑ Back to Top</a>
