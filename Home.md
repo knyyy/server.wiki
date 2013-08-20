@@ -1,0 +1,1 @@
+This is the future landing page for the wiki.
