@@ -83,7 +83,7 @@
 
 <tr>
 <td><a href="https://github.com/ohmage/server/wiki/Visualization-APIs">Visualization APIs</a></td>
-<td>ohmage can dispatch to [OpenCPU](https://public.opencpu.org/), which can generate visualizations of survey data.</td>
+<td>ohmage can dispatch to <a href="https://public.opencpu.org/">OpenCPU</a>, which can generate visualizations of survey data.</td>
 </tr>
 
 </table>
