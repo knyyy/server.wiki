@@ -33,7 +33,7 @@
 
 <tr>
 <td><a href="https://github.com/ohmage/server/wiki/Class-Manipulation">Class Manipulation</a></td>
-<td>CRUD operations on classes. A class is a group of typed users to control data access.</td>
+<td>CRUD operations on classes. A class is a group of users with data access types.</td>
 </tr>
 
 <tr>
