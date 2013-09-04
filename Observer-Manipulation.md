@@ -305,7 +305,7 @@ OR
 * (r) client = A description of the client making the call.
 * (r) observer_id = The unique identifier for this observer.
 * (r) observer_version = The current version of this observer that is being used to generate this data. This is required as it is needed for the stream/read API. If a maintainer were to update an observer but not modify one of the existing streams, then, without this parameter, it would be impossible to facilitate stream/read's "observer_version" parameter which allows a caller to limit the data to only those points after the change.
-* (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>.
+* (r) data = The data to be uploaded. This have the format described <a href="#streamUploadDataFormat">below</a>. Character encoding is a tricky thing. The server should be able to handle UTF-16, but may only support UTF-8. When in doubt, make sure characters with a code greater than 127 be translated into their \uXXXX counterpart.
 * (o) opt_in = If, and only if, given and true, any invalid points in the data will be pseudo-anonymized and stored such that the creator of the observer can retrieve them for debugging purposes.
 
 ## <a name="streamUploadDataFormat">Data Format</a>
