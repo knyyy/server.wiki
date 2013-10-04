@@ -182,7 +182,7 @@ Only admins may use this API.
 * (r) client = A string representing the client.
 * (o) class_urn = A partial class URN limiting the results to only those classes whose URN contains this value.
 * (o) class_name = A partial class name limiting the results to only those classes whose name contains this value.
-* (o) description = A partial class description limiting the results to only those classes whose description contains this value.
+* (o) description = A partial class description limiting the results to only those classes whose description contains this value. **Note**: If the value is an empty string, this will search for all classes with a description. In other words, if a class never provided a description and this value is an empty string, that class will not be returned.
 
 ## Example POST
     POST /app/class/search HTTP/1.1
