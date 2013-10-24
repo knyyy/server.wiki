@@ -349,8 +349,8 @@ A survey item can be any of the following.
   </tr>
   <tr>
     <td>number</td>
-    <td>A whole number.</td>
-    <td>A long value.</td>
+    <td>A whole or decimal number.</td>
+    <td>A number value.</td>
     <td>
       <table>
         <tr>
@@ -364,8 +364,12 @@ A survey item can be any of the following.
         <tr>
           <td>max</td>
           <td>The maximum value allowed for the prompt's response.</td>
+        </tr>
+        <tr>
+          <td>wholeNumber</td>
+          <td>If set to true, only whole numbers will be allowed.</td>
         </tr></table></td>
-    <td>Any whole number that is greater than or equal to the min and less than or equal to the max.</td>
+    <td>Any number that is greater than or equal to the min and less than or equal to the max.</td>
   </tr>
   <tr>
     <td>photo</td>
