@@ -4,7 +4,7 @@
 * <a href="#definition">Definition</a>
     * <a href="#campaign">Campaign</a>
     * <a href="#surveyItem">Survey Item</a>
-        * <a href="#message">Message</a>
+        * <a href="#message">Message (currently not supported by ohmage mwf app)</a>
         * <a href="#prompt">Prompt</a>
         * <a href="#repeatableSet">Repeatable Set (currently not supported by our Android app)</a>
     * <a href="#promptTypes">Prompt Types</a>
