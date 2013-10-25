@@ -366,8 +366,8 @@ A survey item can be any of the following.
           <td>The maximum value allowed for the prompt's response.</td>
         </tr>
         <tr>
-          <td>wholeNumber</td>
-          <td>If set to true, only whole numbers will be allowed.</td>
+          <td>wholeNumber (optional)</td>
+          <td>If set to false, decimal numbers will be allowed. This feature is only available in the native Androind app version 2.16</td>
         </tr></table></td>
     <td>Any number that is greater than or equal to the min and less than or equal to the max.</td>
   </tr>
