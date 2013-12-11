@@ -324,7 +324,7 @@ A survey item can be any of the following.
         <tr>
           <td>A whole number value representing this choice's key.</td>
           <td>The label to show to the user for this choice.</td>
-          <td>An arbitrarily assigned whole number representing the "value" of this choice.</td>
+          <td>An arbitrarily assigned number representing the "value" of this choice.</td>
         </tr>
       </table></td>
     <td>A comma-separated list of keys where each key must be defined above.</td>
@@ -343,7 +343,7 @@ A survey item can be any of the following.
         <tr>
           <td>A whole number value representing this choice's key.</td>
           <td>The label to show to the user for this choice.</td>
-          <td>An arbitrarily assigned whole number representing the "value" of this choice.</td>
+          <td>An arbitrarily assigned number representing the "value" of this choice.</td>
         </tr></table></td>
     <td>A comma-separated list of keys where each key must be defined above. Because the keys for user-generated choices are random, it is not possible to make that a default choice.</td>
   </tr>
@@ -441,7 +441,7 @@ A survey item can be any of the following.
         <tr>
           <td>A whole number value representing this choice's key.</td>
           <td>The label to show to the user for this choice.</td>
-          <td>An arbitrarily assigned whole number representing the "value" of this choice.</td>
+          <td>An arbitrarily assigned number representing the "value" of this choice.</td>
         </tr>
       </table></td>
     <td>A key from the list above.</td>
@@ -460,7 +460,7 @@ A survey item can be any of the following.
         <tr>
           <td>A whole number value representing this choice's key.</td>
           <td>The label to show to the user for this choice.</td>
-          <td>An arbitrarily assigned whole number representing the "value" of this choice.</td>
+          <td>An arbitrarily assigned number representing the "value" of this choice.</td>
         </tr>
       </table></td>
     <td>A key from the list above. Because the keys for user-generated choices are random, it is not possible to make that a default choice.</td>
