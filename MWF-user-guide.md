@@ -1,6 +1,9 @@
 #GUIDE TO OHMAGE MWF for iPHONE
 
-Add video guides here: 
+Full video tutorials are also available for [Ohmage 2.16][yt216] for Android and for [Ohmage MWF][ytmwf] for iPhone. 
+
+   [yt216]: http://youtu.be/tYtbgQvzmvg
+   [ytmwf]: http://youtu.be/ZJ1GAp2jtZY 
 
 ##This is your Ohmage Dashboard. 
 
