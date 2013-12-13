@@ -2,7 +2,10 @@ OHMAGE MWF for iPhone FAQ
 
 Following are several Frequently Asked Questions about Ohmage MWF for iPhone. 
 
-Add video guides here: 
+Full video tutorials are also available for [Ohmage 2.16][yt216] for Android and for [Ohmage MWF][ytmwf] for iPhone. 
+
+   [yt216]: http://youtu.be/tYtbgQvzmvg
+   [ytmwf]: http://youtu.be/ZJ1GAp2jtZY
 
 * What is Ohmage?
    * Ohmage is a data collection application that allows for both the passive and active capture of data via a smart phone’s internal sensing mechanisms as well as through a user’s participation in various surveys.
