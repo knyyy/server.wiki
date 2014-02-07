@@ -488,7 +488,7 @@ A survey item can be any of the following.
   </tr>
   <tr>
     <td>timestamp</td>
-    <td>A moment in time by a user down to the second granularity.</td>
+    <td>A moment in time by a user down to the second granularity. the timestamp includes both date and time.</td>
     <td>An ISO-8601 timestamp.</td>
     <td>None.</td>
     <td>Not allowed.</td>
