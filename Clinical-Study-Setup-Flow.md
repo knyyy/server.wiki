@@ -14,10 +14,10 @@ With the help of an ohmage technical coordinator:
 
 When a user is invited to an ohmlet by email address, the following occurs on the server.
 
-1. Send an email to each invitee with:
+1. For any email address that already has an account, the account will be invited to the ohmlet.
+2. For email addresses without accounts, an email is sent to each invitee with:
     * links to install the application (both Google Play and iTunes)
-    * a single link that the invitee will need to follow on their device
-2. For any email address that already has an account, the account will be invited to the ohmlet.
+    * a link that the invitee will need to follow on their device
 
 ## Study Participant Flow
 
