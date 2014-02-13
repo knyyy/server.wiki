@@ -65,7 +65,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                 {
                     "type":"object",
                     "doc":"Only contains the user's mode.",
-                    "schema":[
+                    "fields":[
                         {
                             "name":"mode",
                             "doc":"The user's mode.",
@@ -92,7 +92,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                 {
                     "type":"object",
                     "doc":"Contains the user's mode, plus all of the additional sensor data.",
-                    "schema":[
+                    "fields":[
                         {
                             "name":"mode",
                             "doc":"The user's mode.",
@@ -107,9 +107,9 @@ Presently, all of our observers are defined in XML and the schema of each compon
                             "name":"accel_data",
                             "doc":"An array of the accelerometer readings over the last minute.",
                             "type":"array",
-                            "schema":{
+                            "constType":{
                                 "type":"object",
-                                "schema":[
+                                "fields":[
                                     {
                                         "name":"x",
                                         "doc":"The x-component of the accelerometer reading.",
@@ -132,7 +132,7 @@ Presently, all of our observers are defined in XML and the schema of each compon
                             "name":"wifi_data",
                             "doc":"A WiFi reading from the last minute.",
                             "type":"object",
-                            "schema":[
+                            "fields":[
                                 {
                                     "name":"time",
                                     "doc":"The time this data was recorded.",
@@ -147,10 +147,10 @@ Presently, all of our observers are defined in XML and the schema of each compon
                                     "name":"scan",
                                     "doc":"The scan of WiFi information.",
                                     "type":"array",
-                                    "schema":{
+                                    "constType":{
                                         "type":"object",
                                         "doc":"A single access point's information.",
-                                        "schema":[
+                                        "fields":[
                                             {
                                                 "name":"ssid",
                                                 "doc":"The access point's SSID.",
