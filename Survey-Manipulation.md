@@ -100,7 +100,7 @@ All fields are required.
 <tr><td>survey_key</td><td>A UUID unique to this survey response.</td></tr>
 <tr><td>time</td><td>An int specifying the survey completion time by the number of milliseconds since the UNIX epoch.</td></tr>
 <tr><td>timezone</td><td>The timezone ID for the timezone of the device when this survey was taken.</td></tr>
-<tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
+<tr><td>location_status</td><td>A string describing location status. Must be one of: unavailable, valid, inaccurate, gps_off, stale. <u>If the status is unavailable, it is an error to send a location object.</u></td></tr>
 <tr><td>location</td><td>A JSON object for housing location data.<br />
 <table border="1">
 <tr><td>latitude</td><td>A double representing latitude.</td></tr>
