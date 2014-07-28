@@ -347,7 +347,6 @@ Allows reading of survey responses with a variety of output formats and many dif
 <tr><td><tt> urn:ohmage:repeatable_set:id</td><td>The repeatable set id, if one exists.</td></tr>
 <tr><td><tt> urn:ohmage:repeatable_set:iteration </td><td>The repeatable set iteration, if one exists.</td></tr>
 <tr><td><tt> urn:ohmage:survey:id </td><td>The survey id of the uploaded survey. Also the same value as the survey id from the associated campaign configuration.</td></tr>
-<tr><td><tt> urn:ohmage:survey:id </td><td>The survey id of the uploaded survey. Also the same value as the survey id from the associated campaign configuration.</td></tr>
 <tr><td><tt> urn:ohmage:survey:title </td><td>The survey title retrieved from the associated campaign configuration.</td></tr>
 <tr><td><tt> urn:ohmage:survey:description </td><td>The survey description retrieved from the associated campaign configuration.</td></tr>
 <tr><td><tt> urn:ohmage:survey:privacy_state </td><td>The survey's privacy state: private or shared.</td></tr>
