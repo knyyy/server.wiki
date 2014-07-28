@@ -302,7 +302,7 @@ Allows reading of survey responses with a variety of output formats and many dif
 ### Additional Parameters
 * (r) campaign_urn = A valid campaign URN for the currently logged in user.
 * (r) client = The name of the software client accessing the API.
-* (r) column_list = One or more of the URNs in the table belown in a comma-separated list or urn:ohmage:special:all.
+* (r) column_list = One or more of the URNs in the table below in a comma-separated list or urn:ohmage:special:all.
 * (o) end_date = Must be present if start_date is present; allows querying against a date range
 * (r) output_format = One of json-rows, json-columns, or csv.
 * (o) pretty_print = A boolean that if true will indent JSON output.
