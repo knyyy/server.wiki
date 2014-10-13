@@ -367,7 +367,7 @@ A survey item can be any of the following.
         </tr>
         <tr>
           <td>wholeNumber (optional)</td>
-          <td>If set to false, decimal numbers will be allowed. This feature is only available in the native Androind app version 2.16</td>
+          <td>If set to false, decimal numbers will be allowed. This feature is only available in the native Android app version 2.16. By default, the value is set to true.</td>
         </tr></table></td>
     <td>Any number that is greater than or equal to the min and less than or equal to the max.</td>
   </tr>
