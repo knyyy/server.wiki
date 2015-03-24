@@ -31,6 +31,7 @@ Campaign participants may upload surveys if the campaign in question is running.
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
 * (r) surveys = A JSON array of data packets (See below for specification.)
 * (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents. 
+<br />**OR**<br />
 * 0...n attachments for the survey based on how many media responses are present in the data payload. Each media must be represented as an attached file where the filename must be the UUID contained the survey data JSON.
 
 ## Example BASE64-encoded images POST
