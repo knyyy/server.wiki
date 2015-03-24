@@ -30,7 +30,7 @@ Campaign participants may upload surveys if the campaign in question is running.
 * (r) campaign_urn = A campaign URN.
 * (r) campaign_creation_timestamp = The creation timestamp of the campaign.
 * (r) surveys = A JSON array of data packets (See below for specification.)
-* (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents. (Deprecated)
+* (r) images = A JSON object whose keys are the image's IDs and their respective values are the BASE64 encoding of the image's contents. 
 * 0...n attachments for the survey based on how many media responses are present in the data payload. Each media must be represented as an attached file where the filename must be the UUID contained the survey data JSON.
 
 ## Example BASE64-encoded images POST
@@ -50,7 +50,7 @@ Campaign participants may upload surveys if the campaign in question is running.
 ## cURL Example
     curl --trace-ascii ~/curltrace.txt -F "user=josh" -F "password=p" -F "client=curl" -F "campaign_urn=urn:mobilize:sleep" -F "campaign_creation_timestamp=2012-01-01 08:00:00" -F "surveys=@survey.json.file;type=application/json" -F "004cb8dd-27ea-4994-b8b9-f3c83b2cfde2=@some.image.jpeg;type=image/jpeg" http://localhost:8080/app/survey/upload
 
-## Example multipart/form-post POST (deprecated)
+## Example multipart/form-post POST 
     POST /app/survey/upload HTTP/1.1
      Host: dev.ohmage.org
      Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/535.7 (KHTML, like Gecko) Chrome/16.0.912.77 Safari/535.7
