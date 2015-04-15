@@ -72,7 +72,7 @@
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/User-Authentication">User Authentication</td>
+<td><a href="https://github.com/knyyy/server/wiki/User-Authentication">User Authentication</td>
 <td>Login to ohmage in a stateless or stateful manner; logout; find a username given an authentication token.</td>
 </tr>
 
