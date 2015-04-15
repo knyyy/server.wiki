@@ -35,7 +35,7 @@ Anyone may access this API.
 ### Success
     {
        "result" : "success",
-       "hashed_password": "42..."
+       "status": "true"
     }
 
 ### Failure
