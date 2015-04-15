@@ -1,6 +1,7 @@
 <a name="top" />
 
 * <a href="#validateUser">Validate user</a>
+
 # <a name="validateUser">Validate user</a>
 
 ## What does it do?
