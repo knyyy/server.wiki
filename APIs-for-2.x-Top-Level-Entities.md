@@ -11,63 +11,63 @@
 
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Annotation-Manipulation">Annotation Manipulation</td>
+<td><a href="https://github.com/knyyy/server/wiki/Annotation-Manipulation">Annotation Manipulation</td>
 <td>CRUD operations on annotations. Users can annotate survey responses, prompt responses and other annotations.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Audit-APIs">Audit APIs</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Audit-APIs">Audit APIs</a></td>
 <td>ohmage audits every request made of the system.</td>
 </tr>
 
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Campaign-Definition">Campaign Definition</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Campaign-Definition">Campaign Definition</a></td>
 <td>A campaign is a script for user self-report.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Campaign-Manipulation">Campaign Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Campaign-Manipulation">Campaign Manipulation</a></td>
 <td>CRUD operations on campaigns.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Class-Manipulation">Class Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Class-Manipulation">Class Manipulation</a></td>
 <td>CRUD operations on classes. A class is a group of users with data access types.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Document-Manipulation">Document Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Document-Manipulation">Document Manipulation</a></td>
 <td>CRUD operations on documents. A document is simply a file that is uploaded to ohmage.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Image-Manipulation">Image Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Image-Manipulation">Image Manipulation</a></td>
 <td>CRUD operations on images. Images are allowed as responses in surveys.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Mobility-Data-Manipulation">Mobility Data Manipulation</a></td>
 <td>CR and aggregate operations on mobility data. A mobility data point contains a classified ambulatory mode along with the data that was used to generate that classification.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Observer-Manipulation">Observer Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Observer-Manipulation">Observer Manipulation</a></td>
 <td>CRUD operations on observers. An observer can contain many streams, which can represent any passively collected mobile phone data stream.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Self-Registration">Self-Registration APIs</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Self-Registration">Self-Registration APIs</a></td>
 <td>Self-registration and password reset APIs.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Server-Configuration-Read">Server Configuration Read</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Server-Configuration-Read">Server Configuration Read</a></td>
 <td>Get information about global system variables.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Survey-Manipulation">Survey Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Survey-Manipulation">Survey Manipulation</a></td>
 <td>CRUD operations on surveys, including the changing of a survey's privacy state and aggregate survey data functions.</td>
 </tr>
 
@@ -77,12 +77,12 @@
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/User-Manipulation">User Manipulation</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/User-Manipulation">User Manipulation</a></td>
 <td>CRUD operations on users; stats; class and campaign associations.</td>
 </tr>
 
 <tr>
-<td><a href="https://github.com/ohmage/server/wiki/Visualization-APIs">Visualization APIs</a></td>
+<td><a href="https://github.com/knyyy/server/wiki/Visualization-APIs">Visualization APIs</a></td>
 <td>ohmage can dispatch to <a href="https://public.opencpu.org/">OpenCPU</a>, which can generate visualizations of survey data.</td>
 </tr>
 
