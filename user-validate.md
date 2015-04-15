@@ -1,11 +1,7 @@
 <a name="top" />
 
-* <a href="#statelessAuthentication">Stateless Authentication</a>
-* <a href="#statefulAuthentication">Stateful Authentication</a>
-* <a href="#expireToken">Expire Token</a>
-* <a href="#whoAmI">Who Am I</a>
-
-# <a name="statelessAuthentication">Stateless Authentication</a>
+* <a href="#validateUser">Validate user</a>
+# <a name="validateUser">Validate user</a>
 
 ## What does it do?
 Allows one-time authenticated access for initial mobile application logins. Returns the user's hashed password if authentication is successful.
