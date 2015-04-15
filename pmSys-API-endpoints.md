@@ -1,4 +1,4 @@
-<i>All 2.x API calls are designed to be backwards compatible with older 2.x releases.</i>
+<i>New endpoints added for pmSys. Required version: Ohmage 2.16+</i>
 
 <hr />
 
