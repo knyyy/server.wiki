@@ -1,3 +1,3 @@
+Read the Ohmage documentation here[Ohmage](https://github.com/server/wiki/2.x-Documentation)
 
-This wiki is cloned from Ohmage(https://github.com/ohmage/server/wiki)
-* [2.x Documentation](https://github.com/knyyy/server/wiki/2.x-Documentation)
+[pmSys new endpoints](https://github.com/knyyy/server/wiki/pmSys-API-endpoints)
