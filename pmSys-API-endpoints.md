@@ -17,7 +17,7 @@
 
 
 <tr>
-<td><a href="https://github.com/knyyy/server/wiki/rpe-well-inj-read">Rpe, Wellness, Injury read</td>
+<td><a href="https://github.com/knyyy/server/wiki/custom-data-read">CustomData read</td>
 <td>Enables users to fetch rpe, wellness or injury data from server in different format than Ohmage standard survey resonse read</td>
 </tr>
 
